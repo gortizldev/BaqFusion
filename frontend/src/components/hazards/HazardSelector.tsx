@@ -50,8 +50,8 @@ export function HazardSelector({
                 ? 'min-h-10 items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium'
                 : 'min-h-11 flex-col justify-between gap-2 rounded-xl border p-3.5',
               isSelected
-                ? 'border-petrol-800 bg-petrol-800 text-white shadow-xs'
-                : 'border-border bg-surface text-ink hover:border-petrol-400 hover:bg-petrol-50/50',
+                ? 'border-primary bg-primary text-primary-foreground shadow-xs'
+                : 'border-border bg-card text-foreground hover:border-brand-secondary hover:bg-accent/50',
             )}
           >
             <div className="flex items-center justify-between gap-2">
@@ -61,7 +61,7 @@ export function HazardSelector({
                     'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
                     isSelected
                       ? 'bg-white/15 text-white'
-                      : 'bg-petrol-50 text-petrol-800',
+                      : 'bg-accent text-primary dark:text-petrol-300',
                   )}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -81,7 +81,7 @@ export function HazardSelector({
                 id={descId}
                 className={cn(
                   'text-xs leading-relaxed',
-                  isSelected ? 'text-petrol-100' : 'text-ink-muted',
+                  isSelected ? 'text-primary-foreground/85' : 'text-muted-foreground',
                 )}
               >
                 {meta.description}

@@ -4,29 +4,36 @@ import { MemoryRouter, useRoutes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { NAV_MODULES } from '@/app/navigation';
 import { AppProvider } from '@/app/providers/AppContext';
+import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
 
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-function renderAtRoute(initialEntry = '/') {
+function renderAtRoute(initialEntry = '/panorama') {
   return render(
-    <AppProvider>
-      <MemoryRouter initialEntries={[initialEntry]}>
-        <AppRoutesView />
-      </MemoryRouter>
-    </AppProvider>,
+    <ThemeProvider defaultTheme="light">
+      <AppProvider>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <AppRoutesView />
+        </MemoryRouter>
+      </AppProvider>
+    </ThemeProvider>,
   );
 }
 
 describe('AppShell y navegación principal', () => {
-  it('renderiza enlace para saltar al contenido y los 12 módulos agrupados en modo funcionario', () => {
-    renderAtRoute('/');
+  it('renderiza enlace para saltar al contenido, breadcrumbs y los 12 módulos agrupados en modo funcionario', () => {
+    renderAtRoute('/panorama');
 
     expect(
       screen.getByRole('link', { name: /saltar al contenido principal/i }),
     ).toHaveAttribute('href', '#main-content');
+
+    expect(
+      screen.getByRole('navigation', { name: /ruta de navegación/i }),
+    ).toBeInTheDocument();
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
     for (const mod of NAV_MODULES) {
@@ -36,7 +43,7 @@ describe('AppShell y navegación principal', () => {
 
   it('permite colapsar y expandir la barra lateral en escritorio actualizando aria-expanded', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/');
+    renderAtRoute('/panorama');
 
     const collapseBtn = screen.getByRole('button', { name: /contraer menú lateral/i });
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
@@ -49,7 +56,7 @@ describe('AppShell y navegación principal', () => {
 
   it('abre y cierra el menú móvil con botón y tecla Escape', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/');
+    renderAtRoute('/panorama');
 
     const openMenuBtn = screen.getByRole('button', {
       name: /abrir menú de navegación/i,
@@ -68,14 +75,12 @@ describe('AppShell y navegación principal', () => {
 
   it('marca claramente los módulos pendientes al navegar hacia ellos', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/');
+    renderAtRoute('/panorama');
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
     await user.click(within(nav).getByRole('link', { name: /mapa de riesgos/i }));
 
-    expect(
-      screen.getByText(/pendiente de implementación/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/pendiente de implementación/i)).toBeInTheDocument();
     expect(screen.getByText(/tarea ui-002/i)).toBeInTheDocument();
   });
 

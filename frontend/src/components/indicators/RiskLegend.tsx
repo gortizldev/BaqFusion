@@ -1,15 +1,22 @@
 import { Info } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
 import { RISK_LEVEL_META, RISK_LEVEL_ORDER } from '@/utils/riskMeta';
 
 export function RiskLegend() {
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle>¿Cómo interpretar los niveles de riesgo?</CardTitle>
         <CardDescription>
-          Escala orientativa de 0 a 100 para priorizar acciones preventivas en lenguaje claro.
+          Escala orientativa de 0 a 100 más estado sin evaluación, con iconos y
+          etiquetas claras.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -19,17 +26,23 @@ export function RiskLegend() {
             return (
               <div
                 key={level}
-                className="flex flex-col gap-2 rounded-lg border border-border bg-canvas p-3.5"
+                className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <RiskLevelBadge level={level} />
-                  <span className="tabular-nums text-xs font-medium text-ink-muted">
-                    Puntaje {meta.scoreRange}
+                  <span className="tabular-nums text-xs font-medium text-muted-foreground">
+                    {meta.scoreRange === 'Pendiente'
+                      ? 'Sin puntaje'
+                      : `Puntaje ${meta.scoreRange}`}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-ink">{meta.meaning}</p>
-                <p className="text-xs text-ink-muted">
-                  <span className="font-medium text-ink">Enfoque preventivo:</span>{' '}
+                <p className="text-xs leading-relaxed text-foreground">
+                  {meta.meaning}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-medium text-foreground">
+                    Enfoque preventivo:
+                  </span>{' '}
                   {meta.recommendedPosture}
                 </p>
               </div>
@@ -37,11 +50,15 @@ export function RiskLegend() {
           })}
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-lg border border-petrol-200 bg-petrol-50 px-3.5 py-2.5 text-xs text-petrol-950">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-petrol-800" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 rounded-lg border border-petrol-200 bg-accent/60 px-3.5 py-2.5 text-xs text-accent-foreground dark:border-petrol-800">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-petrol-300"
+            aria-hidden="true"
+          />
           <p>
-            <strong>Nota metodológica:</strong> El puntaje prioriza prevención combinando
-            amenaza, vulnerabilidad física, vulnerabilidad social y exposición.{' '}
+            <strong>Nota metodológica:</strong> El puntaje prioriza prevención
+            combinando amenaza, vulnerabilidad física, vulnerabilidad social y
+            exposición.{' '}
             <strong>No representa una probabilidad calibrada de desastre</strong> ni
             sustituye inspecciones técnicas en campo.
           </p>

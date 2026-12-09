@@ -7,21 +7,25 @@ import { RiskLegend } from '@/components/indicators/RiskLegend';
 import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
 
 describe('Componentes de riesgo, amenazas e indicadores', () => {
-  it('renderiza etiqueta textual, icono y puntaje en RiskLevelBadge sin depender solo del color', () => {
-    const { container } = render(<RiskLevelBadge level="critico" score={86} />);
+  it('renderiza etiqueta textual, icono y puntaje en RiskLevelBadge incluyendo Sin evaluación', () => {
+    const { container, rerender } = render(<RiskLevelBadge level="critico" score={86} />);
 
     expect(screen.getByText('Crítico')).toBeInTheDocument();
     expect(screen.getByText(/86\/100/)).toBeInTheDocument();
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(<RiskLevelBadge level="sin_evaluacion" />);
+    expect(screen.getByText('Sin evaluación')).toBeInTheDocument();
   });
 
-  it('aclara en RiskLegend que el puntaje no es probabilidad calibrada de desastre', () => {
+  it('aclara en RiskLegend los cinco estados y que el puntaje no es probabilidad calibrada', () => {
     render(<RiskLegend />);
 
     expect(screen.getByText('Crítico')).toBeInTheDocument();
     expect(screen.getByText('Alto')).toBeInTheDocument();
     expect(screen.getByText('Moderado')).toBeInTheDocument();
     expect(screen.getByText('Bajo')).toBeInTheDocument();
+    expect(screen.getByText('Sin evaluación')).toBeInTheDocument();
     expect(
       screen.getByText(/no representa una probabilidad calibrada de desastre/i),
     ).toBeInTheDocument();
@@ -33,9 +37,11 @@ describe('Componentes de riesgo, amenazas e indicadores', () => {
 
     render(<HazardSelector value="all" onChange={onChange} />);
 
-    const floodBtn = screen.getByRole('button', { name: /inundación/i });
-    const landslideBtn = screen.getByRole('button', { name: /deslizamiento/i });
-    const wildfireBtn = screen.getByRole('button', { name: /incendio vegetal/i });
+    const floodBtn = screen.getByRole('button', { name: /inundaciones/i });
+    const landslideBtn = screen.getByRole('button', { name: /deslizamientos/i });
+    const wildfireBtn = screen.getByRole('button', {
+      name: /incendios de cobertura vegetal/i,
+    });
 
     expect(floodBtn).toHaveAttribute('aria-pressed', 'false');
     expect(landslideBtn).toHaveAttribute('aria-pressed', 'false');
@@ -45,26 +51,28 @@ describe('Componentes de riesgo, amenazas e indicadores', () => {
     expect(onChange).toHaveBeenCalledWith('landslide');
   });
 
-  it('despliega ayuda contextual accesible en IndicatorCard', async () => {
+  it('despliega ayuda contextual accesible en IndicatorCard con procedencia', async () => {
     const user = userEvent.setup();
     render(
       <IndicatorCard
         indicator={{
           id: 'test-ind',
-          label: 'Zonas monitoreadas',
-          value: 14,
-          helperText: 'Agregado demo',
+          label: 'Inmuebles evaluados',
+          value: 910,
+          helperText: 'Referencia estática',
           description: 'Explicación en español sencillo para el indicador.',
-          isDemo: true,
+          provenance: 'data_002_static',
+          provenanceLabel: 'DATA-002',
+          isDemo: false,
         }}
       />,
     );
 
-    expect(screen.getByText('14')).toBeInTheDocument();
-    expect(screen.getByText('Demo')).toBeInTheDocument();
+    expect(screen.getByText('910')).toBeInTheDocument();
+    expect(screen.getByText('DATA-002')).toBeInTheDocument();
 
     const helpBtn = screen.getByRole('button', {
-      name: /ayuda contextual: zonas monitoreadas/i,
+      name: /ayuda contextual: inmuebles evaluados/i,
     });
     expect(helpBtn).toHaveAttribute('aria-expanded', 'false');
 

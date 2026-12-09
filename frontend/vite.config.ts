@@ -13,4 +13,14 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'ui-vendor': ['radix-ui', 'lucide-react', 'class-variance-authority'],
+        },
+      },
+    },
+  },
 });

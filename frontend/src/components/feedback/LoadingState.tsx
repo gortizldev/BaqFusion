@@ -1,5 +1,6 @@
 import { Loader2 } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface LoadingStateProps {
   title?: string;
@@ -15,12 +16,12 @@ export function LoadingState({
       <CardContent className="space-y-5 py-6">
         <div className="flex items-center gap-3">
           <Loader2
-            className="h-5 w-5 animate-spin text-petrol-800"
+            className="h-5 w-5 animate-spin text-primary dark:text-petrol-300"
             aria-hidden="true"
           />
           <div>
-            <p className="text-sm font-semibold text-ink">{title}</p>
-            <p className="text-sm text-ink-muted">{description}</p>
+            <p className="text-sm font-semibold text-foreground">{title}</p>
+            <p className="text-sm text-muted-foreground">{description}</p>
           </div>
         </div>
 
@@ -28,11 +29,11 @@ export function LoadingState({
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="space-y-3 rounded-lg border border-border bg-canvas p-4"
+              className="space-y-3 rounded-lg border border-border bg-background p-4"
             >
-              <div className="h-3.5 w-2/3 animate-pulse rounded bg-border" />
-              <div className="h-7 w-1/2 animate-pulse rounded bg-border-strong/60" />
-              <div className="h-3 w-full animate-pulse rounded bg-border/80" />
+              <Skeleton className="h-3.5 w-2/3" />
+              <Skeleton className="h-7 w-1/2" />
+              <Skeleton className="h-3 w-full" />
             </div>
           ))}
         </div>

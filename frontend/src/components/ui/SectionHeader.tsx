@@ -26,11 +26,11 @@ export function SectionHeader({
       )}
     >
       <div className="space-y-1">
-        <Heading className="text-lg font-semibold tracking-tight text-ink">
+        <Heading className="text-lg font-semibold tracking-tight text-foreground">
           {title}
         </Heading>
         {description ? (
-          <p className="max-w-3xl text-sm text-ink-muted">{description}</p>
+          <p className="max-w-3xl text-sm text-muted-foreground">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="shrink-0">{actions}</div> : null}

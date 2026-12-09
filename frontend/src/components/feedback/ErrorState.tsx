@@ -1,6 +1,6 @@
 import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface ErrorStateProps {
   title?: string;
@@ -18,17 +18,17 @@ export function ErrorState({
   retryLabel = 'Reintentar',
 }: ErrorStateProps) {
   return (
-    <Card role="alert" className="border-risk-high-border bg-risk-high-bg/40">
+    <Card role="alert" className="border-risk-high-border bg-risk-high-bg/50">
       <CardContent className="flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
-          <div className="rounded-lg border border-risk-high-border bg-surface p-2 text-risk-high-fg">
+          <div className="rounded-lg border border-risk-high-border bg-card p-2 text-risk-high-fg">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-semibold text-ink">{title}</h3>
-            <p className="max-w-2xl text-sm text-ink-muted">{description}</p>
+            <h3 className="text-base font-semibold text-foreground">{title}</h3>
+            <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>
             {detail ? (
-              <p className="text-xs text-ink-muted">Detalle técnico: {detail}</p>
+              <p className="text-xs text-muted-foreground">Detalle técnico: {detail}</p>
             ) : null}
           </div>
         </div>

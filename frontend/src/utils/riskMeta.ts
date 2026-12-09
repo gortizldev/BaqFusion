@@ -1,6 +1,7 @@
 import {
   AlertCircle,
   AlertTriangle,
+  CircleDashed,
   Flame,
   Layers,
   Mountain,
@@ -23,7 +24,13 @@ export interface RiskLevelMeta {
   icon: LucideIcon;
 }
 
-export const RISK_LEVEL_ORDER: RiskLevel[] = ['critico', 'alto', 'moderado', 'bajo'];
+export const RISK_LEVEL_ORDER: RiskLevel[] = [
+  'critico',
+  'alto',
+  'moderado',
+  'bajo',
+  'sin_evaluacion',
+];
 
 export const RISK_LEVEL_META: Record<RiskLevel, RiskLevelMeta> = {
   critico: {
@@ -76,6 +83,18 @@ export const RISK_LEVEL_META: Record<RiskLevel, RiskLevelMeta> = {
     borderAccentClass: 'border-l-risk-low-solid',
     icon: ShieldCheck,
   },
+  sin_evaluacion: {
+    level: 'sin_evaluacion',
+    label: 'Sin evaluación',
+    scoreRange: 'Pendiente',
+    meaning:
+      'Inmuebles o zonas que aún no cuentan con puntaje calculado por el motor RISK-001 o tienen datos insuficientes.',
+    recommendedPosture: 'Completar auditoría espacial/estructural o esperar ejecución de RISK-001.',
+    badgeClasses: 'bg-risk-none-bg text-risk-none-fg border-risk-none-border',
+    solidClass: 'bg-risk-none-solid',
+    borderAccentClass: 'border-l-risk-none-solid',
+    icon: CircleDashed,
+  },
 };
 
 export interface HazardMeta {
@@ -91,30 +110,34 @@ export const HAZARD_ORDER: HazardType[] = ['all', 'flood', 'landslide', 'wildfir
 export const HAZARD_META: Record<HazardType, HazardMeta> = {
   all: {
     id: 'all',
-    label: 'Todas las amenazas',
+    label: 'Consolidado',
     shortLabel: 'Consolidado',
-    description: 'Panorama integrado de inundaciones, deslizamientos e incendios de cobertura vegetal.',
+    description:
+      'Panorama integrado de inundaciones, deslizamientos e incendios de cobertura vegetal.',
     icon: Layers,
   },
   flood: {
     id: 'flood',
-    label: 'Inundación por desbordamiento',
-    shortLabel: 'Inundación',
-    description: 'Zonas cercanas a cauces, drenajes insuficientes y anegamiento por lluvias intensas.',
+    label: 'Inundaciones',
+    shortLabel: 'Inundaciones',
+    description:
+      'Zonas cercanas a cauces, drenajes insuficientes y anegamiento por lluvias intensas.',
     icon: Waves,
   },
   landslide: {
     id: 'landslide',
-    label: 'Deslizamiento',
-    shortLabel: 'Deslizamiento',
-    description: 'Laderas con pendiente pronunciada, inestabilidad del suelo y ocupación en retiros.',
+    label: 'Deslizamientos',
+    shortLabel: 'Deslizamientos',
+    description:
+      'Laderas con pendiente pronunciada, inestabilidad del suelo y ocupación en retiros.',
     icon: Mountain,
   },
   wildfire: {
     id: 'wildfire',
-    label: 'Incendio de cobertura vegetal',
-    shortLabel: 'Incendio vegetal',
-    description: 'Bordes urbano-rurales con vegetación seca y condiciones de propagación térmica.',
+    label: 'Incendios de cobertura vegetal',
+    shortLabel: 'Incendios de cobertura vegetal',
+    description:
+      'Bordes urbano-rurales con vegetación seca y condiciones de propagación térmica.',
     icon: Flame,
   },
 };

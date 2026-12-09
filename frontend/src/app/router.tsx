@@ -1,6 +1,8 @@
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { NAV_MODULES } from '@/app/navigation';
 import { AppShell } from '@/layouts/AppShell';
+import { AuthPage } from '@/pages/AuthPage';
+import { LandingPage } from '@/pages/LandingPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OverviewPage } from '@/pages/OverviewPage';
@@ -16,14 +18,21 @@ const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
 export const appRoutes: RouteObject[] = [
   {
     path: '/',
+    element: <LandingPage />,
+  },
+  {
+    path: '/acceso',
+    element: <AuthPage />,
+  },
+  {
     element: <AppShell />,
     children: [
       {
-        index: true,
+        path: '/panorama',
         element: <OverviewPage />,
       },
       {
-        path: 'consulta-publica',
+        path: '/consulta-publica',
         element: <PublicLookupPage />,
       },
       ...pendingModuleRoutes,

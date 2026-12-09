@@ -3,8 +3,14 @@ import { useAppContext } from '@/app/providers/AppContext';
 import { HazardSelector } from '@/components/hazards/HazardSelector';
 import { RiskLegend } from '@/components/indicators/RiskLegend';
 import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
-import { Badge } from '@/components/ui/Badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Badge } from '@/components/ui/badge';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { getPublicZoneSummaries } from '@/services/territorialService';
 import { formatNumber } from '@/utils/format';
@@ -16,18 +22,18 @@ export function PublicLookupPage() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-petrol-200 bg-petrol-50/70">
+      <Card className="border-petrol-200 bg-accent/60 dark:border-petrol-800">
         <CardContent className="flex items-start gap-3 py-4">
-          <div className="rounded-lg bg-petrol-800 p-2 text-white">
+          <div className="rounded-lg bg-primary p-2 text-primary-foreground">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-base font-semibold text-petrol-950">
+            <h2 className="text-base font-semibold text-foreground">
               Consulta ciudadana agregada por zona y barrio
             </h2>
-            <p className="text-sm text-petrol-900">
+            <p className="text-sm text-muted-foreground">
               Esta vista muestra exclusivamente resúmenes territoriales agregados.{' '}
-              <strong>
+              <strong className="text-foreground">
                 No incluye nombres, números telefónicos, direcciones exactas ni
                 información individual de hogares.
               </strong>
@@ -70,19 +76,19 @@ export function PublicLookupPage() {
                   <Badge variant="neutral">Agregado demo · {zone.zoneCode}</Badge>
                 </div>
 
-                <p className="text-ink">
+                <p className="text-foreground">
                   <strong className="font-semibold">Situación observada:</strong>{' '}
                   {zone.mainFactor}
                 </p>
 
-                <p className="text-ink-muted">
-                  <strong className="font-semibold text-ink">
+                <p className="text-muted-foreground">
+                  <strong className="font-semibold text-foreground">
                     Recomendación preventiva:
                   </strong>{' '}
                   {zone.recommendedMeasure}
                 </p>
 
-                <p className="tabular-nums text-xs text-ink-muted">
+                <p className="tabular-nums text-xs text-muted-foreground">
                   Población estimada en el sector: ~
                   {formatNumber(zone.estimatedPopulation)} personas (dato sintético
                   agregado).
