@@ -13,6 +13,10 @@ const MapExplorerPage = lazy(() =>
   import('@/pages/MapExplorerPage').then((module) => ({ default: module.MapExplorerPage })),
 );
 
+const SimulationPage = lazy(() =>
+  import('@/features/simulation/SimulationPage').then((module) => ({ default: module.SimulationPage })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -47,6 +51,14 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/consulta-publica',
         element: <PublicLookupPage />,
+      },
+      {
+        path: '/simulador',
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Twin…</div>}>
+            <SimulationPage />
+          </Suspense>
+        ),
       },
       ...pendingModuleRoutes,
       {

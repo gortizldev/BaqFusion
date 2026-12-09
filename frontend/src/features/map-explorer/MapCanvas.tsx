@@ -14,7 +14,9 @@ import Map, {
   type LayerProps,
   type MapMouseEvent,
   type MapRef,
+  type ViewStateChangeEvent,
 } from 'react-map-gl/maplibre';
+import { LngLat, type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/maplibreWorker';
 import { Fallback2DMap } from '@/features/map-explorer/Fallback2DMap';
@@ -43,7 +45,11 @@ import {
   isWebGLSupported,
 } from '@/utils/mapGeometry';
 
+type MapCamera = Pick<ViewStateChangeEvent['viewState'], 'longitude' | 'latitude' | 'zoom' | 'bearing' | 'pitch'>;
+type MapBounds = [[number, number], [number, number]];
+
 export interface MapCanvasHandle {
+  cameraForBounds: (bounds: LngLatBoundsLike, bearing: number) => Pick<MapCamera, 'longitude' | 'latitude' | 'zoom'> | undefined;
   zoomIn: () => void;
   zoomOut: () => void;
   rotateLeft: () => void;
@@ -69,6 +75,12 @@ interface MapCanvasProps {
   estaciones: GeoJsonFeatureCollection<GeoJsonPoint, EstacionLluviaFeatureProperties>;
   selectedEntity: SelectedMapEntity;
   onSelectEntity: (entity: SelectedMapEntity) => void;
+  highlightedZoneId?: string;
+  comparisonBounds?: MapBounds;
+  comparisonCamera?: {
+    view: MapCamera;
+    onMove: (event: ViewStateChangeEvent) => void;
+  };
   onMapReadyChange?: (ready: boolean) => void;
 }
 
@@ -100,6 +112,9 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       selectedEntity,
       onSelectEntity,
       onMapReadyChange,
+      comparisonCamera,
+      comparisonBounds,
+      highlightedZoneId,
     },
     ref,
   ) {
@@ -135,6 +150,12 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     useImperativeHandle(
       ref,
       () => ({
+        cameraForBounds(bounds, bearing) {
+          const camera = mapRef.current?.getMap().cameraForBounds(bounds, { bearing, maxZoom: 16, padding: 42 });
+          if (!camera?.center || camera.zoom === undefined) return undefined;
+          const center = LngLat.convert(camera.center);
+          return { longitude: center.lng, latitude: center.lat, zoom: camera.zoom };
+        },
         zoomIn() {
           mapRef.current?.zoomIn({ duration: animDuration(250) });
         },
@@ -197,7 +218,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     // Apply dimension after MapLibre is ready. A button click during map startup
     // must not be lost because the map ref is not available yet.
     useEffect(() => {
-      if (!mapLoaded || useFallback2D) return;
+      if (!mapLoaded || useFallback2D || comparisonCamera) return;
       const map = mapRef.current?.getMap();
       if (!map) return;
       map.easeTo({
@@ -206,7 +227,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         ...(dimension === '3d' ? { zoom: Math.max(14.5, map.getZoom()) } : {}),
         duration: animDuration(450),
       });
-    }, [dimension, mapLoaded, useFallback2D, animDuration]);
+    }, [dimension, mapLoaded, useFallback2D, animDuration, comparisonCamera]);
 
     // OpenFreeMap exposes OpenMapTiles' real building footprints through the
     // `building` vector layer. These are independent map features: they are
@@ -298,13 +319,19 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       propertiesGeoJSON,
     ]);
 
+    useEffect(() => {
+      if (vizMode === 'comparacion') setHoverPopup(null);
+    }, [vizMode, filteredZones, filteredPropertiesGeoJSON]);
+
     const graticuleGeoJSON = useMemo(() => buildGraticuleGeoJSON(), []);
     const mapStyle = useMemo(() => getMapStyle(basemap, isDark), [basemap, isDark]);
 
     const interactiveLayerIds = useMemo(() => {
       const ids: string[] = ['zones-fill'];
       if (role === 'funcionario' && filteredPropertiesGeoJSON) {
-        if (dimension === '3d') {
+        if (vizMode === 'comparacion') {
+          ids.push('properties-unclustered');
+        } else if (dimension === '3d') {
           ids.push('properties-3d-extrusion');
         } else if (vizMode !== 'concentracion') {
           ids.push('properties-clusters', 'properties-unclustered');
@@ -407,7 +434,9 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           longitude: event.lngLat.lng,
           latitude: event.lngLat.lat,
           title: `${String(props.nombre_zona ?? '')} (${String(props.id_zona ?? '')})`,
-          subtitle: `${AMENAZA_CONTRACT_META[amenazaKey]?.shortLabel ?? ''} · ${NIVEL_AMENAZA_META[nivelKey]?.label ?? ''}`,
+          subtitle: props.comparison_boundary_only
+            ? 'Límite de referencia de la zona'
+            : `${AMENAZA_CONTRACT_META[amenazaKey]?.shortLabel ?? ''} · ${NIVEL_AMENAZA_META[nivelKey]?.label ?? ''}`,
         });
         return;
       }
@@ -433,6 +462,8 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           layers={layers}
           vizMode={vizMode}
           selectedEntity={selectedEntity}
+          highlightedZoneId={highlightedZoneId}
+          comparisonBounds={comparisonBounds}
           onSelectEntity={onSelectEntity}
           fallbackReason={webglError}
           webglAvailable={webglSupported}
@@ -444,7 +475,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     }
 
     const selectedZoneId =
-      selectedEntity?.kind === 'zona' ? selectedEntity.id : '__none__';
+      highlightedZoneId ?? (selectedEntity?.kind === 'zona' ? selectedEntity.id : '__none__');
     const selectedPropertyId =
       selectedEntity?.kind === 'inmueble' ? selectedEntity.id : '__none__';
 
@@ -476,6 +507,8 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               ],
         'fill-opacity': [
           'case',
+          ['boolean', ['get', 'comparison_boundary_only'], false],
+          0,
           ['==', ['get', 'id_zona'], selectedZoneId],
           0.34,
           0.14,
@@ -531,6 +564,8 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             layers={layers}
             vizMode={vizMode}
             selectedEntity={selectedEntity}
+            highlightedZoneId={highlightedZoneId}
+            comparisonBounds={comparisonBounds}
             onSelectEntity={onSelectEntity}
             fallbackReason={msg}
             webglAvailable={false}
@@ -551,6 +586,8 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               layers={layers}
               vizMode={vizMode}
               selectedEntity={selectedEntity}
+              highlightedZoneId={highlightedZoneId}
+              comparisonBounds={comparisonBounds}
               onSelectEntity={onSelectEntity}
               fallbackReason="Inicializando motor geoespacial WebGL…"
               webglAvailable={false}
@@ -559,13 +596,15 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           <div
             className={
               mapLoaded
-                ? 'absolute inset-0 h-full w-full opacity-100 transition-opacity duration-200'
+                ? 'absolute inset-0 h-full w-full opacity-100 motion-safe:transition-opacity motion-safe:duration-200'
                 : 'pointer-events-none absolute inset-0 h-full w-full opacity-0'
             }
           >
             <Map
             ref={mapRef}
             initialViewState={BARRANQUILLA_DEFAULT_VIEW}
+            {...comparisonCamera?.view}
+            onMove={comparisonCamera?.onMove}
             mapStyle={mapStyle}
             style={{ width: '100%', height: '100%' }}
             canvasContextAttributes={{
@@ -644,7 +683,35 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             {/* Capas operativas de inmuebles — EXCLUSIVAS para rol Funcionario */}
             {role === 'funcionario' && filteredPropertiesGeoJSON ? (
               <>
-                {dimension === '3d' ? (
+                {vizMode === 'comparacion' ? (
+                  <Source id="comparison-properties" type="geojson" data={filteredPropertiesGeoJSON}>
+                    <Layer
+                      id="properties-unclustered"
+                      type="circle"
+                      paint={{
+                        'circle-color': ['get', 'color_hex'],
+                        'circle-radius': [
+                          'case',
+                          ['==', ['get', 'id_inmueble'], selectedPropertyId], 9,
+                          ['boolean', ['get', 'comparison_changed'], false], 7,
+                          4,
+                        ],
+                        'circle-stroke-width': [
+                          'case',
+                          ['==', ['get', 'id_inmueble'], selectedPropertyId], 3,
+                          ['boolean', ['get', 'comparison_changed'], false], 2,
+                          1,
+                        ],
+                        'circle-stroke-color': [
+                          'case',
+                          ['==', ['get', 'id_inmueble'], selectedPropertyId], '#0891b2',
+                          ['boolean', ['get', 'comparison_changed'], false], '#0f172a',
+                          '#ffffff',
+                        ],
+                      }}
+                    />
+                  </Source>
+                ) : dimension === '3d' ? (
                   <Source
                     key="properties-3d-source"
                     id="properties-3d-source"

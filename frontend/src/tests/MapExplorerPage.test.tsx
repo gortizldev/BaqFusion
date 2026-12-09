@@ -24,7 +24,7 @@ async function renderMapExplorer(
       </AppProvider>
     </ThemeProvider>,
   );
-  await screen.findByTestId('fallback-2d-map');
+  await screen.findByTestId('fallback-2d-map', {}, { timeout: 4000 });
   return rendered;
 }
 

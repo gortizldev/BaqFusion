@@ -44,6 +44,7 @@ export interface OperationalPropertyPointProperties {
   prioridad_inspeccion: string;
   prioridad_intervencion: string;
   color_hex: string;
+  comparison_changed?: boolean;
   is_pending_inspection: boolean;
 }
 
