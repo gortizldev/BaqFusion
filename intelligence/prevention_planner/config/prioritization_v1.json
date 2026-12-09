@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "inspeccion": ["urgente", "alta", "media", "baja"],
+  "elegibilidad": ["aplicable", "requiere_revision_tecnica", "pendiente_informacion"],
+  "alcance": ["zonal", "compartida", "individual"]
+}

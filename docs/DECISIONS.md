@@ -12,3 +12,4 @@
 | Monitoreo | Replay por etiqueta de hora local. Conservar cobertura declarada de estaciones a zonas. | Confirmar zona horaria, borde de la ventana, vigencia de umbrales y reglas multiestación. | RAIN-001 |
 | Persistencia | Archivos verificados para el MVP y repositorios desacoplados. | Acordar requisitos de persistencia de planes y criterio de migración a SQLite o PostGIS. | API-001, PLAN-001 |
 | Notificaciones | Integración externa diferida. | Revisar alcance, consentimiento, destinatarios y modo de demostración. | UI-004, QA-001 |
+| Plan preventivo | PLAN-001 mantiene los objetivos en su zona declarada, usa RISK-001 como ranking principal y registra referencias de costo pendientes de cantidad. | Fullstack acuerda la exposición autorizada de las dos colas, el filtro multiamenaza y una extensión versionada de elegibilidad y costos. El equipo de dominio valida reglas, viabilidad y compatibilidad. | PLAN-001, API-001, SIM-001, OPT-001 |
