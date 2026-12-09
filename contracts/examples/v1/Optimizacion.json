@@ -1,0 +1,30 @@
+{
+  "escenario_hipotetico": true,
+  "solicitud": {
+    "id_plan": "SINT-P1",
+    "presupuesto_cop": 1000000,
+    "objetivo": "maximizar_inmuebles_bajan_nivel",
+    "version_configuracion": "fixture"
+  },
+  "estado": "factible",
+  "ids_intervencion": [
+    "SINT-M1"
+  ],
+  "costo_total_cop": 1000000,
+  "valor_objetivo": 1,
+  "supuestos": [
+    "Costo y efecto ficticios."
+  ],
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}

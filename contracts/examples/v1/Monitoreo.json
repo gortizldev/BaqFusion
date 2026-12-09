@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id_estacion": "SINT-EST1",
+      "fecha_hora": "2026-09-01T00:00",
+      "zona_horaria": null,
+      "duracion_minutos": 60,
+      "lluvia_mm": 0,
+      "estado_lluvia": "disponible"
+    },
+    {
+      "id_estacion": "SINT-EST1",
+      "fecha_hora": "2026-09-01T01:00",
+      "zona_horaria": null,
+      "duracion_minutos": 60,
+      "lluvia_mm": null,
+      "estado_lluvia": "desconocido"
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 2
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}

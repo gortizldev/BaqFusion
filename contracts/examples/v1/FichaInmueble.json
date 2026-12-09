@@ -1,0 +1,119 @@
+{
+  "inmueble": {
+    "id_inmueble": "SINT-I1",
+    "tipo_amenaza": "inundacion",
+    "id_zona_declarada": "SINT-Z1",
+    "localidad": "Localidad sintética",
+    "barrio": "Barrio sintético",
+    "nivel_amenaza": "baja",
+    "ubicacion": {
+      "type": "Point",
+      "coordinates": [
+        -74.82,
+        11.02
+      ]
+    },
+    "uso": "Residencial",
+    "material_predominante": null,
+    "estado_estructural": "Regular",
+    "num_pisos": 1,
+    "area_construida_m2": 55,
+    "anio_construccion_aprox": 2026,
+    "fecha_ultima_visita": null,
+    "tiene_alcantarillado": false,
+    "tiene_muro_contencion": null,
+    "pendiente_terreno_pct": null,
+    "distancia_cauce_m": null,
+    "distancia_vegetacion_m": null,
+    "poblacion": {
+      "num_hogares": null,
+      "num_personas": null,
+      "menores_5": null,
+      "adultos_mayores": null,
+      "personas_discapacidad": null,
+      "estado_poblacion": "desconocido"
+    },
+    "cruce": {
+      "estado_cruce": "sin_coincidencia",
+      "poligonos_coincidentes": [],
+      "multiples_poligonos": false,
+      "multiples_zonas": false,
+      "nivel_declarado_coincide": null,
+      "distancia_cauce_calculada_m": null,
+      "estado_distancia_cauce_calculada": "desconocido"
+    },
+    "calidad": {
+      "estado_coordenadas": "normal",
+      "estado_estructural_datos": "incompleta",
+      "estado_social": "desconocido",
+      "estado_inspeccion": "sin_registro",
+      "estado_temporal": "sin_inconsistencia_detectada",
+      "estado_geoespacial": "sin_coincidencia",
+      "construccion_reciente": true,
+      "reciente_pendiente_inspeccion": true,
+      "motivos": [
+        "construcción_reciente_pendiente_de_inspección",
+        "estructura_sin_material_predominante",
+        "cruce_sin_coincidencia"
+      ],
+      "prioridad_inspeccion": "urgente"
+    }
+  },
+  "evaluaciones": [
+    {
+      "id_inmueble": "SINT-I1",
+      "tipo_amenaza": "inundacion",
+      "puntaje": null,
+      "nivel": null,
+      "estado_evaluacion": "pendiente",
+      "componentes": {
+        "amenaza": null,
+        "vulnerabilidad_fisica": null,
+        "vulnerabilidad_social": null,
+        "vulnerabilidad": null,
+        "exposicion": null
+      },
+      "factores": [],
+      "prioridad_intervencion": null,
+      "motivo_evaluacion": "Pendiente completar información estructural.",
+      "calidad": {
+        "estado_coordenadas": "normal",
+        "estado_estructural_datos": "incompleta",
+        "estado_social": "desconocido",
+        "estado_inspeccion": "sin_registro",
+        "estado_temporal": "sin_inconsistencia_detectada",
+        "estado_geoespacial": "sin_coincidencia",
+        "construccion_reciente": true,
+        "reciente_pendiente_inspeccion": true,
+        "motivos": [
+          "construcción_reciente_pendiente_de_inspección",
+          "estructura_sin_material_predominante",
+          "cruce_sin_coincidencia"
+        ],
+        "prioridad_inspeccion": "urgente"
+      },
+      "version_modelo": "fixture",
+      "version_configuracion": "fixture",
+      "fecha_evaluacion": null,
+      "procedencia": [
+        {
+          "conjunto": "fixture_sintetico_arch001",
+          "version": "1",
+          "fecha_corte": "2026-12-09"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}
