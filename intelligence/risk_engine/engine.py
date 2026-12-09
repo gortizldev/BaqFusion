@@ -1,7 +1,7 @@
 """Evaluación determinista por par inmueble–amenaza."""
 
 from dataclasses import dataclass
-from typing import Mapping
+from typing import Callable, Mapping
 
 from .components import aggregate, exposure, exposure_component, physical, social
 from .configuration import Configuration, LEVELS
@@ -50,7 +50,10 @@ class RiskEvaluator:
         features = self.provider.obtener(id_inmueble, amenaza, contexto.snapshot)
         return self.evaluate_features(features, amenaza, contexto)
 
-    def evaluate_features(self, features: Features, threat: str, context: Context) -> Evaluation:
+    def evaluate_features(
+        self, features: Features, threat: str, context: Context, *,
+        hypothetical: Callable[[Mapping[str, float]], Mapping[str, float]] | None = None,
+    ) -> Evaluation:
         config = self.configurations[threat]
         if features.property["tipo_amenaza"] != threat and not features.spatial_levels:
             raise ValueError("El par inmueble–amenaza carece de evidencia de aplicabilidad.")
@@ -70,6 +73,19 @@ class RiskEvaluator:
             social_score, sf, sm = aggregate(social_factors, config)
         exposure_score, ef, em = exposure_component(features, config, exposure(features, config))
         missing = tuple(hm + pm + sm + em)
+        if hypothetical is not None and not missing:
+            observed = dict(amenaza=hazard, vulnerabilidad_fisica=physical_score,
+                            vulnerabilidad_social=social_score, exposicion=exposure_score)
+            adjusted = hypothetical(dict(observed))
+            if adjusted.keys() != observed.keys() or any(
+                type(value) not in (int, float) or not 0 <= value <= 1
+                for value in adjusted.values()
+            ):
+                raise ValueError("Componentes hipotéticos fuera de la escala normalizada.")
+            hazard = adjusted["amenaza"]
+            physical_score = adjusted["vulnerabilidad_fisica"]
+            social_score = adjusted["vulnerabilidad_social"]
+            exposure_score = adjusted["exposicion"]
         vulnerability = (None if physical_score is None or social_score is None else
                          min(1, wf * physical_score + ws * social_score))
         score = None if missing else min(100, 100 * hazard * vulnerability * exposure_score)
@@ -84,6 +100,8 @@ class RiskEvaluator:
             f"Pesos efectivos físico y social: {wf:g} y {ws:g}. "
             "Los factores describen contribuciones matemáticas al índice de priorización."
         )
+        if hypothetical is not None and not missing:
+            explanation += " Los factores observados preceden al ajuste hipotético de componentes."
         dto = dict(
             id_inmueble=features.property["id_inmueble"], tipo_amenaza=threat,
             puntaje=score, nivel=level, estado_evaluacion="evaluable" if level else "no_evaluable",
