@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "tipo": "hipotesis_no_validada",
+  "perfiles": {
+    "conservador": {
+      "control_inundacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.05,
+        "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "estabilidad": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.05,
+        "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "vegetacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.05,
+        "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "mejoramiento": {
+        "componente": "vulnerabilidad_fisica",
+        "modo": "absoluto",
+        "unidad": "puntos_normalizados",
+        "valor": -0.05,
+        "justificacion": "Se ensaya un desplazamiento del componente físico tras un mejoramiento viable. Magnitud de ensayo para sensibilidad del índice."
+      }
+    },
+    "intermedio": {
+      "control_inundacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.15,
+        "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "estabilidad": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.15,
+        "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "vegetacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.15,
+        "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "mejoramiento": {
+        "componente": "vulnerabilidad_fisica",
+        "modo": "absoluto",
+        "unidad": "puntos_normalizados",
+        "valor": -0.15,
+        "justificacion": "Se ensaya un desplazamiento del componente físico tras un mejoramiento viable. Magnitud de ensayo para sensibilidad del índice."
+      }
+    },
+    "optimista": {
+      "control_inundacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.25,
+        "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "estabilidad": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.25,
+        "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "vegetacion": {
+        "componente": "amenaza",
+        "modo": "relativo",
+        "unidad": "fraccion",
+        "valor": -0.25,
+        "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice."
+      },
+      "mejoramiento": {
+        "componente": "vulnerabilidad_fisica",
+        "modo": "absoluto",
+        "unidad": "puntos_normalizados",
+        "valor": -0.25,
+        "justificacion": "Se ensaya un desplazamiento del componente físico tras un mejoramiento viable. Magnitud de ensayo para sensibilidad del índice."
+      }
+    }
+  }
+}
