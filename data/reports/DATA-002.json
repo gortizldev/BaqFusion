@@ -1,0 +1,130 @@
+{
+  "calidad": {
+    "estado_coordenadas": {
+      "corregida": 3,
+      "fuera_de_envolvente": 1,
+      "normal": 906
+    },
+    "estado_estructural_datos": {
+      "completa": 873,
+      "incompleta": 37
+    },
+    "estado_geoespacial": {
+      "sin_coincidencia": 147,
+      "solo_otras_zonas": 6,
+      "zona_declarada_confirmada": 757
+    },
+    "estado_inspección": {
+      "inválida": 27,
+      "sin_registro": 290,
+      "vencida": 495,
+      "vigente": 98
+    },
+    "estado_social": {
+      "desconocido": 22,
+      "disponible": 844,
+      "no_aplica": 23,
+      "parcial": 21
+    },
+    "estado_temporal": {
+      "requiere_revisión": 95,
+      "sin_inconsistencia_detectada": 815
+    }
+  },
+  "construcciones_recientes": 41,
+  "crs_intercambio": "EPSG:4326",
+  "crs_métrico": "EPSG:32618",
+  "cruce": {
+    "fuera_de_zona_declarada": 153,
+    "múltiples_polígonos": 373,
+    "múltiples_zonas": 13,
+    "nivel_sin_coincidencia": 4
+  },
+  "datos_sintéticos": true,
+  "eventos_excluidos": {
+    "posterior_al_corte": 1
+  },
+  "fecha_corte": "2026-12-09",
+  "filas_entrada": {
+    "estaciones_lluvia": 4,
+    "eventos_historicos": 140,
+    "hogares": 1220,
+    "inmuebles": 915,
+    "lluvia_horaria_sep2026": 2880
+  },
+  "filas_salida": {
+    "calidad_información.json": 910,
+    "estaciones_lluvia.json": 4,
+    "estaciones_zonas.json": 14,
+    "eventos_excluidos.json": 1,
+    "eventos_historicos.json": 139,
+    "eventos_ml.json": 139,
+    "hogares_agregados.json": 910,
+    "inmuebles.json": 910,
+    "integración_territorial.json": 910,
+    "precipitaciones.json": 2880,
+    "trazabilidad.json": 14,
+    "zonas.json": 14,
+    "zonas_amenaza.geojson": 35
+  },
+  "huellas_origen_sha256": {
+    "estaciones_lluvia.csv": "b7ed20137fdc4eb28577ec60f3c38403024e210f855ac88fd9ef2a5df2c80c69",
+    "eventos_historicos.csv": "34373703bdacc2ca07042e66a0a13ea3a44d826b7d5331d62a053323ee3f8660",
+    "hogares.csv": "224ac80a8e9ef0fa77bb257b4ca06519009ea3bd2865f4fe661fdcaeca6cdce4",
+    "inmuebles.csv": "28ba1b35dfc3cf41e4285435ce55dfeb25972ad840e95267ab904be00a13d2ac",
+    "lluvia_horaria_sep2026.csv": "9a6b9878e70fb6abfeffb153a69f28868fe728e6da3dc0b87a0e57832096a8c4",
+    "zonas_amenaza.geojson": "b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+  },
+  "inmuebles_por_amenaza": {
+    "deslizamiento": 340,
+    "incendio_forestal": 90,
+    "inundacion": 480
+  },
+  "motivos_calidad": {
+    "construcción_reciente_pendiente_de_inspección": 39,
+    "coordenada_corregida": 3,
+    "coordenada_fuera_de_envolvente": 1,
+    "cruce_sin_coincidencia": 147,
+    "cruce_solo_otras_zonas": 6,
+    "estructura_sin_estado_estructural": 22,
+    "estructura_sin_material_predominante": 15,
+    "evento_anterior_a_construcción": 85,
+    "información_social_desconocido": 22,
+    "información_social_parcial": 21,
+    "inspección_inválida": 27,
+    "inspección_sin_registro": 290,
+    "inspección_vencida": 495,
+    "múltiples_zonas_coincidentes": 13,
+    "nivel_declarado_sin_coincidencia": 4,
+    "visita_anterior_a_construcción": 27
+  },
+  "población": {
+    "discrepancias": {
+      "adultos_mayores": 0,
+      "menores_5": 0,
+      "num_hogares": 0,
+      "num_personas": 0,
+      "personas_discapacidad": 0
+    },
+    "estados": {
+      "disponible": 887,
+      "no_aplica": 23
+    },
+    "totales": {
+      "adultos_mayores": 431,
+      "menores_5": 865,
+      "num_hogares": 1220,
+      "num_personas": 4560,
+      "personas_discapacidad": 85
+    }
+  },
+  "reciente_desde_año": 2026,
+  "recientes_pendientes_inspección": 39,
+  "transformaciones": {
+    "eliminar_duplicado_exacto": 5,
+    "invertir_coordenadas_verificadas": 3,
+    "normalizar_barrio": 6
+  },
+  "versión": 1,
+  "vigencia_inspección_días": 365
+}

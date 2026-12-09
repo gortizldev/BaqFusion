@@ -30,7 +30,7 @@ def coordinates(row, extent):
     return "normal", Point(x, y)
 
 
-def audit_spatial(document, properties, events, stations):
+def zone_geometries(document):
     if document["type"] != "FeatureCollection":
         raise ValueError("Formato geográfico inesperado")
     declared = document.get("crs", {}).get("properties", {}).get("name")
@@ -64,6 +64,15 @@ def audit_spatial(document, properties, events, stations):
     # Zona UTM 18N para las geometrías de esta muestra sintética.
     if not (-78 <= extent[0] <= extent[2] <= -72 and 0 <= extent[1] <= extent[3] <= 84):
         raise ValueError("La extensión no corresponde a UTM 18N")
+    return declared, types, issues, polygons, lines, extent
+
+
+def covering_polygons(point, polygons):
+    return [attrs for attrs, geom in polygons if geom.covers(point)]
+
+
+def audit_spatial(document, properties, events, stations):
+    declared, types, issues, polygons, lines, extent = zone_geometries(document)
     projected_lines = gpd.GeoSeries([g for _, g in lines], crs=4326).to_crs(32618)
     point_status = [coordinates(row, extent) for row in properties]
     projected_points = gpd.GeoSeries([p for _, p in point_status], crs=4326).to_crs(32618)
@@ -76,7 +85,7 @@ def audit_spatial(document, properties, events, stations):
         result["evaluables"] += point is not None
         if point is None:
             continue
-        covering = [attrs for attrs, geom in polygons if geom.covers(point)]
+        covering = covering_polygons(point, polygons)
         own = {attrs["nivel_amenaza"] for attrs in covering if attrs["id_zona"] == row["id_zona"]}
         result["en_polígono_de_su_zona"] += bool(own)
         result["fuera_de_su_zona"] += not own
