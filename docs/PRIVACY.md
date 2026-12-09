@@ -1,0 +1,2 @@
+# Privacidad
+Solo sample sintético o datos abiertos citados. Roles funcionario y consulta pública, autorización en servidor. Público solo agregados por zona/barrio; nunca hogares, teléfonos ni puntos individuales. Minimizar campos y logs. No datos personales reales. Mensajes exclusivamente simulados, dirigidos a hogares solo con acepta_notificaciones=True; alertas generales por zona separadas. Revisión humana de medidas. No secretos en Git.

@@ -1,0 +1,2 @@
+# Futuro BAQ Vision
+CNN/U-Net o modelos preentrenados para segmentación de agua, vegetación, suelo y cambios; Sentinel-1/2, Dynamic World, DEM, Rasterio y Colab GPU opcional. FeatureProvider entrega variables georreferenciadas con fecha, resolución, procedencia e incertidumbre. Validar espacial y temporalmente con etiquetas reales. No fusionar puntos sintéticos con imágenes reales como si fueran predios verdaderos. Procesamiento satelital fuera del alcance evaluado.
