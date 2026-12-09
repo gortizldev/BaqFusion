@@ -10,6 +10,7 @@
 | SIM-001 | `feat/digital-twin` | Implementada, pendiente de revisión humana y coordinación con Fullstack | [BAQ Twin](../intelligence/digital_twin/README.md) · [Informe](../data/reports/SIM-001.md) |
 | ML-001 | `feat/machine-learning` | Motor experimental evaluado en Python 3.12.16, pendiente de revisión humana | [Auditoría y evaluación en CPU local](../data/reports/ML-001.md) |
 | OPT-001 | `feat/optimizer` | Motor y lote implementados, pendientes de revisión humana | [BAQ Optimizer](../intelligence/optimizer/README.md) · [Informe](../data/reports/OPT-001.md) |
+| RAIN-001 | `feat/rainfall-monitor` | Implementada, pendiente de revisión humana y coordinación con Fullstack | [BAQ Monitor](../intelligence/rainfall_monitor/README.md) · [Informe](../data/reports/RAIN-001.md) |
 
 Tras revisar ARCH-001, RISK-001 y API-001 pueden usar el contrato como base de implementación. UI-002 puede preparar sus adaptadores y fixtures. La integración operativa de UI-002 depende del motor y del API.
 
