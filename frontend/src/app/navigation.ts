@@ -30,6 +30,14 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'Map',
     allowedRoles: ['funcionario', 'publico'],
+    roadmapTask: 'UI-002',
+    plannedCapabilities: [
+      'Visualización interactiva 2D/3D con MapLibre GL JS y capas alternativas sin conexión.',
+      'Capas de amenaza (inundaciones, deslizamientos e incendios vegetales), cauces y zonas priorizadas.',
+      'Sincronización bidireccional entre mapa y listado de prioridad.',
+    ],
+    integrationNote:
+      'En consulta pública solo mostrará polígonos y resúmenes agregados por zona o barrio, sin puntos individuales de viviendas.',
   },
   {
     id: 'properties',

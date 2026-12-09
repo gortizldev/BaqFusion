@@ -60,6 +60,7 @@ export function OverviewPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="eyebrow inline-flex items-center gap-2"><Activity className="h-3 w-3 text-brand-coral" />Midnight Territorial Intelligence</span>
               <Badge variant="outline">DATA-002 · demostración sintética</Badge>
+              <Badge variant="pending">Backend y RISK-001 pendientes</Badge>
             </div>
             <h2
               id="panorama-heading"

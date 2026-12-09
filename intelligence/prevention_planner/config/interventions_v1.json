@@ -1,0 +1,591 @@
+{
+  "version": "1.0.0",
+  "intervenciones": [
+    {
+      "id": "inspeccion_inundacion",
+      "nombre": "Visita técnica de inundación",
+      "descripcion": "Verificar condiciones de campo y completar la evidencia del inmueble.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "inundacion"
+      ],
+      "alcance": "individual",
+      "condiciones": {},
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": "Visita técnica de evaluación",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "inspeccion",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inspeccion_deslizamiento",
+      "nombre": "Inspección geotécnica",
+      "descripcion": "Verificar condiciones de campo y completar la evidencia del inmueble.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "deslizamiento"
+      ],
+      "alcance": "individual",
+      "condiciones": {},
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": "Visita técnica de evaluación",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "inspeccion",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inspeccion_incendio_forestal",
+      "nombre": "Inspección preventiva de incendio",
+      "descripcion": "Verificar condiciones de campo y completar la evidencia del inmueble.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "incendio_forestal"
+      ],
+      "alcance": "individual",
+      "condiciones": {},
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": "Visita técnica de evaluación",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "inspeccion",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "comunicar",
+      "nombre": "Comunicación preventiva",
+      "descripcion": "Preparar orientación territorial sobre la amenaza documentada.",
+      "categoria": "comunicar",
+      "amenazas": [
+        "inundacion",
+        "deslizamiento",
+        "incendio_forestal"
+      ],
+      "alcance": "zonal",
+      "condiciones": {},
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": null,
+      "revision_profesional": false,
+      "incompatible_con": [],
+      "compatible_con": [
+        "vigilancia_ladera",
+        "vigilancia_incendio",
+        "vigilancia_cauce"
+      ],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mejoramiento",
+      "nombre": "Evaluar mejoramiento estructural",
+      "descripcion": "Revisar el estado y material de la vivienda y valorar alternativas de mejoramiento.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "inundacion",
+        "deslizamiento",
+        "incendio_forestal"
+      ],
+      "alcance": "individual",
+      "condiciones": {
+        "estado_estructural": [
+          "Regular",
+          "Malo"
+        ],
+        "uso": [
+          "Residencial",
+          "Mixto"
+        ]
+      },
+      "evidencia_requerida": [
+        "material_predominante"
+      ],
+      "informacion_para_ejecucion": [
+        "diagnóstico y viabilidad estructural"
+      ],
+      "componente": "vulnerabilidad_fisica",
+      "referencia": "Mejoramiento estructural de vivienda",
+      "revision_profesional": true,
+      "incompatible_con": [
+        "reubicacion"
+      ],
+      "compatible_con": [],
+      "dependencias": [
+        "visita_verificada"
+      ],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "reubicacion",
+      "nombre": "Evaluar alternativas de reubicación",
+      "descripcion": "Revisar alternativas de permanencia y traslado con evaluación social y técnica.",
+      "categoria": "reubicar",
+      "amenazas": [
+        "inundacion",
+        "deslizamiento"
+      ],
+      "alcance": "individual",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta"
+        ],
+        "estado_estructural": [
+          "Malo"
+        ],
+        "uso": [
+          "Residencial",
+          "Mixto"
+        ]
+      },
+      "evidencia_requerida": [
+        "exposicion"
+      ],
+      "informacion_para_ejecucion": [
+        "viabilidad social y predial del destino"
+      ],
+      "componente": "exposicion",
+      "referencia": "Reubicación de vivienda (VIP/VIS)",
+      "revision_profesional": true,
+      "incompatible_con": [
+        "mejoramiento"
+      ],
+      "compatible_con": [],
+      "dependencias": [
+        "visita_verificada"
+      ],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "drenaje_inundacion",
+      "nombre": "Evaluar drenaje local",
+      "descripcion": "Verificar condiciones de drenaje y servicio de alcantarillado.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "inundacion"
+      ],
+      "alcance": "individual",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ],
+        "tiene_alcantarillado": [
+          false
+        ]
+      },
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [
+        "inventario y capacidad del drenaje"
+      ],
+      "componente": "amenaza",
+      "referencia": null,
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "control_inundacion",
+      "nombre": "Evaluar control de inundaciones",
+      "descripcion": "Estudiar alternativas de control en el cauce.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "inundacion"
+      ],
+      "alcance": "compartida",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta"
+        ]
+      },
+      "evidencia_requerida": [
+        "distancia_cauce_m"
+      ],
+      "informacion_para_ejecucion": [
+        "delimitación del tramo y estudio hidráulico"
+      ],
+      "componente": "amenaza",
+      "referencia": "Obra de control de inundaciones (canalización de cauce)",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vigilancia_cauce",
+      "nombre": "Vigilancia de cauces",
+      "descripcion": "Verificar el estado del cauce y considerar necesidades de mantenimiento.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "inundacion"
+      ],
+      "alcance": "zonal",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [
+        "distancia_cauce_m"
+      ],
+      "informacion_para_ejecucion": [
+        "tramo y frecuencia de mantenimiento verificados"
+      ],
+      "componente": null,
+      "referencia": "Limpieza y mantenimiento de cauce",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [
+        "comunicar"
+      ],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "lluvia",
+      "nombre": "Monitoreo de precipitaciones",
+      "descripcion": "Revisar la cobertura declarada de estaciones y la disponibilidad de observaciones.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "inundacion"
+      ],
+      "alcance": "zonal",
+      "condiciones": {},
+      "evidencia_requerida": [
+        "estaciones_zona"
+      ],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": null,
+      "revision_profesional": false,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "estabilidad",
+      "nombre": "Evaluar estabilidad del terreno",
+      "descripcion": "Revisar la pendiente documentada y solicitar evaluación geotécnica.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "deslizamiento"
+      ],
+      "alcance": "compartida",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [
+        "pendiente_terreno_pct"
+      ],
+      "informacion_para_ejecucion": [
+        "estudio geotécnico"
+      ],
+      "componente": "amenaza",
+      "referencia": null,
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "muro",
+      "nombre": "Evaluar contención en ladera",
+      "descripcion": "Revisar la necesidad y viabilidad de contención en inmuebles sin muro registrado.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "deslizamiento"
+      ],
+      "alcance": "individual",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ],
+        "tiene_muro_contencion": [
+          false
+        ]
+      },
+      "evidencia_requerida": [
+        "pendiente_terreno_pct"
+      ],
+      "informacion_para_ejecucion": [
+        "evaluación geotécnica y longitud verificada"
+      ],
+      "componente": "vulnerabilidad_fisica",
+      "referencia": "Muro de contención en ladera",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "drenaje_ladera",
+      "nombre": "Evaluar drenaje en ladera",
+      "descripcion": "Revisar las condiciones de escorrentía y drenaje en la ladera.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "deslizamiento"
+      ],
+      "alcance": "compartida",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [
+        "pendiente_terreno_pct"
+      ],
+      "informacion_para_ejecucion": [
+        "tramo verificado y evaluación del drenaje"
+      ],
+      "componente": "amenaza",
+      "referencia": "Drenaje y manejo de aguas en ladera",
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vigilancia_ladera",
+      "nombre": "Vigilancia de ladera",
+      "descripcion": "Organizar la observación preventiva de la ladera.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "deslizamiento"
+      ],
+      "alcance": "zonal",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": null,
+      "revision_profesional": false,
+      "incompatible_con": [],
+      "compatible_con": [
+        "comunicar"
+      ],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vegetacion",
+      "nombre": "Evaluar gestión de vegetación",
+      "descripcion": "Revisar el borde de vegetación y las alternativas de gestión.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "incendio_forestal"
+      ],
+      "alcance": "compartida",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [
+        "distancia_vegetacion_m"
+      ],
+      "informacion_para_ejecucion": [
+        "área y permisos verificados"
+      ],
+      "componente": "amenaza",
+      "referencia": "Franja cortafuego y limpieza de vegetación",
+      "revision_profesional": true,
+      "incompatible_con": [
+        "cortafuego"
+      ],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cortafuego",
+      "nombre": "Evaluar alternativas de cortafuego",
+      "descripcion": "Estudiar alternativas de separación respecto a la cobertura vegetal.",
+      "categoria": "mitigar",
+      "amenazas": [
+        "incendio_forestal"
+      ],
+      "alcance": "compartida",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta"
+        ]
+      },
+      "evidencia_requerida": [
+        "distancia_vegetacion_m"
+      ],
+      "informacion_para_ejecucion": [
+        "área y permisos verificados"
+      ],
+      "componente": "amenaza",
+      "referencia": "Franja cortafuego y limpieza de vegetación",
+      "revision_profesional": true,
+      "incompatible_con": [
+        "vegetacion"
+      ],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "vigilancia_incendio",
+      "nombre": "Vigilancia preventiva de incendio",
+      "descripcion": "Organizar observación de la cobertura vegetal expuesta.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "incendio_forestal"
+      ],
+      "alcance": "zonal",
+      "condiciones": {
+        "nivel_amenaza": [
+          "alta",
+          "media"
+        ]
+      },
+      "evidencia_requerida": [],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": null,
+      "revision_profesional": false,
+      "incompatible_con": [],
+      "compatible_con": [
+        "comunicar"
+      ],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    },
+    {
+      "id": "exposicion_incendio",
+      "nombre": "Revisar exposición a incendio",
+      "descripcion": "Verificar las condiciones de exposición del inmueble y su entorno.",
+      "categoria": "vigilar",
+      "amenazas": [
+        "incendio_forestal"
+      ],
+      "alcance": "individual",
+      "condiciones": {},
+      "evidencia_requerida": [
+        "distancia_vegetacion_m",
+        "exposicion"
+      ],
+      "informacion_para_ejecucion": [],
+      "componente": null,
+      "referencia": null,
+      "revision_profesional": true,
+      "incompatible_con": [],
+      "compatible_con": [],
+      "dependencias": [],
+      "cola": "preventiva",
+      "restricciones": [
+        "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+      ],
+      "estado_validacion": "candidata",
+      "version": "1.0.0"
+    }
+  ]
+}

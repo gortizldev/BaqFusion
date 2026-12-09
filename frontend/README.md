@@ -21,8 +21,8 @@ La aplicación quedará disponible en `http://localhost:5173`.
 ## Rutas principales
 
 - `/`: Landing pública institucional (`hero-1` adaptado).
-- `/panorama`: Centro de inteligencia territorial (`app-shell-2` adaptado, indicadores `DATA-002` y **BAQ Data Confidence**).
-- `/mapa-riesgos`: **Explorador territorial interactivo 2D/3D (UI-002)** con MapLibre GL JS + `react-map-gl`, worker empaquetado por Vite, agrupación WebGL para 910 inmuebles, columnas analíticas 3D por puntaje, estilo cartográfico local sin conexión, estilos vectoriales OpenFreeMap y respaldo 2D cuando WebGL no puede funcionar.
+- `/panorama`: Centro de inteligencia territorial (`app-shell-2` adaptado, indicadores `DATA-002`, motores y reportes de Intelligence, y **BAQ Data Confidence**).
+- `/mapa-riesgos`: Explorador territorial interactivo 2D/3D (`UI-002`) con MapLibre GL JS + `react-map-gl`, worker empaquetado por Vite, huellas volumétricas del mapa base, agrupación WebGL para puntos de demostración, estilo cartográfico local y respaldo 2D cuando WebGL no está disponible.
 - `/consulta-publica`: Consulta ciudadana exclusivamente agregada por zona o barrio.
 - `/acceso`: Pantalla de autenticación de funcionarios (`auth-5` adaptado, con aviso explícito de que `API-001` aún no está conectado).
 - Módulos pendientes (`UI-002` ficha/ranking, `UI-003`, `UI-004`, `API-001`): rutas activas con ficha de alcance y estado explícito `Pendiente`.
@@ -30,10 +30,12 @@ La aplicación quedará disponible en `http://localhost:5173`.
 ## Explorador territorial 2D/3D (`UI-002`)
 
 - **Geoespacial:** consume GeoJSON en `EPSG:4326` (orden `[longitud, latitud]`) alineado con los contratos `ARCH-001` (`contracts/openapi.yaml`).
-- **Modo 3D analítico:** genera prismas hexagonales alrededor de las coordenadas únicamente para representar el puntaje de riesgo (`0–100`), aclarando en pantalla que no representa la altura física ni catastral del edificio.
+- **Modo 3D:** extruye huellas de edificios del esquema `openmaptiles/building` usando `render_height`/`render_min_height`. La calidad y procedencia de alturas varía; no son medidas catastrales. Los puntos sintéticos de riesgo permanecen como puntos, no se vinculan con esos edificios ni representan alturas reales.
 - **Mapa base y disponibilidad offline:** el mapa usa OpenFreeMap Positron o Dark, con atribución de OpenFreeMap/OpenMapTiles/OpenStreetMap en el control nativo de MapLibre. El selector conserva un estilo local sin teselas; la vista satelital no se ofrece porque no hay una fuente autorizada configurada.
-- **Muestra sintética:** inmuebles, cauces, estaciones y zonas se identifican como fixtures ilustrativos. Sus coordenadas se conservan tal como están en el dataset y no se presentan como ubicaciones o riesgos reales de Barranquilla. Los puntajes de demostración no sustituyen las salidas RISK-001; su conexión queda pendiente de API-001.
+- **Muestra sintética:** inmuebles, cauces, estaciones y zonas se identifican como fixtures ilustrativos. Sus coordenadas se conservan tal como están en el dataset y no se presentan como ubicaciones o riesgos reales de Barranquilla. Los puntajes de demostración no sustituyen las salidas del motor RISK-001; su conexión queda pendiente de API-001.
 - **Privacidad:** en vista `Consulta pública`, las coordenadas individuales de inmuebles no se cargan ni se buscan; las zonas suprimidas muestran `"Dato protegido"`. La autorización definitiva se aplicará en el servidor (`API-001`).
+
+La auditoría geoespacial, sus fuentes y limitaciones, y el roadmap 3D están en [`docs/MAP_3D_AUDIT.md`](../docs/MAP_3D_AUDIT.md). Los contratos e interfaces de los motores de Intelligence están en [`docs/INTELLIGENCE_INTEGRATION.md`](../docs/INTELLIGENCE_INTEGRATION.md).
 
 ## Scripts disponibles
 

@@ -1,6 +1,7 @@
 import { Command, LogIn, Menu, Shield, Users, Activity } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getGroupForModule, getModuleByPath } from '@/app/navigation';
+import { Badge } from '@/components/ui/badge';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -80,6 +81,9 @@ export function TopHeader({
               <h1 className="truncate text-sm font-medium text-foreground sm:text-base">
                 {currentModule ? currentModule.label : 'Página no encontrada'}
               </h1>
+              <Badge variant="petrol" className="hidden md:inline-flex">
+                Demo · DATA-002
+              </Badge>
             </div>
           </div>
         </div>

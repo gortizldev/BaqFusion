@@ -29,12 +29,15 @@ export function PublicLookupPage() {
           </div>
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-foreground">
-              Vista pública de demostración
+              Consulta ciudadana agregada por zona y barrio
             </h2>
             <p className="text-sm text-muted-foreground">
-              Los registros visibles son fixtures sintéticos de interfaz, no resultados territoriales validados.{' '}
+              Esta vista muestra exclusivamente resúmenes territoriales agregados.{' '}
               <strong className="text-foreground">
-                No representan riesgo real en Barranquilla ni deben usarse para tomar decisiones. La API todavía no está conectada.
+                Los datos visibles son sintéticos: no representan riesgo real en
+                Barranquilla ni deben usarse para tomar decisiones. No incluye nombres,
+                números telefónicos, direcciones exactas ni información individual de
+                hogares; la API todavía no está conectada.
               </strong>
             </p>
           </div>
@@ -60,7 +63,7 @@ export function PublicLookupPage() {
                   <div>
                     <CardTitle>{zone.zoneName}</CardTitle>
                     <CardDescription>
-                      Registro de ejemplo · {zone.zoneCode}
+                      {zone.barrio} · {zone.localidad}
                     </CardDescription>
                   </div>
                   <RiskLevelBadge level={zone.riskLevel} score={zone.riskScore} />
@@ -72,7 +75,7 @@ export function PublicLookupPage() {
                     <HazardIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     {hazardMeta.shortLabel}
                   </Badge>
-                  <Badge variant="neutral">Fixture sintético</Badge>
+                  <Badge variant="neutral">Agregado demo · {zone.zoneCode}</Badge>
                 </div>
 
                 <p className="text-foreground">
@@ -88,7 +91,9 @@ export function PublicLookupPage() {
                 </p>
 
                 <p className="tabular-nums text-xs text-muted-foreground">
-                  {formatNumber(zone.estimatedPopulation)} personas de muestra (valor sintético agregado).
+                  Población estimada en el sector: ~
+                  {formatNumber(zone.estimatedPopulation)} personas (dato sintético
+                  agregado).
                 </p>
               </CardContent>
             </Card>

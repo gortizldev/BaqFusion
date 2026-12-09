@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "presupuestos_cop": [0, 100000000, 250000000, 500000000, 1000000000],
+  "perfil_base": "intermedio",
+  "limite_segundos": 15,
+  "zona_demostracion": "ZI-05",
+  "dependencias_hipoteticas": ["visita_verificada"],
+  "traslado_hipotetico": true
+}

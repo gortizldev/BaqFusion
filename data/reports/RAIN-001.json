@@ -1,0 +1,527 @@
+{
+  "artefactos": {
+    "01-lluvia-horaria.png": {
+      "bytes": 98852,
+      "sha256": "3bb240e1d04b497316382cc0632ea53c45ef44d1199abb15faa7eb46ab2e78e5"
+    },
+    "02-acumulacion-24h.png": {
+      "bytes": 98105,
+      "sha256": "d36c5f7068940f5005fedbe39b65600041cdfeb2e4126af1a1334a67fd1e68a3"
+    },
+    "03-comparacion-estaciones.png": {
+      "bytes": 26276,
+      "sha256": "447d6c96de0ec2cfd40f8490ab1a9845feda90703ecddfc367fbbf9bf2049c14"
+    },
+    "04-umbrales.png": {
+      "bytes": 139908,
+      "sha256": "e23a1d081d4e8372f4c0114697bca97e7ec86d8d60074244e4600566a744576e"
+    },
+    "05-condiciones.png": {
+      "bytes": 40638,
+      "sha256": "46151cbb74bd59e981ca922dce0ba1911f8e76fac2a02de8fb6ba60c7e2b8736"
+    },
+    "06-cobertura.png": {
+      "bytes": 103921,
+      "sha256": "9207bd9f38cd829313f9015c625089ec85a9e5772fea173de5dfe91cd6a1d759"
+    },
+    "acumulaciones.json": {
+      "bytes": 3290036,
+      "sha256": "37ee474b7b8bff1ad8b0758ff6d6e7e306f4672db04fa068254305e423280aed"
+    },
+    "alertas.json": {
+      "bytes": 67952,
+      "sha256": "20f27c62fbda8f32114ad9147d1eebdf4b823cb705aebaa4a1d09f583f8cb38e"
+    },
+    "evaluaciones.json": {
+      "bytes": 7681714,
+      "sha256": "34da7f06b19be9197903b12e84e5c01108c55836adf190e1d53fcf851330b67e"
+    },
+    "indicadores.json": {
+      "bytes": 339545,
+      "sha256": "66056b531e3953a23f79b09a7b09ef3016f2c27b5d930a5e79209d289473fab1"
+    },
+    "mapa.geojson.json": {
+      "bytes": 20277,
+      "sha256": "b6553589b1162f7c95a189b16c15490ac0d48c14708675248a22e3264a02799d"
+    },
+    "monitoreo_arch001.json": {
+      "bytes": 3827,
+      "sha256": "89fba81a513676029ac31a14e30d39bad89dc4ba8230ff64c32b3cbb902d3dec"
+    },
+    "replay.json": {
+      "bytes": 1000849,
+      "sha256": "a4405d13d9e2745e49246448977345df73fdee61100ea1000e24d15d9eacace5"
+    },
+    "series.json": {
+      "bytes": 276534,
+      "sha256": "a699d8dfd187537fb161471387820b17f691f8e0e581c456c23e91593556fbd1"
+    }
+  },
+  "auditoria": {
+    "ceros": 2663,
+    "desconocido": 0,
+    "disponible": 2880,
+    "duplicados": 0,
+    "faltante": 0,
+    "inversiones_cronologicas": 0,
+    "inválido": 0,
+    "registros_esperados": 2880,
+    "registros_origen": 2880
+  },
+  "bytes_operativos": 13190884,
+  "cobertura": {
+    "ZD-01": [
+      "EST-03"
+    ],
+    "ZD-02": [
+      "EST-01"
+    ],
+    "ZD-03": [
+      "EST-01"
+    ],
+    "ZD-04": [
+      "EST-01"
+    ],
+    "ZD-05": [
+      "EST-01"
+    ],
+    "ZF-01": [
+      "EST-01"
+    ],
+    "ZF-02": [
+      "EST-04"
+    ],
+    "ZI-01": [
+      "EST-02"
+    ],
+    "ZI-02": [
+      "EST-03"
+    ],
+    "ZI-03": [
+      "EST-03"
+    ],
+    "ZI-04": [
+      "EST-01"
+    ],
+    "ZI-05": [
+      "EST-01"
+    ],
+    "ZI-06": [
+      "EST-04"
+    ],
+    "ZI-07": [
+      "EST-04"
+    ]
+  },
+  "fin": "2026-09-30T23:00",
+  "indicadores": {
+    "alertas_finalizadas": 23,
+    "alertas_iniciadas": 23,
+    "condiciones_activas_al_corte": 0,
+    "duracion_episodios": [
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-01/2026-09-09T16:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "deslizamiento/ZD-03/2026-09-12T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "deslizamiento/ZD-04/2026-09-12T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-04/2026-09-12T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-05/2026-09-12T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-04/2026-09-12T16:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-05/2026-09-12T16:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-06/2026-09-13T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-06/2026-09-13T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-07/2026-09-13T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 2.0,
+        "id_alerta": "inundacion/ZI-01/2026-09-16T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-06/2026-09-19T17:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-06/2026-09-20T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-07/2026-09-20T13:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-06/2026-09-20T17:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-04/2026-09-22T19:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-05/2026-09-22T19:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "deslizamiento/ZD-01/2026-09-29T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-02/2026-09-29T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-03/2026-09-29T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "deslizamiento/ZD-01/2026-09-30T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-02/2026-09-30T18:00"
+      },
+      {
+        "censurada_al_corte": false,
+        "horas_transcurridas": 1.0,
+        "id_alerta": "inundacion/ZI-03/2026-09-30T18:00"
+      }
+    ],
+    "estaciones_con_mediciones_validas": 4,
+    "estaciones_disponibles": 4,
+    "estados_zona_hora": {
+      "alcanzado": 24,
+      "no_evaluable": 1440,
+      "sin_superacion": 8616
+    },
+    "horas_condicion_por_dia": {
+      "2026-09-09": 1,
+      "2026-09-12": 6,
+      "2026-09-13": 3,
+      "2026-09-16": 2,
+      "2026-09-19": 1,
+      "2026-09-20": 3,
+      "2026-09-22": 2,
+      "2026-09-29": 3,
+      "2026-09-30": 3
+    },
+    "horas_condicion_por_zona": {
+      "ZD-01": 2,
+      "ZD-03": 1,
+      "ZD-04": 1,
+      "ZI-01": 3,
+      "ZI-02": 2,
+      "ZI-03": 2,
+      "ZI-04": 3,
+      "ZI-05": 3,
+      "ZI-06": 5,
+      "ZI-07": 2
+    },
+    "maximos_mm_por_estacion_y_ventana": {
+      "EST-01": {
+        "1": 31.9,
+        "12": 65.6,
+        "24": 68.9,
+        "3": 39.1,
+        "6": 61.4
+      },
+      "EST-02": {
+        "1": 38.0,
+        "12": 97.3,
+        "24": 103.1,
+        "3": 70.5,
+        "6": 86.2
+      },
+      "EST-03": {
+        "1": 43.0,
+        "12": 95.7,
+        "24": 95.7,
+        "3": 56.8,
+        "6": 82.2
+      },
+      "EST-04": {
+        "1": 47.0,
+        "12": 124.4,
+        "24": 132.6,
+        "3": 83.4,
+        "6": 124.4
+      }
+    },
+    "precipitacion_total_observada_mm": {
+      "EST-01": 353.0,
+      "EST-02": 380.1,
+      "EST-03": 377.3,
+      "EST-04": 454.59999999999997
+    },
+    "registros_disponibles": 2880,
+    "registros_esperados": 2880,
+    "umbrales_evaluables_zona_hora": 8640,
+    "umbrales_no_evaluables_zona_hora": 1440,
+    "umbrales_originales": 12,
+    "ventanas_por_calidad": {
+      "12h_completa": 2836,
+      "12h_incompleta": 44,
+      "1h_completa": 2880,
+      "24h_completa": 2788,
+      "24h_incompleta": 92,
+      "3h_completa": 2872,
+      "3h_incompleta": 8,
+      "6h_completa": 2860,
+      "6h_incompleta": 20
+    },
+    "zonas_cubiertas": [
+      "ZD-01",
+      "ZD-02",
+      "ZD-03",
+      "ZD-04",
+      "ZD-05",
+      "ZF-01",
+      "ZF-02",
+      "ZI-01",
+      "ZI-02",
+      "ZI-03",
+      "ZI-04",
+      "ZI-05",
+      "ZI-06",
+      "ZI-07"
+    ],
+    "zonas_sin_cobertura": []
+  },
+  "inicio": "2026-09-01T00:00",
+  "lote": "1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+  "meta": {
+    "config_sha256": "ff1ab63210fb01b3d50bc384a5aed78a14bfe18e56a0287681022a129f98fbe5",
+    "datos_sinteticos": true,
+    "diccionario_sha256": "325c12be1288eb9c79272247936d90134366f155c38a34818d625127f6eab872",
+    "fecha_corte": "2026-12-09",
+    "fuentes_originales_verificadas": {
+      "estaciones_lluvia.csv": "b7ed20137fdc4eb28577ec60f3c38403024e210f855ac88fd9ef2a5df2c80c69",
+      "eventos_historicos.csv": "34373703bdacc2ca07042e66a0a13ea3a44d826b7d5331d62a053323ee3f8660",
+      "lluvia_horaria_sep2026.csv": "9a6b9878e70fb6abfeffb153a69f28868fe728e6da3dc0b87a0e57832096a8c4",
+      "zonas_amenaza.geojson": "b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    "snapshot": "DATA-002-v1:89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+    "version": "1.0.0",
+    "zona_horaria": null
+  },
+  "rendimiento": {
+    "acumulaciones_ms": 53.61818600067636,
+    "consulta_frame_e_historial_p50_ms": 0.00583099972573109,
+    "consulta_frame_e_historial_p95_ms": 0.006832997314631939,
+    "consultas": 720,
+    "evaluacion_umbrales_ms": 31.057596042955993,
+    "procesamiento_completo_ms": 1922.138879999693,
+    "python": "3.12.16"
+  },
+  "umbrales": [
+    {
+      "amenaza": "deslizamiento",
+      "estado_origen": "disponible",
+      "id_zona": "ZD-01",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 35,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "deslizamiento",
+      "estado_origen": "disponible",
+      "id_zona": "ZD-02",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 35,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "deslizamiento",
+      "estado_origen": "disponible",
+      "id_zona": "ZD-03",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 30,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "deslizamiento",
+      "estado_origen": "disponible",
+      "id_zona": "ZD-04",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 30,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "deslizamiento",
+      "estado_origen": "disponible",
+      "id_zona": "ZD-05",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 35,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "incendio_forestal",
+      "estado_origen": "no_aplica",
+      "id_zona": "ZF-01",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": null,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "incendio_forestal",
+      "estado_origen": "no_aplica",
+      "id_zona": "ZF-02",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": null,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-01",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 25,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-02",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 30,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-03",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 30,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-04",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 20,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-05",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 20,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-06",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 25,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    {
+      "amenaza": "inundacion",
+      "estado_origen": "disponible",
+      "id_zona": "ZI-07",
+      "procedencia": "zonas_amenaza.geojson:umbral_lluvia_mm_h",
+      "unidad": "mm/h",
+      "validacion": "sintetico_sin_validacion_operativa",
+      "valor": 40,
+      "ventana_horas": 1,
+      "version": "DATA-002-v1:b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    }
+  ],
+  "ventanas_horas": [
+    1,
+    3,
+    6,
+    12,
+    24
+  ]
+}
