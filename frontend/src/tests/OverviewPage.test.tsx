@@ -111,11 +111,11 @@ describe('OverviewPage (/panorama) y PublicLookupPage', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /consulta ciudadana agregada por zona y barrio/i,
+        name: /vista pública de demostración/i,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/no incluye nombres, números telefónicos, direcciones exactas/i),
+      screen.getByText(/no representan riesgo real en barranquilla/i),
     ).toBeInTheDocument();
   });
 });

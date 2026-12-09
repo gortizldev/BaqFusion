@@ -11,21 +11,26 @@ function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-function renderMapExplorer(initialRole: UserRole = 'funcionario') {
-  return render(
+async function renderMapExplorer(
+  initialRole: UserRole = 'funcionario',
+  initialEntry = '/mapa-riesgos',
+) {
+  const rendered = render(
     <ThemeProvider defaultTheme="light">
       <AppProvider initialRole={initialRole}>
-        <MemoryRouter initialEntries={['/mapa-riesgos']}>
+        <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
+  await screen.findByTestId('fallback-2d-map');
+  return rendered;
 }
 
 describe('MapExplorerPage (/mapa-riesgos)', () => {
-  it('renderiza el explorador con respaldo 2D automático sin errores en entorno sin WebGL', () => {
-    renderMapExplorer('funcionario');
+  it('renderiza el explorador con respaldo 2D automático sin errores en entorno sin WebGL', async () => {
+    await renderMapExplorer('funcionario');
 
     expect(screen.getByTestId('fallback-2d-map')).toBeInTheDocument();
     expect(screen.getByText(/14 zonas/i)).toBeInTheDocument();
@@ -34,7 +39,7 @@ describe('MapExplorerPage (/mapa-riesgos)', () => {
 
   it('selecciona una zona y abre el panel contextual con cierre por Escape', async () => {
     const user = userEvent.setup();
-    renderMapExplorer('funcionario');
+    await renderMapExplorer('funcionario');
 
     await user.click(screen.getByRole('button', { name: /ZONA-01/i }));
 
@@ -54,7 +59,7 @@ describe('MapExplorerPage (/mapa-riesgos)', () => {
 
   it('busca un inmueble en modo funcionario y muestra sus 14 campos operativos y BAQ Data Confidence', async () => {
     const user = userEvent.setup();
-    renderMapExplorer('funcionario');
+    await renderMapExplorer('funcionario');
 
     const searchInput = screen.getByRole('searchbox', {
       name: /buscador territorial/i,
@@ -77,16 +82,27 @@ describe('MapExplorerPage (/mapa-riesgos)', () => {
     expect(within(panel).getByRole('link', { name: /simulador/i })).toBeInTheDocument();
   });
 
-  it('desactiva el modo 3D cuando está activo el respaldo sin WebGL', () => {
-    renderMapExplorer('funcionario');
+  it('desactiva el modo 3D cuando está activo el respaldo sin WebGL', async () => {
+    await renderMapExplorer('funcionario');
 
     expect(screen.getByRole('button', { name: /^3D$/i })).toBeDisabled();
     expect(screen.getByTestId('fallback-2d-map')).toBeInTheDocument();
   });
 
+  it('mantiene 2D activo si una URL solicita 3D pero WebGL no está disponible', async () => {
+    await renderMapExplorer('funcionario', '/mapa-riesgos?view=3d');
+
+    expect(screen.getByRole('button', { name: /^2D$/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /^3D$/i })).toBeDisabled();
+    expect(screen.getByText(/respaldo 2d/i)).toBeInTheDocument();
+  });
+
   it('permite abrir selector de capas, alternar capas activas y distinguir capas pendientes', async () => {
     const user = userEvent.setup();
-    renderMapExplorer('funcionario');
+    await renderMapExplorer('funcionario');
 
     await user.click(screen.getByRole('button', { name: /^capas$/i }));
 
@@ -104,7 +120,7 @@ describe('MapExplorerPage (/mapa-riesgos)', () => {
 
   it('aplica privacidad en consulta pública: sin puntos de inmuebles y muestra Dato protegido en zonas suprimidas', async () => {
     const user = userEvent.setup();
-    renderMapExplorer('funcionario');
+    await renderMapExplorer('funcionario');
 
     // Cambiar a rol Consulta pública desde TopHeader
     await user.click(screen.getByRole('button', { name: /consulta pública/i }));

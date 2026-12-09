@@ -28,7 +28,7 @@ export const TERRITORIAL_LAYERS: TerritorialLayerConfig[] = [
   {
     id: 'inmuebles',
     label: 'Inmuebles (910)',
-    description: 'Puntos operativos con agrupación WebGL y columnas 3D por puntaje.',
+    description: 'Puntos operativos de riesgo; huellas 3D proceden de OpenFreeMap y no se asocian al lote sintético.',
     category: 'base',
     status: 'active',
     defaultVisible: true,

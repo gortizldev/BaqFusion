@@ -1,12 +1,3 @@
-import type {
-  AmenazaCodigo,
-  EstadoEvaluacionDTO,
-  GeoJsonFeatureCollection,
-  GeoJsonPolygon,
-  NivelRiesgoDTO,
-} from '@/types/contracts';
-import { DISPLAY_RISK_META, resolveDisplayRiskState } from '@/utils/contractMeta';
-
 export const BARRANQUILLA_DEFAULT_VIEW = {
   longitude: -74.804,
   latitude: 10.982,
@@ -52,82 +43,6 @@ export function getPolygonBbox(
     if (lat > maxLat) maxLat = lat;
   }
   return [minLon, minLat, maxLon, maxLat];
-}
-
-/**
- * Genera un prisma hexagonal analítico centrado en [lon, lat] (EPSG:4326).
- * Representa una columna de métrica territorial, NO la huella catastral física del edificio.
- */
-export function createAnalyticalPrismRing(
-  lon: number,
-  lat: number,
-  radiusMeters = 18,
-): [number, number][] {
-  const metersPerDegLat = 110574;
-  const metersPerDegLon = 111320 * Math.cos((lat * Math.PI) / 180);
-  const dLat = radiusMeters / metersPerDegLat;
-  const dLon = radiusMeters / metersPerDegLon;
-
-  const ring: [number, number][] = [];
-  const sides = 6;
-  for (let i = 0; i < sides; i++) {
-    const angle = (Math.PI / 3) * i;
-    ring.push([
-      Number((lon + dLon * Math.cos(angle)).toFixed(6)),
-      Number((lat + dLat * Math.sin(angle)).toFixed(6)),
-    ]);
-  }
-  ring.push(ring[0]);
-  return ring;
-}
-
-export interface AnalyticalColumnSourceItem {
-  id_inmueble: string;
-  tipo_amenaza: AmenazaCodigo;
-  coordinates: [number, number];
-  puntaje: number | null;
-  nivel: NivelRiesgoDTO | null;
-  estado_evaluacion: EstadoEvaluacionDTO;
-}
-
-export interface AnalyticalColumnProperties {
-  id_inmueble: string;
-  tipo_amenaza: AmenazaCodigo;
-  display_state: string;
-  color_hex: string;
-  altura_metrica_m: number;
-}
-
-export function buildAnalyticalColumnsGeoJSON(
-  items: AnalyticalColumnSourceItem[],
-): GeoJsonFeatureCollection<GeoJsonPolygon, AnalyticalColumnProperties> {
-  return {
-    type: 'FeatureCollection',
-    features: items.map((item) => {
-      const displayState = resolveDisplayRiskState(item.estado_evaluacion, item.nivel);
-      const colorHex = DISPLAY_RISK_META[displayState].colorHex;
-      const alturaMetrica =
-        item.puntaje != null ? Math.max(24, Math.round(item.puntaje * 2.6)) : 18;
-
-      return {
-        type: 'Feature',
-        id: item.id_inmueble,
-        geometry: {
-          type: 'Polygon',
-          coordinates: [
-            createAnalyticalPrismRing(item.coordinates[0], item.coordinates[1], 42),
-          ],
-        },
-        properties: {
-          id_inmueble: item.id_inmueble,
-          tipo_amenaza: item.tipo_amenaza,
-          display_state: displayState,
-          color_hex: colorHex,
-          altura_metrica_m: alturaMetrica,
-        },
-      };
-    }),
-  };
 }
 
 /**

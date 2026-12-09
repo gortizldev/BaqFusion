@@ -29,13 +29,12 @@ export function PublicLookupPage() {
           </div>
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-foreground">
-              Consulta ciudadana agregada por zona y barrio
+              Vista pública de demostración
             </h2>
             <p className="text-sm text-muted-foreground">
-              Esta vista muestra exclusivamente resúmenes territoriales agregados.{' '}
+              Los registros visibles son fixtures sintéticos de interfaz, no resultados territoriales validados.{' '}
               <strong className="text-foreground">
-                No incluye nombres, números telefónicos, direcciones exactas ni
-                información individual de hogares.
+                No representan riesgo real en Barranquilla ni deben usarse para tomar decisiones. La API todavía no está conectada.
               </strong>
             </p>
           </div>
@@ -61,7 +60,7 @@ export function PublicLookupPage() {
                   <div>
                     <CardTitle>{zone.zoneName}</CardTitle>
                     <CardDescription>
-                      {zone.barrio} · {zone.localidad}
+                      Registro de ejemplo · {zone.zoneCode}
                     </CardDescription>
                   </div>
                   <RiskLevelBadge level={zone.riskLevel} score={zone.riskScore} />
@@ -73,7 +72,7 @@ export function PublicLookupPage() {
                     <HazardIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     {hazardMeta.shortLabel}
                   </Badge>
-                  <Badge variant="neutral">Agregado demo · {zone.zoneCode}</Badge>
+                  <Badge variant="neutral">Fixture sintético</Badge>
                 </div>
 
                 <p className="text-foreground">
@@ -89,9 +88,7 @@ export function PublicLookupPage() {
                 </p>
 
                 <p className="tabular-nums text-xs text-muted-foreground">
-                  Población estimada en el sector: ~
-                  {formatNumber(zone.estimatedPopulation)} personas (dato sintético
-                  agregado).
+                  {formatNumber(zone.estimatedPopulation)} personas de muestra (valor sintético agregado).
                 </p>
               </CardContent>
             </Card>

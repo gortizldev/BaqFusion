@@ -8,11 +8,7 @@ import {
   getPublicIndicators,
   getPublicZonesGeoJSON,
 } from '@/services/mapService';
-import {
-  BARRANQUILLA_BOUNDS,
-  buildAnalyticalColumnsGeoJSON,
-  createAnalyticalPrismRing,
-} from '@/utils/mapGeometry';
+import { BARRANQUILLA_BOUNDS } from '@/utils/mapGeometry';
 
 describe('Fixtures ARCH-001 y utilidades geoespaciales (EPSG:4326)', () => {
   it('mantiene cardinalidad DATA-002: 14 zonas y 910 inmuebles (480 / 340 / 90)', () => {
@@ -44,35 +40,6 @@ describe('Fixtures ARCH-001 y utilidades geoespaciales (EPSG:4326)', () => {
       expect(lat).toBeGreaterThanOrEqual(BARRANQUILLA_BOUNDS.minLat);
       expect(lat).toBeLessThanOrEqual(BARRANQUILLA_BOUNDS.maxLat);
     }
-  });
-
-  it('genera prismas analíticos cerrados derivados del puntaje sin inventar geometrías físicas', () => {
-    const ring = createAnalyticalPrismRing(-74.8, 10.98);
-    expect(ring).toHaveLength(7);
-    expect(ring[0]).toEqual(ring[ring.length - 1]);
-
-    const columns = buildAnalyticalColumnsGeoJSON([
-      {
-        id_inmueble: 'INM-DEMO-1',
-        tipo_amenaza: 'inundacion',
-        coordinates: [-74.8, 10.98],
-        puntaje: 80,
-        nivel: 'critico',
-        estado_evaluacion: 'evaluable',
-      },
-      {
-        id_inmueble: 'INM-DEMO-2',
-        tipo_amenaza: 'deslizamiento',
-        coordinates: [-74.81, 10.99],
-        puntaje: null,
-        nivel: null,
-        estado_evaluacion: 'pendiente',
-      },
-    ]);
-
-    expect(columns.features[0].properties.altura_metrica_m).toBe(208);
-    expect(columns.features[1].properties.altura_metrica_m).toBe(18);
-    expect(columns.features[1].properties.display_state).toBe('pendiente');
   });
 
   it('proyecta vista pública sin barrios ni campos operativos y respeta estado suprimido', () => {

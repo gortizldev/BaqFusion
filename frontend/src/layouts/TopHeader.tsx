@@ -1,7 +1,6 @@
-import { LogIn, Menu, Shield, Users } from 'lucide-react';
+import { Command, LogIn, Menu, Shield, Users, Activity } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getGroupForModule, getModuleByPath } from '@/app/navigation';
-import { Badge } from '@/components/ui/badge';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,6 +20,8 @@ interface TopHeaderProps {
   onRoleChange: (role: UserRole) => void;
   isMobileOpen: boolean;
   onOpenMobile: () => void;
+  onOpenCommand: () => void;
+  onOpenDiagnostics: () => void;
 }
 
 export function TopHeader({
@@ -28,14 +29,16 @@ export function TopHeader({
   onRoleChange,
   isMobileOpen,
   onOpenMobile,
+  onOpenCommand,
+  onOpenDiagnostics,
 }: TopHeaderProps) {
   const location = useLocation();
   const currentModule = getModuleByPath(location.pathname);
   const currentGroup = currentModule ? getGroupForModule(currentModule) : undefined;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-xs">
-      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-border bg-surface-ink/90 backdrop-blur-md">
+      <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -74,17 +77,21 @@ export function TopHeader({
             </Breadcrumb>
 
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
+              <h1 className="truncate text-sm font-medium text-foreground sm:text-base">
                 {currentModule ? currentModule.label : 'Página no encontrada'}
               </h1>
-              <Badge variant="petrol" className="hidden md:inline-flex">
-                Demo · DATA-002
-              </Badge>
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={onOpenCommand} className="command-trigger hidden sm:inline-flex" aria-label="Abrir búsqueda y comandos (Ctrl K)">
+            <Command className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Buscar</span><kbd className="command-key">Ctrl K</kbd>
+          </button>
+          <button type="button" onClick={onOpenDiagnostics} className="icon-button h-9 w-9" aria-label="Estado de la plataforma">
+            <Activity className="h-4 w-4" aria-hidden="true" />
+          </button>
           <div
             role="group"
             aria-label="Selector visual de rol"

@@ -1,13 +1,17 @@
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { NAV_MODULES } from '@/app/navigation';
 import { AppShell } from '@/layouts/AppShell';
 import { AuthPage } from '@/pages/AuthPage';
 import { LandingPage } from '@/pages/LandingPage';
-import { MapExplorerPage } from '@/pages/MapExplorerPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { PublicLookupPage } from '@/pages/PublicLookupPage';
+
+const MapExplorerPage = lazy(() =>
+  import('@/pages/MapExplorerPage').then((module) => ({ default: module.MapExplorerPage })),
+);
 
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
@@ -34,7 +38,11 @@ export const appRoutes: RouteObject[] = [
       },
       {
         path: '/mapa-riesgos',
-        element: <MapExplorerPage />,
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando explorador territorial…</div>}>
+            <MapExplorerPage />
+          </Suspense>
+        ),
       },
       {
         path: '/consulta-publica',

@@ -1,6 +1,9 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
 import { DemoDataBanner } from '@/components/feedback/DemoDataBanner';
+import { CommandPalette } from '@/components/shell/CommandPalette';
+import { SystemStatusDrawer } from '@/components/shell/SystemStatusDrawer';
 import { useSidebarState } from '@/hooks/useSidebarState';
 import { MobileNavDrawer } from '@/layouts/MobileNavDrawer';
 import { Sidebar } from '@/layouts/Sidebar';
@@ -11,8 +14,22 @@ export function AppShell() {
   const location = useLocation();
   const isMapExplorer = location.pathname === '/mapa-riesgos';
   const { role, setRole } = useAppContext();
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const closeCommand = useCallback(() => setCommandOpen(false), []);
   const { isCollapsed, toggleCollapsed, isMobileOpen, openMobile, closeMobile } =
     useSidebarState();
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen((current) => !current);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
@@ -37,6 +54,8 @@ export function AppShell() {
           onRoleChange={setRole}
           isMobileOpen={isMobileOpen}
           onOpenMobile={openMobile}
+          onOpenCommand={() => setCommandOpen(true)}
+          onOpenDiagnostics={() => setDiagnosticsOpen(true)}
         />
 
         {!isMapExplorer ? <DemoDataBanner /> : null}
@@ -45,7 +64,7 @@ export function AppShell() {
           id="main-content"
           tabIndex={-1}
           className={cn(
-            'flex-1',
+            'flex-1 motion-enter',
             isMapExplorer
               ? 'flex min-h-0 w-full flex-col p-0'
               : 'mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8',
@@ -69,6 +88,12 @@ export function AppShell() {
           </footer>
         ) : null}
       </div>
+      <CommandPalette
+        open={commandOpen}
+        onClose={closeCommand}
+        onOpenDiagnostics={() => setDiagnosticsOpen(true)}
+      />
+      <SystemStatusDrawer open={diagnosticsOpen} onClose={() => setDiagnosticsOpen(false)} />
     </div>
   );
 }

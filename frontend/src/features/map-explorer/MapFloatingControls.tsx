@@ -163,7 +163,7 @@ export function MapFloatingControls({
             disabled={!mapReady}
             aria-pressed={dimension === '3d'}
             onClick={() => onDimensionChange('3d')}
-            title={mapReady ? 'Activar vista 3D analítica' : 'La vista 3D requiere que MapLibre/WebGL esté disponible'}
+            title={mapReady ? 'Vista 3D con huellas urbanas del mapa base; puntos de riesgo aparte' : 'La vista 3D requiere que MapLibre/WebGL esté disponible'}
             className={cn(
               'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
               !mapReady
@@ -249,10 +249,9 @@ export function MapFloatingControls({
           role="note"
           className="pointer-events-auto absolute left-3 top-16 z-20 max-w-sm rounded-lg border border-primary/30 bg-card/95 px-3 py-1.5 text-[11px] text-foreground shadow-sm backdrop-blur-xs"
         >
-          <span className="font-semibold text-primary">Columnas analíticas 3D:</span>{' '}
-          la altura representa el puntaje de riesgo (0–100),{' '}
-          <strong>no la altura real de las edificaciones</strong>. La huella dibujada es
-          solo un marcador alrededor de la coordenada; no es una huella catastral.
+          <span className="font-semibold text-primary">Edificios 3D:</span>{' '}
+          huellas del mapa base con alturas de calidad variable; no son un levantamiento
+          catastral. Los puntos muestran riesgo de demostración y no se asocian a esos edificios.
         </div>
       ) : null}
 

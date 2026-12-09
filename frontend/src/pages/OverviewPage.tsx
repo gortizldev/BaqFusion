@@ -8,6 +8,8 @@ import { IndicatorCard } from '@/components/indicators/IndicatorCard';
 import { RiskDistributionBar } from '@/components/indicators/RiskDistributionBar';
 import { RiskLegend } from '@/components/indicators/RiskLegend';
 import { Badge } from '@/components/ui/badge';
+import { ArrowUpRight, Activity, Command } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { AuditedContextStrip } from '@/features/overview/AuditedContextStrip';
 import { DataConfidencePanel } from '@/features/overview/DataConfidencePanel';
@@ -47,37 +49,41 @@ export function OverviewPage() {
   const hazardMeta = HAZARD_META[selectedHazard];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Encabezado del Centro de Inteligencia Territorial */}
       <section
         aria-labelledby="panorama-heading"
-        className="rounded-xl border border-border bg-card p-5 shadow-xs sm:p-6"
+        className="dashboard-hero p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <div className="max-w-3xl space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="petrol">Centro de inteligencia territorial</Badge>
-              <Badge variant="outline">Referencia DATA-002</Badge>
-              <Badge variant="pending">Backend y RISK-001 pendientes</Badge>
+              <span className="eyebrow inline-flex items-center gap-2"><Activity className="h-3 w-3 text-brand-coral" />Midnight Territorial Intelligence</span>
+              <Badge variant="outline">DATA-002 · demostración sintética</Badge>
             </div>
             <h2
               id="panorama-heading"
-              className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+              className="mt-2 text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
             >
               Panorama territorial
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Consulta el estado general de las 14 zonas territoriales, identifica qué
+              Centro operativo para explorar las 14 zonas de referencia, identificar qué
               información necesita verificación previa (BAQ Data Confidence) y prepara
               la priorización explicable frente a inundaciones, deslizamientos e incendios
               de cobertura vegetal.
             </p>
           </div>
 
+          <div className="relative z-10 flex flex-wrap items-center gap-2 lg:max-w-[300px]">
+            <Link to="/mapa-riesgos" className="inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-medium text-primary-foreground transition hover:brightness-110">Abrir mapa<ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            <button type="button" onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', {key:'k',ctrlKey:true}))} className="command-trigger" aria-label="Buscar en la plataforma"><Command className="h-3.5 w-3.5" /><span>Comandos</span><kbd className="command-key">Ctrl K</kbd></button>
+          </div>
+
           <div
             role="group"
             aria-label="Simulación de estados de interfaz"
-            className="inline-flex w-fit shrink-0 flex-wrap items-center gap-1 rounded-lg border border-border bg-secondary/70 p-1"
+            className="relative z-10 inline-flex w-fit shrink-0 flex-wrap items-center gap-1 rounded-lg border border-border bg-surface-obsidian/90 p-1"
           >
             <span className="whitespace-nowrap px-2 text-[11px] font-medium text-muted-foreground">
               Estado UI:
@@ -129,14 +135,14 @@ export function OverviewPage() {
       ) : uiPreviewState === 'insufficient' ? (
         <InsufficientDataState onReviewConfidence={() => setUiPreviewState('ready')} />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-7">
           {/* Indicadores principales */}
           <section aria-labelledby="kpi-heading" className="space-y-4">
             <SectionHeader
               title="Indicadores principales"
-              description="Separa la base estática confirmada por DATA-002 de los resultados que dependen del motor de riesgo RISK-001."
+              description="Contexto de la base auditada y resultados de riesgo, con su procedencia visible."
             />
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {snapshot.indicators.map((indicator) => (
                 <IndicatorCard key={indicator.id} indicator={indicator} />
               ))}
@@ -148,13 +154,13 @@ export function OverviewPage() {
           <section aria-labelledby="spatial-heading" className="space-y-4">
             <SectionHeader
               title="Visualización territorial y escala de riesgo"
-              description="Espacio preparado para el mapa interactivo (UI-002) junto con la guía de niveles de riesgo."
+              description="Vista previa abstracta y acceso directo al mapa con capas 2D y 3D."
             />
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
+            <div className="grid gap-4 lg:grid-cols-12">
+              <div className="lg:col-span-8">
                 <TerritorialMapPlaceholder hazard={selectedHazard} role={role} />
               </div>
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-4">
                 <RiskDistributionBar items={snapshot.distribution} />
               </div>
             </div>

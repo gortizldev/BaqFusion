@@ -3,12 +3,21 @@ import { render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createInitialLayerVisibility } from '@/features/map-explorer/layersConfig';
 import { MapCanvas } from '@/features/map-explorer/MapCanvas';
-import type { GeoJsonFeatureCollection, GeoJsonPolygon } from '@/types/contracts';
 
 const { fakeMap, mapLoad } = vi.hoisted(() => ({
   fakeMap: {
     easeTo: vi.fn(),
     getZoom: vi.fn(() => 12.15),
+    getStyle: vi.fn(() => ({
+      sources: { openmaptiles: { type: 'vector' } },
+      layers: [{ id: 'place-label', type: 'symbol' }],
+    })),
+    getLayer: vi.fn(() => undefined),
+    addLayer: vi.fn(),
+    setLayoutProperty: vi.fn(),
+    isStyleLoaded: vi.fn(() => true),
+    on: vi.fn(),
+    off: vi.fn(),
   },
   mapLoad: { current: null as null | (() => void) },
 }));
@@ -53,7 +62,6 @@ const baseProps: ComponentProps<typeof MapCanvas> = {
   layers: createInitialLayerVisibility(),
   zones: emptyCollection as ComponentProps<typeof MapCanvas>['zones'],
   propertiesGeoJSON: null,
-  analyticalColumnsGeoJSON: null,
   cauces: emptyCollection as ComponentProps<typeof MapCanvas>['cauces'],
   estaciones: emptyCollection as ComponentProps<typeof MapCanvas>['estaciones'],
   selectedEntity: null,
@@ -64,6 +72,7 @@ describe('MapCanvas dimension transitions', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     fakeMap.easeTo.mockClear();
+    fakeMap.addLayer.mockClear();
     mapLoad.current = null;
   });
 
@@ -79,15 +88,23 @@ describe('MapCanvas dimension transitions', () => {
       <MapCanvas
         {...baseProps}
         dimension="3d"
-        analyticalColumnsGeoJSON={emptyCollection as GeoJsonFeatureCollection<GeoJsonPolygon, never>}
       />,
     );
     // User can switch to 3D while the underlying map is still loading.
     expect(fakeMap.easeTo).not.toHaveBeenCalled();
     mapLoad.current?.();
     await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
-      expect.objectContaining({ pitch: 58, bearing: -18, zoom: 13.2 }),
+      expect.objectContaining({ pitch: 58, bearing: -18, zoom: 14.5 }),
     ));
+    expect(fakeMap.addLayer).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'baq-buildings-3d',
+        type: 'fill-extrusion',
+        source: 'openmaptiles',
+        'source-layer': 'building',
+      }),
+      'place-label',
+    );
 
     fakeMap.easeTo.mockClear();
     rerender(<MapCanvas {...baseProps} />);

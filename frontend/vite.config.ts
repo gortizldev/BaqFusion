@@ -5,6 +5,12 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  worker: { format: 'es' },
+  optimizeDeps: {
+    // Keep MapLibre's ?worker&url entry outside the prebundle. The optimizer
+    // rewrites that worker path into .vite/deps, where the file does not exist.
+    exclude: ['maplibre-gl'],
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -19,6 +25,7 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'ui-vendor': ['radix-ui', 'lucide-react', 'class-variance-authority'],
+          'map-vendor': ['maplibre-gl', 'react-map-gl/maplibre'],
         },
       },
     },

@@ -315,8 +315,9 @@ export function Fallback2DMap({
                 type="button"
                 onClick={onRestoreWebGL}
                 className="rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-medium text-primary hover:bg-primary/20"
+                aria-label="Reintentar la carga del mapa"
               >
-                WebGL
+                Reintentar
               </button>
             ) : null}
           </div>

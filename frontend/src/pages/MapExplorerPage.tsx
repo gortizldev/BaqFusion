@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
 import { useTheme } from '@/app/providers/ThemeContext';
 import { EntityDetailPanel } from '@/features/map-explorer/EntityDetailPanel';
@@ -35,12 +36,12 @@ import {
   PRIORIDAD_META,
   resolveDisplayRiskState,
 } from '@/utils/contractMeta';
-import {
-  buildAnalyticalColumnsGeoJSON,
-  getPolygonCentroid,
-} from '@/utils/mapGeometry';
+import { getPolygonCentroid } from '@/utils/mapGeometry';
 
 export function MapExplorerPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedView = searchParams.get('view');
+  const requestedFocus = searchParams.get('focus');
   const { role, selectedHazard, setSelectedHazard } = useAppContext();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
@@ -66,6 +67,10 @@ export function MapExplorerPage() {
     mapWasReady.current = ready;
     setMapReady(ready);
   }, []);
+
+  useEffect(() => {
+    if (requestedView === '3d' && role === 'funcionario') setDimension('3d');
+  }, [requestedView, role]);
 
   // Garantía UI de privacidad al cambiar de Funcionario a Consulta pública
   useEffect(() => {
@@ -115,22 +120,6 @@ export function MapExplorerPage() {
       return DISPLAY_RISK_META[state].colorHex;
     });
   }, [role, operationalRecords, vizMode]);
-
-  const analyticalColumnsGeoJSON = useMemo(() => {
-    if (role !== 'funcionario' || dimension !== '3d') return null;
-    return buildAnalyticalColumnsGeoJSON(
-      operationalRecords
-        .filter((r) => r.inmueble.ubicacion !== null)
-        .map((r) => ({
-          id_inmueble: r.inmueble.id_inmueble,
-          tipo_amenaza: r.inmueble.tipo_amenaza,
-          coordinates: r.inmueble.ubicacion!.coordinates,
-          puntaje: r.evaluacion.puntaje,
-          nivel: r.evaluacion.nivel,
-          estado_evaluacion: r.evaluacion.estado_evaluacion,
-        })),
-    );
-  }, [role, dimension, operationalRecords]);
 
   const caucesGeoJSON = useMemo(() => getCaucesGeoJSON(), []);
   const estacionesGeoJSON = useMemo(() => getEstacionesLluviaGeoJSON(), []);
@@ -185,6 +174,22 @@ export function MapExplorerPage() {
     },
     [role, dimension],
   );
+
+  useEffect(() => {
+    if (!requestedFocus) return;
+    const separator = requestedFocus.indexOf(':');
+    if (separator < 0) return;
+    const kind = requestedFocus.slice(0, separator);
+    const id = requestedFocus.slice(separator + 1);
+    if (kind === 'zona') handleSelectEntity({ kind: 'zona', id });
+    else if (kind === 'inmueble' && role === 'funcionario') {
+      handleSelectEntity({ kind: 'inmueble', id });
+    }
+    setSearchParams((params) => {
+      params.delete('focus');
+      return params;
+    }, { replace: true });
+  }, [requestedFocus, role, handleSelectEntity, setSearchParams]);
 
   const handleSelectSearchResult = useCallback(
     (result: MapSearchResult) => {
@@ -287,7 +292,6 @@ export function MapExplorerPage() {
             layers={layers}
             zones={zonesGeoJSON}
             propertiesGeoJSON={propertiesGeoJSON}
-            analyticalColumnsGeoJSON={analyticalColumnsGeoJSON}
             cauces={caucesGeoJSON}
             estaciones={estacionesGeoJSON}
             selectedEntity={selectedEntity}
@@ -297,7 +301,7 @@ export function MapExplorerPage() {
 
           <MapFloatingControls
             role={role}
-            dimension={dimension}
+            dimension={mapReady ? dimension : '2d'}
             onDimensionChange={handleDimensionChange}
             vizMode={vizMode}
             onVizModeChange={setVizMode}

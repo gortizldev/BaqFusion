@@ -15,6 +15,8 @@ import Map, {
   type MapMouseEvent,
   type MapRef,
 } from 'react-map-gl/maplibre';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '@/maplibreWorker';
 import { Fallback2DMap } from '@/features/map-explorer/Fallback2DMap';
 import { MapErrorBoundary } from '@/features/map-explorer/MapErrorBoundary';
 import { getMapStyle } from '@/features/map-explorer/mapStyles';
@@ -26,7 +28,6 @@ import type {
   GeoJsonFeatureCollection,
   GeoJsonLineString,
   GeoJsonPoint,
-  GeoJsonPolygon,
   MapViewDimension,
   MapVisualizationMode,
   SelectedMapEntity,
@@ -40,7 +41,6 @@ import {
   BARRANQUILLA_DEFAULT_VIEW,
   buildGraticuleGeoJSON,
   isWebGLSupported,
-  type AnalyticalColumnProperties,
 } from '@/utils/mapGeometry';
 
 export interface MapCanvasHandle {
@@ -64,10 +64,6 @@ interface MapCanvasProps {
   propertiesGeoJSON: GeoJsonFeatureCollection<
     GeoJsonPoint,
     OperationalPropertyPointProperties
-  > | null;
-  analyticalColumnsGeoJSON: GeoJsonFeatureCollection<
-    GeoJsonPolygon,
-    AnalyticalColumnProperties
   > | null;
   cauces: GeoJsonFeatureCollection<GeoJsonLineString, CauceFeatureProperties>;
   estaciones: GeoJsonFeatureCollection<GeoJsonPoint, EstacionLluviaFeatureProperties>;
@@ -99,7 +95,6 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       layers,
       zones,
       propertiesGeoJSON,
-      analyticalColumnsGeoJSON,
       cauces,
       estaciones,
       selectedEntity,
@@ -125,10 +120,10 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       const timer = window.setTimeout(() => {
         if (!mapLoaded) {
           setWebglError(
-            'El entorno gráfico no completó la inicialización WebGL; se activó el modo respaldo 2D.',
+            'El mapa no terminó de cargar en 20 s. Se activó el respaldo 2D; revise la conexión a los servicios y WebGL.',
           );
         }
-      }, 10000);
+      }, 20000);
       return () => window.clearTimeout(timer);
     }, [useFallback2D, mapLoaded]);
 
@@ -208,10 +203,60 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       map.easeTo({
         pitch: dimension === '3d' ? 58 : 0,
         bearing: dimension === '3d' ? -18 : 0,
-        ...(dimension === '3d' ? { zoom: Math.max(13.2, map.getZoom()) } : {}),
+        ...(dimension === '3d' ? { zoom: Math.max(14.5, map.getZoom()) } : {}),
         duration: animDuration(450),
       });
     }, [dimension, mapLoaded, useFallback2D, animDuration]);
+
+    // OpenFreeMap exposes OpenMapTiles' real building footprints through the
+    // `building` vector layer. These are independent map features: they are
+    // intentionally not joined to the synthetic DATA-002 demonstration points.
+    useEffect(() => {
+      if (!mapLoaded || useFallback2D) return;
+      const map = mapRef.current?.getMap();
+      if (!map) return;
+
+      const syncBuildings = () => {
+        const style = map.getStyle();
+        if (style.sources.openmaptiles?.type !== 'vector') return;
+        const existing = map.getLayer('baq-buildings-3d');
+        if (existing) {
+          map.setLayoutProperty(
+            'baq-buildings-3d',
+            'visibility',
+            dimension === '3d' ? 'visible' : 'none',
+          );
+          return;
+        }
+
+        const beforeId = style.layers?.find((layer) => layer.type === 'symbol')?.id;
+        map.addLayer(
+          {
+            id: 'baq-buildings-3d',
+            type: 'fill-extrusion',
+            source: 'openmaptiles',
+            'source-layer': 'building',
+            minzoom: 13,
+            filter: ['!=', ['get', 'hide_3d'], true],
+            layout: { visibility: dimension === '3d' ? 'visible' : 'none' },
+            paint: {
+              'fill-extrusion-color': isDark ? '#46515d' : '#9ba8b2',
+              'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 5],
+              'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+              'fill-extrusion-opacity': 0.9,
+              'fill-extrusion-vertical-gradient': true,
+            },
+          },
+          beforeId,
+        );
+      };
+
+      map.on('style.load', syncBuildings);
+      if (map.isStyleLoaded()) syncBuildings();
+      return () => {
+        map.off('style.load', syncBuildings);
+      };
+    }, [mapLoaded, useFallback2D, basemap, dimension, isDark]);
 
     const filteredZones = useMemo(() => {
       if (!layers.zonas_amenaza) {
@@ -599,30 +644,38 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             {/* Capas operativas de inmuebles — EXCLUSIVAS para rol Funcionario */}
             {role === 'funcionario' && filteredPropertiesGeoJSON ? (
               <>
-                {dimension === '3d' && analyticalColumnsGeoJSON ? (
+                {dimension === '3d' ? (
                   <Source
-                    id="analytical-3d-source"
+                    key="properties-3d-source"
+                    id="properties-3d-source"
                     type="geojson"
-                    data={analyticalColumnsGeoJSON}
+                    data={filteredPropertiesGeoJSON}
                   >
                     <Layer
                       id="properties-3d-extrusion"
-                      type="fill-extrusion"
+                      type="circle"
                       paint={{
-                        'fill-extrusion-color': [
+                        'circle-radius': [
                           'case',
                           ['==', ['get', 'id_inmueble'], selectedPropertyId],
-                          '#0f4c5c',
+                          8,
+                          5,
+                        ],
+                        'circle-color': [
+                          'case',
+                          ['==', ['get', 'id_inmueble'], selectedPropertyId],
+                          '#fb7185',
                           ['get', 'color_hex'],
                         ],
-                        'fill-extrusion-height': ['get', 'altura_metrica_m'],
-                        'fill-extrusion-base': 0,
-                        'fill-extrusion-opacity': 0.88,
+                        'circle-stroke-color': '#f8fafc',
+                        'circle-stroke-width': 1.25,
+                        'circle-opacity': 0.95,
                       }}
                     />
                   </Source>
                 ) : vizMode === 'concentracion' ? (
                   <Source
+                    key="properties-heat-source"
                     id="properties-heat-source"
                     type="geojson"
                     data={filteredPropertiesGeoJSON}
@@ -663,6 +716,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
                   </Source>
                 ) : (
                   <Source
+                    key="properties-cluster-source"
                     id="properties-source"
                     type="geojson"
                     data={filteredPropertiesGeoJSON}
