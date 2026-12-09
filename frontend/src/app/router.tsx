@@ -7,6 +7,7 @@ import { LandingPage } from '@/pages/LandingPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OverviewPage } from '@/pages/OverviewPage';
+import { PropertiesPage } from '@/pages/PropertiesPage';
 import { PublicLookupPage } from '@/pages/PublicLookupPage';
 
 const MapExplorerPage = lazy(() =>
@@ -47,6 +48,14 @@ export const appRoutes: RouteObject[] = [
             <MapExplorerPage />
           </Suspense>
         ),
+      },
+      {
+        path: '/inmuebles',
+        element: <PropertiesPage />,
+      },
+      {
+        path: '/inmuebles/:id',
+        element: <PropertiesPage />,
       },
       {
         path: '/consulta-publica',
