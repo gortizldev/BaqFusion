@@ -1,0 +1,1755 @@
+{
+  "calidad_inmuebles": {
+    "barrio_distinto_al_catálogo": 6,
+    "barrio_resoluble_por_normalización": 6,
+    "construcción_del_año_de_corte": 41,
+    "construcción_del_año_de_corte_sin_fecha_de_visita": 30,
+    "construcción_del_año_de_corte_sin_visita_válida": 39,
+    "conteo_y_fecha_de_evento_incompatibles": 0,
+    "evento_anterior_al_año_de_construcción": 85,
+    "información_mínima_incompleta": 41,
+    "localidad_distinta_al_catálogo": 0,
+    "sin_material_o_estado": 37,
+    "variable_espacial_aplicable_faltante_o_inválida": 0,
+    "visita_anterior_al_año_de_construcción": 27,
+    "visita_posterior_al_corte": 0,
+    "último_evento_posterior_al_corte": 0
+  },
+  "columnas_sin_documentación_por_campo_o_grupo": {
+    "costos_referencia.csv": [],
+    "estaciones_lluvia.csv": [],
+    "eventos_historicos.csv": [],
+    "hogares.csv": [],
+    "inmuebles.csv": [],
+    "lluvia_horaria_sep2026.csv": [],
+    "zonas_amenaza.geojson": []
+  },
+  "datos_sintéticos": true,
+  "distribución": {
+    "barrios_normalizados_distintos": 21,
+    "inmuebles_por_localidad": {
+      "Localidad Centro": 105,
+      "Localidad Norte": 145,
+      "Localidad Occidente": 70,
+      "Localidad Suroccidente": 495,
+      "Localidad Suroriente": 95
+    },
+    "zonas_con_múltiples_amenazas": 0,
+    "zonas_distintas": 14
+  },
+  "evaluación_y_requisitos": {
+    "arch_001": [
+      "Acordar con Fullstack claves y cardinalidades, vocabulario de amenazas, GeoJSON en EPSG:4326, unidades, fechas, zona horaria y reglas de precedencia entre zona declarada y cruce espacial. Las fechas de lluvia del sample carecen de offset.",
+      "Versionar esquemas de inmuebles, zonas, geometrías por nivel, agregados y resultados. Definir nulos, estados de calidad, fecha de corte, procedencia e incertidumbre. Separar nivel de amenaza de puntaje, nivel y explicación de riesgo.",
+      "Definir agregados públicos por zona o barrio y DTO operativos bajo autorización en servidor. Mantener los hogares, identificadores y puntos individuales fuera de la consulta pública. Acordar deduplicación entre amenazas y protección de celdas pequeñas.",
+      "Mantener el motor Python independiente del API. Prever estrategias por amenaza, proveedor de características, interfaz de predicción opcional y configuraciones versionadas. Dejar contratos de entrada/salida y metadatos para procesamiento por lotes, futura persistencia PostGIS y artefactos exportados de Colab."
+    ],
+    "data_002": [
+      "Conservar el CSV como referencia textual para códigos prediales. Registrar conflictos, correcciones y versiones, y reconciliar los totales después de agregar hogares por inmueble.",
+      "Normalizar barrios contra el catálogo de cada zona. Confirmar inversiones con geometría y conservar coordenadas originales en trazabilidad interna. Revisar por separado puntos fuera de zona y discrepancias de nivel.",
+      "Distinguir cero, no aplicable y desconocido. Revisar visitas anteriores a la construcción, eventos futuros y la semántica de eventos previos frente al año aproximado. Priorizar revisión de construcciones recientes sin visita."
+    ],
+    "documentación": [
+      "Se revisaron los documentos de proyecto, el reto oficial en docs/reference, el diccionario CSV y la hoja LEEME.",
+      "Falta el README original del paquete que cita el reto. El README del repositorio dice BAQ Fusion 2.0 y describe ramas anteriores. Para esta entrega se siguieron PROJECT.md y la asignación de DATA-001 en feat/data-engine.",
+      "El reto describe el Excel como una compilación de las tablas. No incluye la serie de lluvia horaria ni la capa GeoJSON. El diccionario agrupa varios campos y carece de zona horaria explícita y reglas detalladas sobre vigencia y precedencia espacial."
+    ],
+    "machine_learning": [
+      "La fila histórica representa un evento con etiqueta de impacto agregado. Las filas de inmuebles y hogares son observaciones transversales sin etiquetas de daño por inmueble. Los días, zonas y combinaciones zona-día dan límites de agrupación, sin demostrar independencia entre eventos.",
+      "Random Forest Regressor es candidato experimental para estimar viviendas afectadas condicionado a la ocurrencia de un evento. Comparar primero mediana y regresión de conteo Poisson regularizada con MAE y RMSE. Reportar errores por amenaza solo con tamaño suficiente.",
+      "Random Forest Classifier podría explorar un umbral operacional de daño con soporte por clase, definido antes de evaluar. Todos los eventos registran al menos una vivienda afectada en el sample. La ausencia de días sin evento y de predios negativos impide estimar ocurrencia o clasificar predios afectados.",
+      "Un MLP denso regularizado y pequeño sería exploratorio. La repetición de zonas y el tamaño efectivo limitado elevan el riesgo de sobreajuste en MLP y Random Forest. Los impactos de destrucción y lesiones requieren revisar la concentración de ceros antes de definir una tarea.",
+      "Candidatas disponibles al momento de inferencia: tipo de amenaza, estación del año y variables territoriales versionadas. La lluvia acumulada del día solo sirve si está completa en el instante de inferencia. Para anticipar impactos se necesitan ventanas anteriores o pronósticos archivados.",
+      "Evitar usar atendido_por, otros impactos contemporáneos, eventos previos calculados con datos posteriores y agregados 2026 para reconstruir exposición histórica. Barrio y zona pueden memorizar grupos. Para medir generalización usar cortes temporales, agrupar eventos relacionados y validar por zonas retenidas. Las dos zonas de incendio limitan esa evaluación.",
+      "Las etiquetas sintéticas permiten ensayar el procedimiento. Para validar predicción real hacen falta impactos observados, exposición contemporánea y más eventos independientes. Los puntajes derivados de una fórmula no son etiquetas de riesgo real.",
+      "CNN futura para segmentar agua, vegetación y cambios con imágenes multitemporales, resolución, fecha y procedencia verificables. Requiere correspondencia territorial real, etiquetas y validación espacial y temporal. El sample sintético carece de imágenes y de correspondencia real para este fin."
+    ],
+    "vulnerabilidad_y_exposición": [
+      "Amenaza: tipo, intensidad categórica del sitio, fuente, distancia a cauce o vegetación y pendiente. El nivel de amenaza registrado y el cruce geométrico son evidencias distintas.",
+      "Vulnerabilidad física: material, estado, pisos, año, área, alcantarillado y muro cuando aplica. Vulnerabilidad social: composición de hogares, SISBÉN y tenencia, agregados antes de unir por inmueble.",
+      "Exposición: hogares y personas, uso, área y avalúo ficticio donde existe. Menores de 5, adultos mayores y discapacidad son subgrupos que pueden solaparse. La suma de personas usa hogares únicos; no hay identificadores individuales para detectar una persona repetida entre hogares.",
+      "Incertidumbre: antigüedad y ausencia de visitas, fechas incompatibles, vacíos estructurales, coordenadas sospechosas, discrepancias de cobertura y procedencia sintética. Distancias o muros fuera de su amenaza pueden ser no aplicables."
+    ]
+  },
+  "fecha_de_corte": "2026-12-09",
+  "geoespacial": {
+    "coordenadas_estaciones": {
+      "normal": 4
+    },
+    "coordenadas_eventos": {
+      "normal": 140
+    },
+    "coordenadas_inmuebles": {
+      "fuera_de_envolvente": 1,
+      "inversión_plausible": 3,
+      "normal": 906
+    },
+    "crs_declarado": "EPSG:4326",
+    "crs_distancias": "EPSG:32618",
+    "crs_usado": "EPSG:4326",
+    "cruce_por_amenaza": {
+      "deslizamiento": {
+        "en_alta_y_media_de_su_zona": 79,
+        "en_polígono_de_su_zona": 245,
+        "en_polígonos_de_zonas_distintas": 5,
+        "evaluables": 340,
+        "fuera_de_su_zona": 95,
+        "fuera_de_todos_los_polígonos": 89,
+        "nivel_alta_media_sin_polígono_coincidente": 0
+      },
+      "incendio_forestal": {
+        "en_alta_y_media_de_su_zona": 17,
+        "en_polígono_de_su_zona": 69,
+        "en_polígonos_de_zonas_distintas": 0,
+        "evaluables": 90,
+        "fuera_de_su_zona": 21,
+        "fuera_de_todos_los_polígonos": 21,
+        "nivel_alta_media_sin_polígono_coincidente": 1
+      },
+      "inundacion": {
+        "en_alta_y_media_de_su_zona": 265,
+        "en_polígono_de_su_zona": 440,
+        "en_polígonos_de_zonas_distintas": 8,
+        "evaluables": 477,
+        "fuera_de_su_zona": 37,
+        "fuera_de_todos_los_polígonos": 37,
+        "nivel_alta_media_sin_polígono_coincidente": 3
+      }
+    },
+    "diferencia_absoluta_con_distancia_reportada": {
+      "mediana_m": 0.29,
+      "máx_m": 1.41,
+      "mín_m": 0.0,
+      "n": 477
+    },
+    "distancia_al_cauce_lineal_de_su_zona": {
+      "mediana_m": 81.3,
+      "máx_m": 389.2,
+      "mín_m": 0.48,
+      "n": 477
+    },
+    "polígonos_altos_contenidos_en_medio_misma_zona": 7,
+    "problemas_de_geometría": {
+      "fuera_de_wgs84": 0,
+      "inválidas": 0,
+      "tipo_incompatible": 0,
+      "vacías_o_ausentes": 0
+    },
+    "repeticiones_zona_nivel_entre_polígonos_válidos": 0,
+    "tipos_de_geometría": {
+      "LineString": 7,
+      "Polygon": 28
+    }
+  },
+  "histórico": {
+    "combinaciones_día": 136,
+    "combinaciones_zona_día": 138,
+    "destruidas_superan_afectadas": 0,
+    "fecha_máx": "2026-12-13",
+    "fecha_mín": "2015-05-03",
+    "filas_por_año": {
+      "2015": 10,
+      "2016": 16,
+      "2017": 7,
+      "2018": 15,
+      "2019": 9,
+      "2020": 11,
+      "2021": 16,
+      "2022": 8,
+      "2023": 14,
+      "2024": 17,
+      "2025": 8,
+      "2026": 9
+    },
+    "filas_posteriores_al_corte": 1,
+    "heridos_superan_personas_afectadas": 0,
+    "impactos": {
+      "personas_afectadas": {
+        "ceros": 0,
+        "distintos": 22,
+        "mediana": 15.0,
+        "máx": 175.0,
+        "mín": 3.0,
+        "n": 140
+      },
+      "personas_heridas": {
+        "ceros": 105,
+        "distintos": 4,
+        "mediana": 0.0,
+        "máx": 3.0,
+        "mín": 0.0,
+        "n": 140
+      },
+      "viviendas_afectadas": {
+        "ceros": 0,
+        "distintos": 8,
+        "mediana": 3.0,
+        "máx": 35.0,
+        "mín": 1.0,
+        "n": 140
+      },
+      "viviendas_destruidas": {
+        "ceros": 98,
+        "distintos": 7,
+        "mediana": 0.0,
+        "máx": 7.0,
+        "mín": 0.0,
+        "n": 140
+      }
+    },
+    "tipos": {
+      "Agrietamiento de viviendas": 16,
+      "Arrastre por corriente": 19,
+      "Caída de muro": 4,
+      "Deslizamiento": 34,
+      "Encharcamiento": 13,
+      "Incendio de cobertura vegetal": 15,
+      "Incendio que alcanzó viviendas": 4,
+      "Inundación": 35
+    },
+    "zonas_con_eventos": 14
+  },
+  "inventario": {
+    "costos_referencia.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 8,
+        "claves_repetidas": 0,
+        "columnas": [
+          "intervencion",
+          "unidad"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "costo_referencia_cop": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 8
+          },
+          "unidad": "COP por unidad",
+          "valores_distintos_no_vacíos": 8
+        },
+        "intervencion": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 8
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 8
+        },
+        "unidad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 8
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 8,
+      "formato": "CSV UTF-8"
+    },
+    "diccionario_de_datos.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 54,
+        "claves_repetidas": 0,
+        "columnas": [
+          "archivo",
+          "campo"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "archivo": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 54
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        },
+        "campo": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 54
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 52
+        },
+        "descripcion": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 54
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 54
+        },
+        "ejemplo": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 54
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 45
+        },
+        "tipo": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 54
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 54,
+      "formato": "CSV UTF-8"
+    },
+    "estaciones_lluvia.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 4,
+        "claves_repetidas": 0,
+        "columnas": [
+          "id_estacion"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "id_estacion": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 4
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "latitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 4
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 4
+        },
+        "longitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 4
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 4
+        },
+        "nombre": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 4
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "zonas_cubiertas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 4
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 4,
+      "formato": "CSV UTF-8"
+    },
+    "eventos_historicos.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 140,
+        "claves_repetidas": 0,
+        "columnas": [
+          "id_evento"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "atendido_por": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "barrio": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 21
+        },
+        "fecha": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "AAAA-MM-DD",
+          "tipos_observados": {
+            "AAAA-MM-DD": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 136
+        },
+        "id_evento": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 140
+        },
+        "id_zona": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 14
+        },
+        "latitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 140
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 140
+        },
+        "lluvia_mm_24h": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 140
+          },
+          "unidad": "mm/24 h",
+          "valores_distintos_no_vacíos": 111
+        },
+        "longitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 140
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 139
+        },
+        "personas_afectadas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 22
+        },
+        "personas_heridas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "tipo_evento": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "Agrietamiento de viviendas": 16,
+            "Arrastre por corriente": 19,
+            "Caída de muro": 4,
+            "Deslizamiento": 34,
+            "Encharcamiento": 13,
+            "Incendio de cobertura vegetal": 15,
+            "Incendio que alcanzó viviendas": 4,
+            "Inundación": 35
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 8
+        },
+        "viviendas_afectadas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 8
+        },
+        "viviendas_destruidas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 140
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 140,
+      "formato": "CSV UTF-8"
+    },
+    "hogares.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 1220,
+        "claves_repetidas": 0,
+        "columnas": [
+          "id_hogar"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "acepta_notificaciones": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "booleano True/False",
+          "tipos_observados": {
+            "booleano True/False": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "adultos_mayores": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "canal_contacto_preferido": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "grupo_sisben": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "id_hogar": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 1220
+        },
+        "id_inmueble": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 887
+        },
+        "jefe_hogar_rango_edad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "jefe_hogar_sexo": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "menores_5": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "num_personas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        },
+        "personas_discapacidad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "telefono_enmascarado": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 1217
+        },
+        "tenencia": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 1220
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 1220,
+      "formato": "CSV UTF-8"
+    },
+    "inmuebles.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 910,
+        "claves_repetidas": 5,
+        "columnas": [
+          "id_inmueble"
+        ],
+        "filas_excedentes_por_clave": 5,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "adultos_mayores": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "anio_construccion_aprox": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 67
+        },
+        "area_construida_m2": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": "m²",
+          "valores_distintos_no_vacíos": 123
+        },
+        "avaluo_catastral_cop": {
+          "faltantes": 380,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 535,
+            "vacío": 380
+          },
+          "unidad": "COP",
+          "valores_distintos_no_vacíos": 530
+        },
+        "barrio": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 26
+        },
+        "codigo_predial": {
+          "faltantes": 380,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 535,
+            "vacío": 380
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 530
+        },
+        "direccion_aprox": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 909
+        },
+        "distancia_cauce_m": {
+          "faltantes": 431,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 484,
+            "vacío": 431
+          },
+          "unidad": "m",
+          "valores_distintos_no_vacíos": 211
+        },
+        "distancia_vegetacion_m": {
+          "faltantes": 825,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 90,
+            "vacío": 825
+          },
+          "unidad": "m",
+          "valores_distintos_no_vacíos": 67
+        },
+        "estado_estructural": {
+          "faltantes": 22,
+          "frecuencias_del_dominio": {
+            "Bueno": 268,
+            "Malo": 304,
+            "Regular": 321
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 893,
+            "vacío": 22
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "estrato": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "eventos_previos": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        },
+        "fecha_ultima_visita": {
+          "faltantes": 293,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "AAAA-MM-DD",
+          "tipos_observados": {
+            "AAAA-MM-DD": 622,
+            "vacío": 293
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 542
+        },
+        "fecha_ultimo_evento": {
+          "faltantes": 275,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "AAAA-MM-DD",
+          "tipos_observados": {
+            "AAAA-MM-DD": 640,
+            "vacío": 275
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 583
+        },
+        "fuente_amenaza": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "id_inmueble": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 910
+        },
+        "id_zona": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 14
+        },
+        "latitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 915
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 906
+        },
+        "localidad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "longitud": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 915
+          },
+          "unidad": "grados",
+          "valores_distintos_no_vacíos": 904
+        },
+        "material_predominante": {
+          "faltantes": 15,
+          "frecuencias_del_dominio": {
+            "Bahareque": 100,
+            "Bloque/concreto": 493,
+            "Madera": 100,
+            "Materiales recuperados": 113,
+            "Mixto": 94
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 900,
+            "vacío": 15
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "menores_5": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 7
+        },
+        "nivel_amenaza": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "alta": 364,
+            "baja": 152,
+            "media": 399
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "num_hogares": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "num_personas": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 18
+        },
+        "num_pisos": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "pendiente_terreno_pct": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 915
+          },
+          "unidad": "%",
+          "valores_distintos_no_vacíos": 323
+        },
+        "personas_discapacidad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "tiene_alcantarillado": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "booleano True/False",
+          "tipos_observados": {
+            "booleano True/False": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "tiene_muro_contencion": {
+          "faltantes": 574,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "booleano True/False",
+          "tipos_observados": {
+            "booleano True/False": 341,
+            "vacío": 574
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "tipo_amenaza": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "deslizamiento": 341,
+            "incendio_forestal": 90,
+            "inundacion": 484
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "tipo_ocupacion": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "Formal": 535,
+            "Informal": 380
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "uso": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "Comercial": 23,
+            "Mixto": 108,
+            "Residencial": 784
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 915
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        }
+      },
+      "duplicados_exactos_excedentes": 5,
+      "filas": 915,
+      "formato": "CSV UTF-8"
+    },
+    "lluvia_horaria_sep2026.csv": {
+      "clave": {
+        "claves_con_conflicto": 0,
+        "claves_distintas": 2880,
+        "claves_repetidas": 0,
+        "columnas": [
+          "id_estacion",
+          "fecha_hora"
+        ],
+        "filas_excedentes_por_clave": 0,
+        "filas_sin_clave": 0
+      },
+      "columnas": {
+        "fecha_hora": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "AAAA-MM-DD HH:MM",
+          "tipos_observados": {
+            "AAAA-MM-DD HH:MM": 2880
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 720
+        },
+        "id_estacion": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 2880
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "lluvia_mm": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "decimal",
+          "tipos_observados": {
+            "decimal": 2880
+          },
+          "unidad": "mm/h",
+          "valores_distintos_no_vacíos": 112
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 2880,
+      "formato": "CSV UTF-8"
+    },
+    "sample_datos_reto_prevencion.xlsx": {
+      "formato": "XLSX",
+      "hojas": {
+        "LEEME": {
+          "filas_no_vacías": 12
+        },
+        "costos_referencia": {
+          "columnas": [
+            "intervencion",
+            "unidad",
+            "costo_referencia_cop"
+          ],
+          "encabezado_coincide": true,
+          "filas": 8,
+          "filas_solo_csv": 0,
+          "filas_solo_excel": 0
+        },
+        "diccionario": {
+          "columnas": [
+            "archivo",
+            "campo",
+            "tipo",
+            "descripcion",
+            "ejemplo"
+          ],
+          "encabezado_coincide": true,
+          "filas": 54,
+          "filas_solo_csv": 0,
+          "filas_solo_excel": 0
+        },
+        "estaciones_lluvia": {
+          "columnas": [
+            "id_estacion",
+            "nombre",
+            "latitud",
+            "longitud",
+            "zonas_cubiertas"
+          ],
+          "encabezado_coincide": true,
+          "filas": 4,
+          "filas_solo_csv": 0,
+          "filas_solo_excel": 0
+        },
+        "eventos_historicos": {
+          "columnas": [
+            "id_evento",
+            "fecha",
+            "tipo_evento",
+            "id_zona",
+            "barrio",
+            "latitud",
+            "longitud",
+            "lluvia_mm_24h",
+            "viviendas_afectadas",
+            "viviendas_destruidas",
+            "personas_afectadas",
+            "personas_heridas",
+            "atendido_por"
+          ],
+          "encabezado_coincide": true,
+          "filas": 140,
+          "filas_solo_csv": 0,
+          "filas_solo_excel": 0
+        },
+        "hogares": {
+          "columnas": [
+            "id_hogar",
+            "id_inmueble",
+            "num_personas",
+            "menores_5",
+            "adultos_mayores",
+            "personas_discapacidad",
+            "jefe_hogar_sexo",
+            "jefe_hogar_rango_edad",
+            "grupo_sisben",
+            "tenencia",
+            "canal_contacto_preferido",
+            "telefono_enmascarado",
+            "acepta_notificaciones"
+          ],
+          "encabezado_coincide": true,
+          "filas": 1220,
+          "filas_solo_csv": 0,
+          "filas_solo_excel": 0
+        },
+        "inmuebles": {
+          "celdas_codigo_predial_numéricas": 535,
+          "columnas": [
+            "id_inmueble",
+            "codigo_predial",
+            "direccion_aprox",
+            "barrio",
+            "localidad",
+            "latitud",
+            "longitud",
+            "id_zona",
+            "tipo_amenaza",
+            "fuente_amenaza",
+            "nivel_amenaza",
+            "distancia_cauce_m",
+            "distancia_vegetacion_m",
+            "pendiente_terreno_pct",
+            "uso",
+            "estrato",
+            "tipo_ocupacion",
+            "material_predominante",
+            "num_pisos",
+            "anio_construccion_aprox",
+            "estado_estructural",
+            "area_construida_m2",
+            "tiene_alcantarillado",
+            "tiene_muro_contencion",
+            "eventos_previos",
+            "fecha_ultimo_evento",
+            "num_hogares",
+            "num_personas",
+            "menores_5",
+            "adultos_mayores",
+            "personas_discapacidad",
+            "avaluo_catastral_cop",
+            "fecha_ultima_visita"
+          ],
+          "encabezado_coincide": true,
+          "filas": 915,
+          "filas_solo_csv": 535,
+          "filas_solo_excel": 535
+        }
+      }
+    },
+    "zonas_amenaza.geojson": {
+      "columnas": {
+        "barrios": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 14
+        },
+        "elemento": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "fuente": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 4
+        },
+        "id_zona": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 14
+        },
+        "localidad": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 5
+        },
+        "nivel_amenaza": {
+          "faltantes": 7,
+          "frecuencias_del_dominio": {
+            "alta": 14,
+            "baja": 0,
+            "media": 14
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 28,
+            "vacío": 7
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 2
+        },
+        "nombre_zona": {
+          "faltantes": 0,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "texto",
+          "tipos_observados": {
+            "texto": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 14
+        },
+        "tipo_amenaza": {
+          "faltantes": 0,
+          "frecuencias_del_dominio": {
+            "deslizamiento": 10,
+            "incendio_forestal": 4,
+            "inundacion": 21
+          },
+          "fuera_de_esquema": 0,
+          "tipo_validado": "categoría",
+          "tipos_observados": {
+            "categoría": 35
+          },
+          "unidad": null,
+          "valores_distintos_no_vacíos": 3
+        },
+        "umbral_lluvia_mm_h": {
+          "faltantes": 4,
+          "fuera_de_esquema": 0,
+          "tipo_validado": "entero",
+          "tipos_observados": {
+            "entero": 31,
+            "vacío": 4
+          },
+          "unidad": "mm/h",
+          "valores_distintos_no_vacíos": 5
+        }
+      },
+      "duplicados_exactos_excedentes": 0,
+      "filas": 35,
+      "formato": "GeoJSON FeatureCollection",
+      "repetición_id_zona_elemento": {
+        "claves_con_conflicto": 14,
+        "claves_distintas": 21,
+        "claves_repetidas": 14,
+        "columnas": [
+          "id_zona",
+          "elemento"
+        ],
+        "filas_excedentes_por_clave": 14,
+        "filas_sin_clave": 0,
+        "interpretación": "Par diagnóstico, no PK; distingue cauce y zona, pero la zona tiene dos niveles"
+      }
+    }
+  },
+  "lluvia": {
+    "filas_fuera_de_calendario_horario": 0,
+    "horas_esperadas_por_estación": 720,
+    "horas_faltantes": 0,
+    "lluvia": {
+      "mediana": 0.0,
+      "máx": 47.0,
+      "mín": 0.0,
+      "n": 2880
+    }
+  },
+  "otros_archivos_en_raw": [
+    ".gitkeep"
+  ],
+  "población": {
+    "hogares_con_clave_utilizable": 1220,
+    "hogares_con_conteos_no_utilizables": 0,
+    "hogares_con_subgrupo_mayor_que_población": 0,
+    "hogares_sin_inmueble": 0,
+    "inmuebles_con_discrepancia": {
+      "adultos_mayores": 0,
+      "menores_5": 0,
+      "num_hogares": 0,
+      "num_personas": 0,
+      "personas_discapacidad": 0
+    },
+    "inmuebles_residenciales_o_mixtos_sin_hogares_utilizables": 0,
+    "inmuebles_sin_hogares_utilizables": 23,
+    "totales_hogares": {
+      "adultos_mayores": 431,
+      "menores_5": 865,
+      "num_personas": 4560,
+      "personas_discapacidad": 85
+    },
+    "totales_hogares_vinculados": {
+      "adultos_mayores": 431,
+      "menores_5": 865,
+      "num_personas": 4560,
+      "personas_discapacidad": 85
+    }
+  },
+  "por_amenaza": {
+    "deslizamiento": {
+      "eventos_e_impactos": {
+        "combinaciones_día": 53,
+        "combinaciones_zona_día": 53,
+        "destruidas_superan_afectadas": 0,
+        "fecha_máx": "2026-09-30",
+        "fecha_mín": "2015-05-03",
+        "filas_por_año": {
+          "2015": 6,
+          "2016": 5,
+          "2017": 1,
+          "2018": 6,
+          "2019": 2,
+          "2020": 7,
+          "2021": 9,
+          "2023": 5,
+          "2024": 7,
+          "2025": 2,
+          "2026": 4
+        },
+        "filas_posteriores_al_corte": 0,
+        "heridos_superan_personas_afectadas": 0,
+        "impactos": {
+          "personas_afectadas": {
+            "ceros": 0,
+            "distintos": 21,
+            "mediana": 15.0,
+            "máx": 140.0,
+            "mín": 3.0,
+            "n": 54
+          },
+          "personas_heridas": {
+            "ceros": 42,
+            "distintos": 4,
+            "mediana": 0.0,
+            "máx": 3.0,
+            "mín": 0.0,
+            "n": 54
+          },
+          "viviendas_afectadas": {
+            "ceros": 0,
+            "distintos": 8,
+            "mediana": 3.0,
+            "máx": 35.0,
+            "mín": 1.0,
+            "n": 54
+          },
+          "viviendas_destruidas": {
+            "ceros": 39,
+            "distintos": 6,
+            "mediana": 0.0,
+            "máx": 6.0,
+            "mín": 0.0,
+            "n": 54
+          }
+        },
+        "tipos": {
+          "Agrietamiento de viviendas": 16,
+          "Caída de muro": 4,
+          "Deslizamiento": 34
+        },
+        "zonas_con_eventos": 5
+      },
+      "inmuebles": 340,
+      "niveles_de_amenaza": {
+        "alta": 77,
+        "baja": 95,
+        "media": 168
+      },
+      "población_vinculada": {
+        "adultos_mayores": 151,
+        "menores_5": 300,
+        "num_personas": 1632,
+        "personas_discapacidad": 35
+      },
+      "variables_espaciales": {
+        "distancia_cauce_m": {
+          "n": 0
+        },
+        "distancia_vegetacion_m": {
+          "n": 0
+        },
+        "pendiente_terreno_pct": {
+          "mediana": 27.4,
+          "máx": 54.6,
+          "mín": 4.0,
+          "n": 340
+        }
+      },
+      "zonas": 5
+    },
+    "incendio_forestal": {
+      "eventos_e_impactos": {
+        "combinaciones_día": 19,
+        "combinaciones_zona_día": 19,
+        "destruidas_superan_afectadas": 0,
+        "fecha_máx": "2026-12-13",
+        "fecha_mín": "2016-02-04",
+        "filas_por_año": {
+          "2016": 1,
+          "2017": 2,
+          "2018": 3,
+          "2019": 3,
+          "2020": 2,
+          "2022": 3,
+          "2023": 1,
+          "2025": 2,
+          "2026": 2
+        },
+        "filas_posteriores_al_corte": 1,
+        "heridos_superan_personas_afectadas": 0,
+        "impactos": {
+          "personas_afectadas": {
+            "ceros": 0,
+            "distintos": 13,
+            "mediana": 15.0,
+            "máx": 140.0,
+            "mín": 3.0,
+            "n": 19
+          },
+          "personas_heridas": {
+            "ceros": 14,
+            "distintos": 4,
+            "mediana": 0.0,
+            "máx": 3.0,
+            "mín": 0.0,
+            "n": 19
+          },
+          "viviendas_afectadas": {
+            "ceros": 0,
+            "distintos": 7,
+            "mediana": 3.0,
+            "máx": 35.0,
+            "mín": 1.0,
+            "n": 19
+          },
+          "viviendas_destruidas": {
+            "ceros": 12,
+            "distintos": 4,
+            "mediana": 0.0,
+            "máx": 7.0,
+            "mín": 0.0,
+            "n": 19
+          }
+        },
+        "tipos": {
+          "Incendio de cobertura vegetal": 15,
+          "Incendio que alcanzó viviendas": 4
+        },
+        "zonas_con_eventos": 2
+      },
+      "inmuebles": 90,
+      "niveles_de_amenaza": {
+        "alta": 16,
+        "baja": 20,
+        "media": 54
+      },
+      "población_vinculada": {
+        "adultos_mayores": 33,
+        "menores_5": 77,
+        "num_personas": 430,
+        "personas_discapacidad": 8
+      },
+      "variables_espaciales": {
+        "distancia_cauce_m": {
+          "n": 0
+        },
+        "distancia_vegetacion_m": {
+          "mediana": 122.0,
+          "máx": 241.0,
+          "mín": 0.0,
+          "n": 90
+        },
+        "pendiente_terreno_pct": {
+          "mediana": 5.75,
+          "máx": 11.7,
+          "mín": 0.1,
+          "n": 90
+        }
+      },
+      "zonas": 2
+    },
+    "inundacion": {
+      "eventos_e_impactos": {
+        "combinaciones_día": 66,
+        "combinaciones_zona_día": 66,
+        "destruidas_superan_afectadas": 0,
+        "fecha_máx": "2026-09-16",
+        "fecha_mín": "2015-05-03",
+        "filas_por_año": {
+          "2015": 4,
+          "2016": 10,
+          "2017": 4,
+          "2018": 6,
+          "2019": 4,
+          "2020": 2,
+          "2021": 7,
+          "2022": 5,
+          "2023": 8,
+          "2024": 10,
+          "2025": 4,
+          "2026": 3
+        },
+        "filas_posteriores_al_corte": 0,
+        "heridos_superan_personas_afectadas": 0,
+        "impactos": {
+          "personas_afectadas": {
+            "ceros": 0,
+            "distintos": 19,
+            "mediana": 15.0,
+            "máx": 175.0,
+            "mín": 3.0,
+            "n": 67
+          },
+          "personas_heridas": {
+            "ceros": 49,
+            "distintos": 4,
+            "mediana": 0.0,
+            "máx": 3.0,
+            "mín": 0.0,
+            "n": 67
+          },
+          "viviendas_afectadas": {
+            "ceros": 0,
+            "distintos": 8,
+            "mediana": 3.0,
+            "máx": 35.0,
+            "mín": 1.0,
+            "n": 67
+          },
+          "viviendas_destruidas": {
+            "ceros": 47,
+            "distintos": 5,
+            "mediana": 0.0,
+            "máx": 6.0,
+            "mín": 0.0,
+            "n": 67
+          }
+        },
+        "tipos": {
+          "Arrastre por corriente": 19,
+          "Encharcamiento": 13,
+          "Inundación": 35
+        },
+        "zonas_con_eventos": 7
+      },
+      "inmuebles": 480,
+      "niveles_de_amenaza": {
+        "alta": 269,
+        "baja": 36,
+        "media": 175
+      },
+      "población_vinculada": {
+        "adultos_mayores": 247,
+        "menores_5": 488,
+        "num_personas": 2498,
+        "personas_discapacidad": 42
+      },
+      "variables_espaciales": {
+        "distancia_cauce_m": {
+          "mediana": 82.0,
+          "máx": 388.0,
+          "mín": 0.0,
+          "n": 480
+        },
+        "distancia_vegetacion_m": {
+          "n": 0
+        },
+        "pendiente_terreno_pct": {
+          "mediana": 3.7,
+          "máx": 8.0,
+          "mín": 0.0,
+          "n": 480
+        }
+      },
+      "zonas": 7
+    }
+  },
+  "rangos_fuera_de_límites_filas_csv": {
+    "costos_referencia": {
+      "costo_referencia_cop": 0
+    },
+    "diccionario_de_datos": {},
+    "estaciones_lluvia": {},
+    "eventos_historicos": {
+      "lluvia_mm_24h": 0,
+      "personas_afectadas": 0,
+      "personas_heridas": 0,
+      "viviendas_afectadas": 0,
+      "viviendas_destruidas": 0
+    },
+    "hogares": {
+      "adultos_mayores": 0,
+      "menores_5": 0,
+      "num_personas": 0,
+      "personas_discapacidad": 0
+    },
+    "inmuebles": {
+      "adultos_mayores": 0,
+      "anio_construccion_aprox": 0,
+      "area_construida_m2": 0,
+      "avaluo_catastral_cop": 0,
+      "distancia_cauce_m": 0,
+      "distancia_vegetacion_m": 0,
+      "estrato": 0,
+      "eventos_previos": 0,
+      "menores_5": 0,
+      "num_hogares": 0,
+      "num_personas": 0,
+      "num_pisos": 0,
+      "pendiente_terreno_pct": 0,
+      "personas_discapacidad": 0
+    },
+    "lluvia_horaria_sep2026": {
+      "lluvia_mm": 0
+    }
+  },
+  "relaciones": {
+    "eventos_sin_zona": 0,
+    "eventos_tipo_inconsistente_con_zona": 0,
+    "inmuebles_con_amenaza_inconsistente": 0,
+    "inmuebles_sin_zona": 0,
+    "lluvia_sin_estación": 0,
+    "referencias_estación_zona_inválidas": 0,
+    "zonas_sin_estación_asignada": 0
+  },
+  "versión": 1
+}
