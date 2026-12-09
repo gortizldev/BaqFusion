@@ -1,0 +1,3444 @@
+{
+  "consolidado": {
+    "cobertura_poblacion_critica": {
+      "adultos_mayores": 0,
+      "menores_5": 0,
+      "num_personas": 0,
+      "personas_discapacidad": 0
+    },
+    "inmuebles": 910,
+    "inmuebles_criticos": 0,
+    "inmuebles_por_nivel_maximo": {
+      "alto": 28,
+      "bajo": 648,
+      "moderado": 197,
+      "sin_evaluacion": 37
+    },
+    "poblacion_critica": {
+      "adultos_mayores": 0,
+      "menores_5": 0,
+      "num_personas": 0,
+      "personas_discapacidad": 0
+    }
+  },
+  "datos_sinteticos": true,
+  "diagnostico": {
+    "distribucion": {
+      "Todas": {
+        "Comercial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.9872000000000001,
+              "media": 0.6175536231884058,
+              "mediana": 0.596,
+              "minimo": 0.2386666666666667,
+              "n": 23,
+              "p25": 0.5393333333333333,
+              "p75": 0.7822666666666667,
+              "p90": 0.9663200000000001,
+              "p95": 0.98296,
+              "p99": 0.9866426666666668
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.5601449275362319,
+              "mediana": 0.55,
+              "minimo": 0.18333333333333332,
+              "n": 23,
+              "p25": 0.4041666666666667,
+              "p75": 0.6458333333333333,
+              "p90": 0.9366666666666668,
+              "p95": 0.9958333333333332,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.985,
+              "media": 0.5958695652173913,
+              "mediana": 0.6525,
+              "minimo": 0.2,
+              "n": 23,
+              "p25": 0.4425,
+              "p75": 0.765,
+              "p90": 0.9045000000000001,
+              "p95": 0.9794999999999999,
+              "p99": 0.985
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.5958695652173913,
+              "mediana": 0.6525,
+              "minimo": 0.2,
+              "n": 23,
+              "p25": 0.4425,
+              "p75": 0.765,
+              "p90": 0.9045000000000001,
+              "p95": 0.9794999999999999,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "media": 0.0,
+              "mediana": 0.0,
+              "minimo": 0.0,
+              "n": 23,
+              "p25": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9612,
+              "minimo": 0.9612
+            },
+            "exposicion": {
+              "maximo": 0.6583333333333333,
+              "minimo": 0.6583333333333333
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6075,
+              "minimo": 0.6075
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.6075,
+              "minimo": 0.6075
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "minimo": 0.0
+            }
+          },
+          "cota_por_maximos_marginales": 97.23920000000001,
+          "exposicion_hasta_un_cuarto": 2,
+          "exposicion_saturada": 2,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 57.458333333333336,
+            "exposicion": 66.63600000000001,
+            "vulnerabilidad": 96.76
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 0,
+          "puntaje": {
+            "maximo": 38.441992500000005,
+            "media": 19.244134335748793,
+            "mediana": 17.844569999999997,
+            "minimo": 3.5236666666666667,
+            "n": 23,
+            "p25": 12.207183333333333,
+            "p75": 26.253269444444445,
+            "p90": 34.811773888888894,
+            "p95": 36.40781666666667,
+            "p99": 38.02205692777778
+          }
+        },
+        "Mixto": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.6820673015873016,
+              "mediana": 0.612,
+              "minimo": 0.2308,
+              "n": 105,
+              "p25": 0.5713333333333334,
+              "p75": 0.9540000000000001,
+              "p90": 0.9801866666666668,
+              "p95": 0.9856,
+              "p99": 0.99856
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.7851587301587302,
+              "mediana": 0.7833333333333333,
+              "minimo": 0.30833333333333335,
+              "n": 105,
+              "p25": 0.625,
+              "p75": 1.0,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.8425,
+              "media": 0.4730027155228836,
+              "mediana": 0.4716666666666667,
+              "minimo": 0.1335,
+              "n": 105,
+              "p25": 0.33822727272727277,
+              "p75": 0.5975,
+              "p90": 0.6925,
+              "p95": 0.723,
+              "p99": 0.7897799999999999
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.6070042016806723,
+              "mediana": 0.6625000000000001,
+              "minimo": 0.2,
+              "n": 105,
+              "p25": 0.4425,
+              "p75": 0.775,
+              "p90": 0.895,
+              "p95": 0.9619999999999999,
+              "p99": 0.9825
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.27200048628620055,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 105,
+              "p25": 0.16666666666666666,
+              "p75": 0.4,
+              "p90": 0.5,
+              "p95": 0.5799999999999997,
+              "p99": 0.9866666666666646
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9626666666666668,
+              "minimo": 0.9626666666666668
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7130000000000001,
+              "minimo": 0.7130000000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.855,
+              "minimo": 0.855
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 84.25,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 34,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 71.30000000000001,
+            "exposicion": 77.53115333333334,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 4,
+          "pares_social_aplicable": 105,
+          "puntaje": {
+            "maximo": 68.63813333333336,
+            "media": 24.980994174975073,
+            "mediana": 21.359820000000003,
+            "minimo": 5.590846166666667,
+            "n": 105,
+            "p25": 14.542041666666666,
+            "p75": 33.11176666666666,
+            "p90": 46.076196,
+            "p95": 57.232554148148154,
+            "p99": 66.44662399999999
+          }
+        },
+        "Residencial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.6865356050677152,
+              "mediana": 0.6106666666666667,
+              "minimo": 0.2,
+              "n": 763,
+              "p25": 0.5618000000000001,
+              "p75": 0.9620000000000001,
+              "p90": 0.9873333333333334,
+              "p95": 0.994,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.5891218872870249,
+              "mediana": 0.5,
+              "minimo": 0.125,
+              "n": 763,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.9610000000000001,
+              "media": 0.4400979814794052,
+              "mediana": 0.4375,
+              "minimo": 0.12,
+              "n": 763,
+              "p25": 0.31050000000000005,
+              "p75": 0.5609999999999999,
+              "p90": 0.6576666666666666,
+              "p95": 0.7174999999999999,
+              "p99": 0.8487699999999999
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.5634235987973171,
+              "mediana": 0.555,
+              "minimo": 0.2,
+              "n": 763,
+              "p25": 0.33999999999999997,
+              "p75": 0.775,
+              "p90": 0.88,
+              "p95": 0.93,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.2551095555025374,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 763,
+              "p25": 0.1,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9420000000000001,
+              "minimo": 0.9420000000000001
+            },
+            "exposicion": {
+              "maximo": 1.0,
+              "minimo": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.728,
+              "minimo": 0.728
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.88,
+              "minimo": 0.88
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 96.10000000000001,
+          "exposicion_hasta_un_cuarto": 126,
+          "exposicion_saturada": 136,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 72.8,
+            "exposicion": 83.86003333333333,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 34,
+          "pares_social_aplicable": 763,
+          "puntaje": {
+            "maximo": 68.5776,
+            "media": 17.500209198669964,
+            "mediana": 14.40567,
+            "minimo": 0.4005,
+            "n": 763,
+            "p25": 8.392164583333333,
+            "p75": 24.132654398148148,
+            "p90": 35.064312424242424,
+            "p95": 43.832531249999995,
+            "p99": 57.68669333333334
+          }
+        },
+        "Todos": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.6842283576505799,
+              "mediana": 0.6104,
+              "minimo": 0.2,
+              "n": 891,
+              "p25": 0.5624,
+              "p75": 0.9606666666666668,
+              "p90": 0.986,
+              "p95": 0.994,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.6114758698092031,
+              "mediana": 0.625,
+              "minimo": 0.125,
+              "n": 891,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.985,
+              "media": 0.4479966835002121,
+              "mediana": 0.4495,
+              "minimo": 0.12,
+              "n": 891,
+              "p25": 0.3118333333333333,
+              "p75": 0.5731428571428572,
+              "p90": 0.6635,
+              "p95": 0.726,
+              "p99": 0.859
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.5693969102792632,
+              "mediana": 0.5675,
+              "minimo": 0.2,
+              "n": 891,
+              "p25": 0.33999999999999997,
+              "p75": 0.775,
+              "p90": 0.895,
+              "p95": 0.935,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.25051474961670833,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 891,
+              "p25": 0.1,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9626666666666668,
+              "minimo": 0.9626666666666668
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7130000000000001,
+              "minimo": 0.7130000000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.855,
+              "minimo": 0.855
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 98.5,
+          "exposicion_hasta_un_cuarto": 128,
+          "exposicion_saturada": 172,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 72.8,
+            "exposicion": 83.86003333333333,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 38,
+          "pares_social_aplicable": 868,
+          "puntaje": {
+            "maximo": 68.63813333333336,
+            "media": 18.426800332973947,
+            "mediana": 14.8874,
+            "minimo": 0.4005,
+            "n": 891,
+            "p25": 8.920174999999999,
+            "p75": 25.260645000000004,
+            "p90": 36.58378205128206,
+            "p95": 45.719300000000004,
+            "p99": 59.42971625000007
+          }
+        }
+      },
+      "deslizamiento": {
+        "Comercial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.9872000000000001,
+              "media": 0.5878545454545455,
+              "mediana": 0.6012,
+              "minimo": 0.24000000000000002,
+              "n": 11,
+              "p25": 0.3298,
+              "p75": 0.7902,
+              "p90": 0.9676,
+              "p95": 0.9774,
+              "p99": 0.9852400000000001
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.5303030303030303,
+              "mediana": 0.44166666666666665,
+              "minimo": 0.18333333333333332,
+              "n": 11,
+              "p25": 0.35,
+              "p75": 0.6458333333333333,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.985,
+              "media": 0.6554545454545455,
+              "mediana": 0.675,
+              "minimo": 0.2225,
+              "n": 11,
+              "p25": 0.525,
+              "p75": 0.77,
+              "p90": 0.985,
+              "p95": 0.985,
+              "p99": 0.985
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.6554545454545455,
+              "mediana": 0.675,
+              "minimo": 0.2225,
+              "n": 11,
+              "p25": 0.525,
+              "p75": 0.77,
+              "p90": 0.985,
+              "p95": 0.985,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "media": 0.0,
+              "mediana": 0.0,
+              "minimo": 0.0,
+              "n": 11,
+              "p25": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9612,
+              "minimo": 0.9612
+            },
+            "exposicion": {
+              "maximo": 0.6583333333333333,
+              "minimo": 0.6583333333333333
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6075,
+              "minimo": 0.6075
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.6075,
+              "minimo": 0.6075
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "minimo": 0.0
+            }
+          },
+          "cota_por_maximos_marginales": 97.23920000000001,
+          "exposicion_hasta_un_cuarto": 2,
+          "exposicion_saturada": 2,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 57.458333333333336,
+            "exposicion": 66.63600000000001,
+            "vulnerabilidad": 96.76
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 0,
+          "puntaje": {
+            "maximo": 38.441992500000005,
+            "media": 18.87598340909091,
+            "mediana": 17.844569999999997,
+            "minimo": 3.5236666666666667,
+            "n": 11,
+            "p25": 10.156205833333335,
+            "p75": 25.903050000000004,
+            "p90": 35.27941666666667,
+            "p95": 36.86070458333334,
+            "p99": 38.12573491666667
+          }
+        },
+        "Mixto": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.9812000000000001,
+              "media": 0.5406421052631579,
+              "mediana": 0.5718,
+              "minimo": 0.2308,
+              "n": 38,
+              "p25": 0.343,
+              "p75": 0.6201000000000001,
+              "p90": 0.7376000000000011,
+              "p95": 0.9371799999999999,
+              "p99": 0.9766120000000001
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.8206140350877194,
+              "mediana": 0.8916666666666666,
+              "minimo": 0.375,
+              "n": 38,
+              "p25": 0.6854166666666667,
+              "p75": 1.0,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7901666666666667,
+              "media": 0.45028702798749237,
+              "mediana": 0.4804047619047619,
+              "minimo": 0.1335,
+              "n": 38,
+              "p25": 0.28600000000000003,
+              "p75": 0.5614722222222223,
+              "p90": 0.6347529411764706,
+              "p95": 0.6726833333333332,
+              "p99": 0.7704950000000002
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.6093537151702787,
+              "mediana": 0.675,
+              "minimo": 0.21764705882352942,
+              "n": 38,
+              "p25": 0.335,
+              "p75": 0.775,
+              "p90": 0.895,
+              "p95": 0.9017499999999999,
+              "p99": 0.9683500000000002
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.6666666666666666,
+              "media": 0.211686997213313,
+              "mediana": 0.2,
+              "minimo": 0.0,
+              "n": 38,
+              "p25": 0.11904761904761904,
+              "p75": 0.26704545454545453,
+              "p90": 0.43000000000000044,
+              "p95": 0.5,
+              "p99": 0.6050000000000004
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9316,
+              "minimo": 0.9316
+            },
+            "exposicion": {
+              "maximo": 0.75,
+              "minimo": 0.75
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6613333333333333,
+              "minimo": 0.6613333333333333
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.88,
+              "minimo": 0.88
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.3333333333333333,
+              "minimo": 0.3333333333333333
+            }
+          },
+          "cota_por_maximos_marginales": 77.53115333333334,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 15,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 63.2,
+            "exposicion": 77.53115333333334,
+            "vulnerabilidad": 92.80000000000001
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 38,
+          "puntaje": {
+            "maximo": 46.207359999999994,
+            "media": 19.09932370952233,
+            "mediana": 14.992396923076925,
+            "minimo": 5.590846166666667,
+            "n": 38,
+            "p25": 11.639578535353536,
+            "p75": 26.795220000000004,
+            "p90": 32.21372993333334,
+            "p95": 36.57987,
+            "p99": 44.22605440000001
+          }
+        },
+        "Residencial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.5930666666666666,
+              "mediana": 0.584,
+              "minimo": 0.21600000000000003,
+              "n": 285,
+              "p25": 0.3352,
+              "p75": 0.6756,
+              "p90": 0.95992,
+              "p95": 0.9771200000000001,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1.0,
+              "media": 0.5692982456140351,
+              "mediana": 0.5,
+              "minimo": 0.125,
+              "n": 285,
+              "p25": 0.375,
+              "p75": 0.75,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.937,
+              "media": 0.49016986334385715,
+              "mediana": 0.5044285714285714,
+              "minimo": 0.1335,
+              "n": 285,
+              "p25": 0.3618888888888889,
+              "p75": 0.5983333333333333,
+              "p90": 0.6894,
+              "p95": 0.7355333333333334,
+              "p99": 0.859
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.6444726522187822,
+              "mediana": 0.6625000000000001,
+              "minimo": 0.21764705882352942,
+              "n": 285,
+              "p25": 0.455,
+              "p75": 0.7825000000000001,
+              "p90": 0.9400000000000001,
+              "p95": 0.985,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.2587156800314695,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 285,
+              "p25": 0.07692307692307693,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9420000000000001,
+              "minimo": 0.9420000000000001
+            },
+            "exposicion": {
+              "maximo": 1.0,
+              "minimo": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.728,
+              "minimo": 0.728
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.88,
+              "minimo": 0.88
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 93.7,
+          "exposicion_hasta_un_cuarto": 55,
+          "exposicion_saturada": 47,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 72.8,
+            "exposicion": 81.43616000000002,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 14,
+          "pares_social_aplicable": 285,
+          "puntaje": {
+            "maximo": 68.5776,
+            "media": 16.40803006559683,
+            "mediana": 12.520014545454545,
+            "minimo": 0.4839375000000001,
+            "n": 285,
+            "p25": 7.35545,
+            "p75": 20.762430000000002,
+            "p90": 33.85612450000001,
+            "p95": 42.573510000000006,
+            "p99": 64.78823127272732
+          }
+        },
+        "Todos": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.5869305389221557,
+              "mediana": 0.583,
+              "minimo": 0.21600000000000003,
+              "n": 334,
+              "p25": 0.3286,
+              "p75": 0.6581,
+              "p90": 0.96004,
+              "p95": 0.97604,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.5966067864271457,
+              "mediana": 0.6041666666666667,
+              "minimo": 0.125,
+              "n": 334,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.985,
+              "media": 0.49107580274408386,
+              "mediana": 0.5000151515151515,
+              "minimo": 0.1335,
+              "n": 334,
+              "p25": 0.3612222222222223,
+              "p75": 0.5983333333333333,
+              "p90": 0.691,
+              "p95": 0.7555499999999996,
+              "p99": 0.902215000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.985,
+              "media": 0.6408387636491722,
+              "mediana": 0.675,
+              "minimo": 0.21764705882352942,
+              "n": 334,
+              "p25": 0.4425,
+              "p75": 0.775,
+              "p90": 0.9264999999999995,
+              "p95": 0.985,
+              "p99": 0.985
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.24484453503914583,
+              "mediana": 0.2,
+              "minimo": 0.0,
+              "n": 334,
+              "p25": 0.0,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9420000000000001,
+              "minimo": 0.9420000000000001
+            },
+            "exposicion": {
+              "maximo": 1.0,
+              "minimo": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.728,
+              "minimo": 0.728
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.88,
+              "minimo": 0.88
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 98.5,
+          "exposicion_hasta_un_cuarto": 57,
+          "exposicion_saturada": 64,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 72.8,
+            "exposicion": 81.43616000000002,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 14,
+          "pares_social_aplicable": 323,
+          "puntaje": {
+            "maximo": 68.5776,
+            "media": 16.795505051368096,
+            "mediana": 13.5598825,
+            "minimo": 0.4839375000000001,
+            "n": 334,
+            "p25": 7.86730786199095,
+            "p75": 21.523447500000003,
+            "p90": 33.87086525000001,
+            "p95": 42.4398975,
+            "p99": 63.634623781818235
+          }
+        }
+      },
+      "incendio_forestal": {
+        "Comercial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.596,
+              "media": 0.588,
+              "mediana": 0.588,
+              "minimo": 0.58,
+              "n": 2,
+              "p25": 0.584,
+              "p75": 0.592,
+              "p90": 0.5943999999999999,
+              "p95": 0.5952,
+              "p99": 0.5958399999999999
+            },
+            "exposicion": {
+              "maximo": 0.9583333333333334,
+              "media": 0.7416666666666667,
+              "mediana": 0.7416666666666667,
+              "minimo": 0.525,
+              "n": 2,
+              "p25": 0.6333333333333333,
+              "p75": 0.8500000000000001,
+              "p90": 0.915,
+              "p95": 0.9366666666666668,
+              "p99": 0.954
+            },
+            "vulnerabilidad": {
+              "maximo": 0.48,
+              "media": 0.33999999999999997,
+              "mediana": 0.33999999999999997,
+              "minimo": 0.2,
+              "n": 2,
+              "p25": 0.27,
+              "p75": 0.41,
+              "p90": 0.452,
+              "p95": 0.46599999999999997,
+              "p99": 0.47719999999999996
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.48,
+              "media": 0.33999999999999997,
+              "mediana": 0.33999999999999997,
+              "minimo": 0.2,
+              "n": 2,
+              "p25": 0.27,
+              "p75": 0.41,
+              "p90": 0.452,
+              "p95": 0.46599999999999997,
+              "p99": 0.47719999999999996
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "media": 0.0,
+              "mediana": 0.0,
+              "minimo": 0.0,
+              "n": 2,
+              "p25": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.596,
+              "minimo": 0.596
+            },
+            "exposicion": {
+              "maximo": 0.9583333333333334,
+              "minimo": 0.9583333333333334
+            },
+            "vulnerabilidad": {
+              "maximo": 0.48,
+              "minimo": 0.48
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.48,
+              "minimo": 0.48
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "minimo": 0.0
+            }
+          },
+          "cota_por_maximos_marginales": 27.415999999999997,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 0,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 46.0,
+            "exposicion": 28.607999999999997,
+            "vulnerabilidad": 57.11666666666666
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 0,
+          "puntaje": {
+            "maximo": 27.415999999999997,
+            "media": 16.753,
+            "mediana": 16.753,
+            "minimo": 6.09,
+            "n": 2,
+            "p25": 11.421499999999998,
+            "p75": 22.0845,
+            "p90": 25.283399999999997,
+            "p95": 26.349699999999995,
+            "p99": 27.202739999999995
+          }
+        },
+        "Mixto": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.601,
+              "mediana": 0.6035999999999999,
+              "minimo": 0.23600000000000002,
+              "n": 8,
+              "p25": 0.5678,
+              "p75": 0.6242,
+              "p90": 0.7424,
+              "p95": 0.8711999999999998,
+              "p99": 0.9742399999999999
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.9,
+              "mediana": 1.0,
+              "minimo": 0.5,
+              "n": 8,
+              "p25": 0.925,
+              "p75": 1.0,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7805,
+              "media": 0.4973204365079365,
+              "mediana": 0.48738888888888887,
+              "minimo": 0.244,
+              "n": 8,
+              "p25": 0.311,
+              "p75": 0.6840714285714284,
+              "p90": 0.7204999999999999,
+              "p95": 0.7505,
+              "p99": 0.7745
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.9674999999999999,
+              "media": 0.5971875,
+              "mediana": 0.5675,
+              "minimo": 0.2,
+              "n": 8,
+              "p25": 0.305,
+              "p75": 0.9674999999999999,
+              "p90": 0.9674999999999999,
+              "p95": 0.9674999999999999,
+              "p99": 0.9674999999999999
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "media": 0.34751984126984126,
+              "mediana": 0.36507936507936506,
+              "minimo": 0.1,
+              "n": 8,
+              "p25": 0.2375,
+              "p75": 0.5,
+              "p90": 0.5,
+              "p95": 0.5,
+              "p99": 0.5
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.6175999999999999,
+              "minimo": 0.6175999999999999
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6547777777777778,
+              "minimo": 0.6547777777777778
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.795,
+              "minimo": 0.795
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.4444444444444444,
+              "minimo": 0.4444444444444444
+            }
+          },
+          "cota_por_maximos_marginales": 78.05,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 6,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 69.47857142857143,
+            "exposicion": 48.515879999999996,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 8,
+          "puntaje": {
+            "maximo": 40.43907555555555,
+            "media": 25.262138587301585,
+            "mediana": 25.4336,
+            "minimo": 8.0299,
+            "n": 8,
+            "p25": 16.209200000000003,
+            "p75": 34.69759128571428,
+            "p90": 37.96663466666666,
+            "p95": 39.2028551111111,
+            "p99": 40.191831466666656
+          }
+        },
+        "Residencial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.5827179487179487,
+              "mediana": 0.5776,
+              "minimo": 0.20720000000000002,
+              "n": 78,
+              "p25": 0.5156,
+              "p75": 0.635,
+              "p90": 0.9786400000000001,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.5721153846153846,
+              "mediana": 0.5625,
+              "minimo": 0.125,
+              "n": 78,
+              "p25": 0.375,
+              "p75": 0.75,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.9610000000000001,
+              "media": 0.3506508029008029,
+              "mediana": 0.31114285714285717,
+              "minimo": 0.12,
+              "n": 78,
+              "p25": 0.208,
+              "p75": 0.42370833333333335,
+              "p90": 0.6012999999999998,
+              "p95": 0.65755,
+              "p99": 0.8070000000000009
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.935,
+              "media": 0.4379166666666667,
+              "mediana": 0.33999999999999997,
+              "minimo": 0.2,
+              "n": 78,
+              "p25": 0.2,
+              "p75": 0.5675,
+              "p90": 0.795,
+              "p95": 0.8274999999999999,
+              "p99": 0.935
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.21975200725200725,
+              "mediana": 0.2,
+              "minimo": 0.0,
+              "n": 78,
+              "p25": 0.0,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.5,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9632000000000001,
+              "minimo": 0.9632000000000001
+            },
+            "exposicion": {
+              "maximo": 0.625,
+              "minimo": 0.625
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6565,
+              "minimo": 0.6565
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.8274999999999999,
+              "minimo": 0.8274999999999999
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.4,
+              "minimo": 0.4
+            }
+          },
+          "cota_por_maximos_marginales": 96.10000000000001,
+          "exposicion_hasta_un_cuarto": 16,
+          "exposicion_saturada": 11,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 64.12777777777777,
+            "exposicion": 63.23408,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 2,
+          "pares_social_aplicable": 78,
+          "puntaje": {
+            "maximo": 39.5213,
+            "media": 11.232786938616938,
+            "mediana": 9.835799999999999,
+            "minimo": 0.52836,
+            "n": 78,
+            "p25": 4.611800000000001,
+            "p75": 15.03016,
+            "p90": 21.140934999999995,
+            "p95": 28.43291249999998,
+            "p99": 35.99124526666668
+          }
+        },
+        "Todos": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.5845,
+              "mediana": 0.58,
+              "minimo": 0.20720000000000002,
+              "n": 88,
+              "p25": 0.5329999999999999,
+              "p75": 0.6284,
+              "p90": 0.9786400000000001,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.6057765151515152,
+              "mediana": 0.625,
+              "minimo": 0.125,
+              "n": 88,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.9610000000000001,
+              "media": 0.3637423422537059,
+              "mediana": 0.32,
+              "minimo": 0.12,
+              "n": 88,
+              "p25": 0.22,
+              "p75": 0.461625,
+              "p90": 0.6453277777777777,
+              "p95": 0.679275,
+              "p99": 0.8039649999999992
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.9674999999999999,
+              "media": 0.4501704545454545,
+              "mediana": 0.33999999999999997,
+              "minimo": 0.2,
+              "n": 88,
+              "p25": 0.2,
+              "p75": 0.6874999999999999,
+              "p90": 0.795,
+              "p95": 0.935,
+              "p99": 0.9674999999999999
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.22637290108881017,
+              "mediana": 0.2,
+              "minimo": 0.0,
+              "n": 88,
+              "p25": 0.0,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.5,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.6175999999999999,
+              "minimo": 0.6175999999999999
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6547777777777778,
+              "minimo": 0.6547777777777778
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.795,
+              "minimo": 0.795
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.4444444444444444,
+              "minimo": 0.4444444444444444
+            }
+          },
+          "cota_por_maximos_marginales": 96.10000000000001,
+          "exposicion_hasta_un_cuarto": 16,
+          "exposicion_saturada": 17,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 69.47857142857143,
+            "exposicion": 63.23408,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 2,
+          "pares_social_aplicable": 86,
+          "puntaje": {
+            "maximo": 40.43907555555555,
+            "media": 12.633641930801522,
+            "mediana": 10.467587272727274,
+            "minimo": 0.52836,
+            "n": 88,
+            "p25": 4.747120000000001,
+            "p75": 16.118000000000002,
+            "p90": 28.024815,
+            "p95": 33.27472539999998,
+            "p99": 39.640610822222214
+          }
+        }
+      },
+      "inundacion": {
+        "Comercial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.9846666666666667,
+              "media": 0.6561333333333333,
+              "mediana": 0.5926666666666667,
+              "minimo": 0.2386666666666667,
+              "n": 10,
+              "p25": 0.5501666666666667,
+              "p75": 0.8621666666666667,
+              "p90": 0.9492666666666667,
+              "p95": 0.9669666666666666,
+              "p99": 0.9811266666666667
+            },
+            "exposicion": {
+              "maximo": 0.85,
+              "media": 0.5566666666666666,
+              "mediana": 0.5666666666666667,
+              "minimo": 0.3,
+              "n": 10,
+              "p25": 0.4375,
+              "p75": 0.6291666666666667,
+              "p90": 0.7374999999999999,
+              "p95": 0.7937499999999998,
+              "p99": 0.83875
+            },
+            "vulnerabilidad": {
+              "maximo": 0.93,
+              "media": 0.5815,
+              "mediana": 0.6025,
+              "minimo": 0.2225,
+              "n": 10,
+              "p25": 0.4425,
+              "p75": 0.7493749999999999,
+              "p90": 0.8152499999999999,
+              "p95": 0.8726249999999999,
+              "p99": 0.918525
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.93,
+              "media": 0.5815,
+              "mediana": 0.6025,
+              "minimo": 0.2225,
+              "n": 10,
+              "p25": 0.4425,
+              "p75": 0.7493749999999999,
+              "p90": 0.8152499999999999,
+              "p95": 0.8726249999999999,
+              "p99": 0.918525
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "media": 0.0,
+              "mediana": 0.0,
+              "minimo": 0.0,
+              "n": 10,
+              "p25": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "p99": 0.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9453333333333334,
+              "minimo": 0.9453333333333334
+            },
+            "exposicion": {
+              "maximo": 0.5833333333333334,
+              "minimo": 0.5833333333333334
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6625000000000001,
+              "minimo": 0.6625000000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.6625000000000001,
+              "minimo": 0.6625000000000001
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.0,
+              "minimo": 0.0
+            }
+          },
+          "cota_por_maximos_marginales": 77.8379,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 0,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 48.291666666666664,
+            "exposicion": 62.62833333333334,
+            "vulnerabilidad": 60.721111111111114
+          },
+          "no_evaluables": 0,
+          "pares_social_aplicable": 0,
+          "puntaje": {
+            "maximo": 36.53319444444445,
+            "media": 20.147327222222223,
+            "mediana": 17.978587499999996,
+            "minimo": 4.513783333333334,
+            "n": 10,
+            "p25": 14.564777777777778,
+            "p75": 25.686054166666665,
+            "p90": 33.30040194444444,
+            "p95": 34.91679819444444,
+            "p99": 36.20991519444445
+          }
+        },
+        "Mixto": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 0.9986666666666667,
+              "media": 0.7841468926553673,
+              "mediana": 0.9440000000000001,
+              "minimo": 0.24,
+              "n": 59,
+              "p25": 0.6036666666666666,
+              "p75": 0.9686666666666668,
+              "p90": 0.9840000000000001,
+              "p95": 0.9923333333333333,
+              "p99": 0.99712
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.7467514124293785,
+              "mediana": 0.75,
+              "minimo": 0.30833333333333335,
+              "n": 59,
+              "p25": 0.625,
+              "p75": 0.9708333333333333,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.8425,
+              "media": 0.48433584024261994,
+              "mediana": 0.4655,
+              "minimo": 0.1335,
+              "n": 59,
+              "p25": 0.36550000000000005,
+              "p75": 0.6071666666666666,
+              "p90": 0.6951,
+              "p95": 0.71425,
+              "p99": 0.7877866666666669
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.9825,
+              "media": 0.6068220338983051,
+              "mediana": 0.6625000000000001,
+              "minimo": 0.2225,
+              "n": 59,
+              "p25": 0.4425,
+              "p75": 0.7625,
+              "p90": 0.855,
+              "p95": 0.9075,
+              "p99": 0.9825
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.3006065497590921,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 59,
+              "p25": 0.16666666666666666,
+              "p75": 0.4222222222222222,
+              "p90": 0.5,
+              "p95": 0.6291666666666664,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9626666666666668,
+              "minimo": 0.9626666666666668
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7130000000000001,
+              "minimo": 0.7130000000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.855,
+              "minimo": 0.855
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 84.13766666666668,
+          "exposicion_hasta_un_cuarto": 0,
+          "exposicion_saturada": 13,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 71.30000000000001,
+            "exposicion": 72.17314444444446,
+            "vulnerabilidad": 99.2
+          },
+          "no_evaluables": 4,
+          "pares_social_aplicable": 59,
+          "puntaje": {
+            "maximo": 68.63813333333336,
+            "media": 28.731067435798668,
+            "mediana": 24.786187500000004,
+            "minimo": 5.604,
+            "n": 59,
+            "p25": 15.16377013888889,
+            "p75": 37.437733333333334,
+            "p90": 55.80769659259261,
+            "p95": 59.47459624999999,
+            "p99": 67.47092200000002
+          }
+        },
+        "Residencial": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.7733766666666667,
+              "mediana": 0.9460000000000001,
+              "minimo": 0.2,
+              "n": 400,
+              "p25": 0.5941666666666667,
+              "p75": 0.9761666666666667,
+              "p90": 0.992,
+              "p95": 0.9960333333333333,
+              "p99": 0.9993400000000001
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.6065625,
+              "mediana": 0.5625,
+              "minimo": 0.125,
+              "n": 400,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.9265,
+              "media": 0.42186396547381066,
+              "mediana": 0.4131666666666666,
+              "minimo": 0.1335,
+              "n": 400,
+              "p25": 0.29350000000000004,
+              "p75": 0.5308333333333334,
+              "p90": 0.62465,
+              "p95": 0.681025,
+              "p99": 0.7799816666666665
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.9825,
+              "media": 0.53015,
+              "mediana": 0.5175000000000001,
+              "minimo": 0.2225,
+              "n": 400,
+              "p25": 0.2975,
+              "p75": 0.7168749999999999,
+              "p90": 0.855,
+              "p95": 0.8789999999999987,
+              "p99": 0.9825
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.2594349136845267,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 400,
+              "p25": 0.125,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.992,
+              "minimo": 0.992
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.6265,
+              "minimo": 0.6265
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.8775000000000001,
+              "minimo": 0.8775000000000001
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.25,
+              "minimo": 0.25
+            }
+          },
+          "cota_por_maximos_marginales": 92.65,
+          "exposicion_hasta_un_cuarto": 55,
+          "exposicion_saturada": 78,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 63.3,
+            "exposicion": 83.86003333333333,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 18,
+          "pares_social_aplicable": 400,
+          "puntaje": {
+            "maximo": 62.148799999999994,
+            "media": 19.50053417169491,
+            "mediana": 16.2403875,
+            "minimo": 0.4005,
+            "n": 400,
+            "p25": 9.81343125,
+            "p75": 26.13249791666667,
+            "p90": 38.59353625000001,
+            "p95": 45.90897958333333,
+            "p99": 57.13081333333333
+          }
+        },
+        "Todos": {
+          "componentes": {
+            "amenaza": {
+              "maximo": 1,
+              "media": 0.7722316986496092,
+              "mediana": 0.9446666666666668,
+              "minimo": 0.2,
+              "n": 469,
+              "p25": 0.5926666666666667,
+              "p75": 0.9753333333333334,
+              "p90": 0.9913333333333334,
+              "p95": 0.9957333333333334,
+              "p99": 0.9993333333333334
+            },
+            "exposicion": {
+              "maximo": 1,
+              "media": 0.6231343283582089,
+              "mediana": 0.625,
+              "minimo": 0.125,
+              "n": 469,
+              "p25": 0.375,
+              "p75": 0.875,
+              "p90": 1.0,
+              "p95": 1.0,
+              "p99": 1.0
+            },
+            "vulnerabilidad": {
+              "maximo": 0.93,
+              "media": 0.43312665408067985,
+              "mediana": 0.42550000000000004,
+              "minimo": 0.1335,
+              "n": 469,
+              "p25": 0.3055,
+              "p75": 0.5445,
+              "p90": 0.6445,
+              "p95": 0.7096666666666667,
+              "p99": 0.8211933333333331
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.9825,
+              "media": 0.5408901918976546,
+              "mediana": 0.5425,
+              "minimo": 0.2225,
+              "n": 469,
+              "p25": 0.2975,
+              "p75": 0.7375,
+              "p90": 0.855,
+              "p95": 0.9075,
+              "p99": 0.9825
+            },
+            "vulnerabilidad_social": {
+              "maximo": 1,
+              "media": 0.25908262667291493,
+              "mediana": 0.25,
+              "minimo": 0.0,
+              "n": 469,
+              "p25": 0.125,
+              "p75": 0.3333333333333333,
+              "p90": 0.5,
+              "p95": 0.6666666666666666,
+              "p99": 1.0
+            }
+          },
+          "componentes_del_maximo": {
+            "amenaza": {
+              "maximo": 0.9626666666666668,
+              "minimo": 0.9626666666666668
+            },
+            "exposicion": {
+              "maximo": 1,
+              "minimo": 1
+            },
+            "vulnerabilidad": {
+              "maximo": 0.7130000000000001,
+              "minimo": 0.7130000000000001
+            },
+            "vulnerabilidad_fisica": {
+              "maximo": 0.855,
+              "minimo": 0.855
+            },
+            "vulnerabilidad_social": {
+              "maximo": 0.5,
+              "minimo": 0.5
+            }
+          },
+          "cota_por_maximos_marginales": 93.0,
+          "exposicion_hasta_un_cuarto": 55,
+          "exposicion_saturada": 91,
+          "maxima_puntuacion_si_un_componente_fuera_uno": {
+            "amenaza": 71.30000000000001,
+            "exposicion": 83.86003333333333,
+            "vulnerabilidad": 100
+          },
+          "no_evaluables": 22,
+          "pares_social_aplicable": 459,
+          "puntaje": {
+            "maximo": 68.63813333333336,
+            "media": 20.675522216657374,
+            "mediana": 17.328729166666673,
+            "minimo": 0.4005,
+            "n": 469,
+            "p25": 10.316266666666667,
+            "p75": 27.853850000000005,
+            "p90": 40.27323066666666,
+            "p95": 47.96704444444445,
+            "p99": 58.91670800000001
+          }
+        }
+      }
+    },
+    "subgrupos_sociales": {
+      "amplitud_cota_union": {
+        "maximo": 0.6666666666666666,
+        "media": 0.057890707184077884,
+        "mediana": 0.0,
+        "minimo": 0.0,
+        "n": 887,
+        "p25": 0.0,
+        "p75": 0.1,
+        "p90": 0.2222222222222222,
+        "p95": 0.2818181818181809,
+        "p99": 0.5
+      },
+      "inmuebles_con_poblacion_positiva": 887,
+      "inmuebles_con_varios_subgrupos": 254
+    }
+  },
+  "fecha_corte": "2026-12-09",
+  "inmuebles": 910,
+  "inspeccion": {
+    "alta": 181,
+    "baja": 67,
+    "media": 623,
+    "urgente": 39
+  },
+  "pares": 929,
+  "pares_secundarios": 19,
+  "por_amenaza": {
+    "deslizamiento": {
+      "evaluables": 334,
+      "extremos": {
+        "maximo": 68.5776,
+        "minimo": 0.4839375000000001
+      },
+      "motivos_no_evaluable": {
+        "estado_estructural (desconocido)": 10,
+        "material_predominante (desconocido)": 4
+      },
+      "niveles": {
+        "alto": 8,
+        "bajo": 264,
+        "critico": 0,
+        "moderado": 62
+      },
+      "no_evaluables": 14,
+      "pares": 348
+    },
+    "incendio_forestal": {
+      "evaluables": 88,
+      "extremos": {
+        "maximo": 40.43907555555555,
+        "minimo": 0.52836
+      },
+      "motivos_no_evaluable": {
+        "estado_estructural (desconocido)": 2
+      },
+      "niveles": {
+        "alto": 0,
+        "bajo": 77,
+        "critico": 0,
+        "moderado": 11
+      },
+      "no_evaluables": 2,
+      "pares": 90
+    },
+    "inundacion": {
+      "evaluables": 469,
+      "extremos": {
+        "maximo": 68.63813333333336,
+        "minimo": 0.4005
+      },
+      "motivos_no_evaluable": {
+        "estado_estructural (desconocido)": 11,
+        "material_predominante (desconocido)": 11
+      },
+      "niveles": {
+        "alto": 20,
+        "bajo": 322,
+        "critico": 0,
+        "moderado": 127
+      },
+      "no_evaluables": 22,
+      "pares": 491
+    }
+  },
+  "sensibilidad": {
+    "amenaza_nivel_95": {
+      "cambio_absoluto_medio_puntaje": 0.6031017712854929,
+      "cambios_de_nivel": 14,
+      "cambios_de_posicion": 818,
+      "cambios_de_puntaje": {
+        "maximo": 4.651094117647055,
+        "media": 0.3399664617281399,
+        "mediana": 0.2119363636363616,
+        "minimo": -3.1613574999999994,
+        "n": 891,
+        "p25": -0.011065000000001213,
+        "p75": 0.6740031249999978,
+        "p90": 1.2955899999999971,
+        "p95": 1.8596474999999995,
+        "p99": 2.7444005454545444
+      },
+      "coincidencias_top_100": 96,
+      "coincidencias_top_20": 20,
+      "coincidencias_top_50": 48,
+      "desplazamiento_maximo": 101,
+      "desplazamiento_medio": 11.120089786756454,
+      "diferencia_maxima_puntaje": 4.651094117647055,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 28,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 654,
+          "critico": 0,
+          "moderado": 9
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 2,
+          "bajo": 3,
+          "critico": 0,
+          "moderado": 195
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 0.7971161296727,
+          "cambios_de_nivel": 4,
+          "cambios_de_posicion": 303,
+          "cambios_de_puntaje": {
+            "maximo": 4.651094117647055,
+            "media": 0.26211164763677086,
+            "mediana": 0.12832874999999921,
+            "minimo": -3.1613574999999994,
+            "n": 334,
+            "p25": -0.2829754687499988,
+            "p75": 0.8292281249999958,
+            "p90": 1.6869819999999998,
+            "p95": 2.2052651666666625,
+            "p99": 3.630099375000003
+          },
+          "coincidencias_top_100": 97,
+          "coincidencias_top_20": 18,
+          "coincidencias_top_50": 48,
+          "desplazamiento_maximo": 35,
+          "desplazamiento_medio": 6.37125748502994,
+          "diferencia_maxima_puntaje": 4.651094117647055,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 71.7444,
+            "minimo": 0.433875
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 8,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 262,
+              "critico": 0,
+              "moderado": 2
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 1,
+              "bajo": 1,
+              "critico": 0,
+              "moderado": 60
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 9,
+            "bajo": 263,
+            "critico": 0,
+            "moderado": 62
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 0.9952717396993025
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 0.4151434994588741,
+          "cambios_de_nivel": 1,
+          "cambios_de_posicion": 57,
+          "cambios_de_puntaje": {
+            "maximo": 3.585094285714291,
+            "media": 0.13584679680735853,
+            "mediana": 0.051749999999999796,
+            "minimo": -1.4722312500000019,
+            "n": 88,
+            "p25": -0.12432000000000054,
+            "p75": 0.3388124999999955,
+            "p90": 0.6513599999999983,
+            "p95": 1.1683863749999956,
+            "p99": 2.7758165571428552
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 48,
+          "desplazamiento_maximo": 7,
+          "desplazamiento_medio": 1.2954545454545454,
+          "diferencia_maxima_puntaje": 3.585094285714291,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 40.65376249999999,
+            "minimo": 0.610215
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 76,
+              "critico": 0,
+              "moderado": 1
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 11
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 76,
+            "critico": 0,
+            "moderado": 12
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 0.9970941495544363
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 0.5002009871051417,
+          "cambios_de_nivel": 9,
+          "cambios_de_posicion": 410,
+          "cambios_de_puntaje": {
+            "maximo": 2.5997156249999946,
+            "media": 0.4337106801067028,
+            "mediana": 0.28873125000000144,
+            "minimo": -0.6616076923076974,
+            "n": 469,
+            "p25": 0.05982499999999913,
+            "p75": 0.7168687499999962,
+            "p90": 1.1974355769230765,
+            "p95": 1.5865237916666663,
+            "p99": 2.158874999999995
+          },
+          "coincidencias_top_100": 99,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 27,
+          "desplazamiento_medio": 3.923240938166311,
+          "diferencia_maxima_puntaje": 2.5997156249999946,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 70.63453333333334,
+            "minimo": 0.413015625
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 20,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 316,
+              "critico": 0,
+              "moderado": 6
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 1,
+              "bajo": 2,
+              "critico": 0,
+              "moderado": 124
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 21,
+            "bajo": 318,
+            "critico": 0,
+            "moderado": 130
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 0.9991164122755647
+        }
+      },
+      "spearman": 0.9976297251112813
+    },
+    "exposicion_12_personas_150_m2": {
+      "cambio_absoluto_medio_puntaje": 5.007789665934547,
+      "cambios_de_nivel": 122,
+      "cambios_de_posicion": 831,
+      "cambios_de_puntaje": {
+        "maximo": 0.0,
+        "media": -5.007789665934547,
+        "mediana": -4.070083333333335,
+        "minimo": -22.8592,
+        "n": 891,
+        "p25": -6.9288500000000015,
+        "p75": -2.3087961111111115,
+        "p90": -0.9770777777777779,
+        "p95": -0.38656500000000005,
+        "p99": 0.0
+      },
+      "coincidencias_top_100": 82,
+      "coincidencias_top_20": 16,
+      "coincidencias_top_50": 39,
+      "desplazamiento_maximo": 161,
+      "desplazamiento_medio": 22.790123456790123,
+      "diferencia_maxima_puntaje": 22.8592,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 10,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 18
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 663,
+          "critico": 0,
+          "moderado": 0
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 0,
+          "bajo": 104,
+          "critico": 0,
+          "moderado": 96
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 4.744666102709199,
+          "cambios_de_nivel": 38,
+          "cambios_de_posicion": 310,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": -4.744666102709199,
+            "mediana": -3.7865429166666678,
+            "minimo": -22.8592,
+            "n": 334,
+            "p25": -6.4176708333333305,
+            "p75": -2.111567083333333,
+            "p90": -1.1727740000000006,
+            "p95": -0.7505340000000011,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 93,
+          "coincidencias_top_20": 14,
+          "coincidencias_top_50": 46,
+          "desplazamiento_maximo": 58,
+          "desplazamiento_medio": 8.293413173652695,
+          "diferencia_maxima_puntaje": 22.8592,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 59.20520666666667,
+            "minimo": 0.32262500000000005
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 2,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 6
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 264,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 32,
+              "critico": 0,
+              "moderado": 30
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 2,
+            "bajo": 296,
+            "critico": 0,
+            "moderado": 36
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 0.9906059603262213
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 3.5226624773383177,
+          "cambios_de_nivel": 5,
+          "cambios_de_posicion": 62,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": -3.522662477338318,
+            "mediana": -3.0701983333333334,
+            "minimo": -13.173766666666662,
+            "n": 88,
+            "p25": -4.808043333333332,
+            "p75": -1.3154333333333335,
+            "p90": -0.642534,
+            "p95": -0.48098000000000013,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 18,
+          "coincidencias_top_50": 49,
+          "desplazamiento_maximo": 16,
+          "desplazamiento_medio": 1.9318181818181819,
+          "diferencia_maxima_puntaje": 13.173766666666662,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 33.95445577142856,
+            "minimo": 0.35224
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 77,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 5,
+              "critico": 0,
+              "moderado": 6
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 82,
+            "critico": 0,
+            "moderado": 6
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 0.9909126131520553
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 5.473833296454236,
+          "cambios_de_nivel": 79,
+          "cambios_de_posicion": 441,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": -5.473833296454237,
+            "mediana": -4.72085,
+            "minimo": -22.20856666666667,
+            "n": 469,
+            "p25": -8.04321527777778,
+            "p75": -2.624270833333333,
+            "p90": -0.9689122222222228,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 91,
+          "coincidencias_top_20": 15,
+          "coincidencias_top_50": 42,
+          "desplazamiento_maximo": 94,
+          "desplazamiento_medio": 13.501066098081024,
+          "diferencia_maxima_puntaje": 22.20856666666667,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 62.148799999999994,
+            "minimo": 0.267
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 8,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 12
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 322,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 67,
+              "critico": 0,
+              "moderado": 60
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 8,
+            "bajo": 389,
+            "critico": 0,
+            "moderado": 72
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 0.9888470895956906
+        }
+      },
+      "spearman": 0.9909049005269512
+    },
+    "fisica_40_social_60": {
+      "cambio_absoluto_medio_puntaje": 3.006919195125081,
+      "cambios_de_nivel": 74,
+      "cambios_de_posicion": 873,
+      "cambios_de_puntaje": {
+        "maximo": 6.0,
+        "media": -2.6596781697347214,
+        "mediana": -1.9323958333333309,
+        "minimo": -16.290133333333337,
+        "n": 891,
+        "p25": -4.2518916666666655,
+        "p75": -0.4400208333333353,
+        "p90": 0.44667916666666585,
+        "p95": 1.0808799999999987,
+        "p99": 3.3127362500000004
+      },
+      "coincidencias_top_100": 85,
+      "coincidencias_top_20": 17,
+      "coincidencias_top_50": 40,
+      "desplazamiento_maximo": 182,
+      "desplazamiento_medio": 41.20763187429854,
+      "diferencia_maxima_puntaje": 16.290133333333337,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 9,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 19
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 662,
+          "critico": 0,
+          "moderado": 1
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 0,
+          "bajo": 54,
+          "critico": 0,
+          "moderado": 146
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 2.959215619393443,
+          "cambios_de_nivel": 18,
+          "cambios_de_posicion": 318,
+          "cambios_de_puntaje": {
+            "maximo": 4.1416374999999945,
+            "media": -2.8021874720410893,
+            "mediana": -2.0380975000000006,
+            "minimo": -14.017919999999997,
+            "n": 334,
+            "p25": -4.054372499999998,
+            "p75": -0.6148062499999996,
+            "p90": 0.13144111666666544,
+            "p95": 0.46844774999999966,
+            "p99": 1.324686666666672
+          },
+          "coincidencias_top_100": 94,
+          "coincidencias_top_20": 17,
+          "coincidencias_top_50": 44,
+          "desplazamiento_maximo": 56,
+          "desplazamiento_medio": 14.89820359281437,
+          "diferencia_maxima_puntaje": 14.017919999999997,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 61.418400000000005,
+            "minimo": 0.32262500000000005
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 4,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 4
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 264,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 14,
+              "critico": 0,
+              "moderado": 48
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 4,
+            "bajo": 278,
+            "critico": 0,
+            "moderado": 52
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 0.9797810574720747
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 1.8384040862521311,
+          "cambios_de_nivel": 1,
+          "cambios_de_posicion": 74,
+          "cambios_de_puntaje": {
+            "maximo": 6.0,
+            "media": -1.4047884664174204,
+            "mediana": -0.9980000000000011,
+            "minimo": -7.243291428571425,
+            "n": 88,
+            "p25": -2.5742299999999982,
+            "p75": -0.2671999999999999,
+            "p90": 0.3205200000000001,
+            "p95": 1.0383999999999944,
+            "p99": 4.254431999999988
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 19,
+          "coincidencias_top_50": 48,
+          "desplazamiento_maximo": 14,
+          "desplazamiento_medio": 3.5681818181818183,
+          "diferencia_maxima_puntaje": 7.243291428571425,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 38.0,
+            "minimo": 0.35224
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 77,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 1,
+              "critico": 0,
+              "moderado": 10
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 78,
+            "critico": 0,
+            "moderado": 10
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 0.9811912225705329
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 3.2601437662875257,
+          "cambios_de_nivel": 55,
+          "cambios_de_posicion": 459,
+          "cambios_de_puntaje": {
+            "maximo": 4.564449999999994,
+            "media": -2.793648717541961,
+            "mediana": -2.0596999999999994,
+            "minimo": -16.290133333333337,
+            "n": 469,
+            "p25": -4.8189999999999955,
+            "p75": -0.16631250000000009,
+            "p90": 0.665958333333333,
+            "p95": 1.6683299999999996,
+            "p99": 3.340407666666664
+          },
+          "coincidencias_top_100": 87,
+          "coincidencias_top_20": 16,
+          "coincidencias_top_50": 45,
+          "desplazamiento_maximo": 84,
+          "desplazamiento_medio": 22.963752665245202,
+          "diferencia_maxima_puntaje": 16.290133333333337,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 61.80320000000001,
+            "minimo": 0.267
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 5,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 15
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 321,
+              "critico": 0,
+              "moderado": 1
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 39,
+              "critico": 0,
+              "moderado": 88
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 5,
+            "bajo": 360,
+            "critico": 0,
+            "moderado": 104
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 0.9751311233830335
+        }
+      },
+      "spearman": 0.9777633701405403
+    },
+    "fisica_80_social_20": {
+      "cambio_absoluto_medio_puntaje": 3.0069191951250827,
+      "cambios_de_nivel": 104,
+      "cambios_de_posicion": 877,
+      "cambios_de_puntaje": {
+        "maximo": 16.290133333333337,
+        "media": 2.6596781697347227,
+        "mediana": 1.9323958333333309,
+        "minimo": -6.0,
+        "n": 891,
+        "p25": 0.4400208333333335,
+        "p75": 4.251891666666671,
+        "p90": 6.856087179487183,
+        "p95": 9.168622500000005,
+        "p99": 12.859269272727285
+      },
+      "coincidencias_top_100": 91,
+      "coincidencias_top_20": 18,
+      "coincidencias_top_50": 46,
+      "desplazamiento_maximo": 166,
+      "desplazamiento_medio": 31.447811447811446,
+      "diferencia_maxima_puntaje": 16.290133333333337,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 22,
+          "bajo": 0,
+          "critico": 6,
+          "moderado": 0
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 601,
+          "critico": 0,
+          "moderado": 62
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 31,
+          "bajo": 5,
+          "critico": 0,
+          "moderado": 164
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 2.9592156193934454,
+          "cambios_de_nivel": 36,
+          "cambios_de_posicion": 320,
+          "cambios_de_puntaje": {
+            "maximo": 14.017920000000004,
+            "media": 2.802187472041091,
+            "mediana": 2.0380975,
+            "minimo": -4.141637500000012,
+            "n": 334,
+            "p25": 0.6148062499999991,
+            "p75": 4.054372500000006,
+            "p90": 6.857504000000006,
+            "p95": 9.509919999999985,
+            "p99": 12.992018127272742
+          },
+          "coincidencias_top_100": 94,
+          "coincidencias_top_20": 18,
+          "coincidencias_top_50": 46,
+          "desplazamiento_maximo": 51,
+          "desplazamiento_medio": 10.70059880239521,
+          "diferencia_maxima_puntaje": 14.017920000000004,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 79.91168,
+            "minimo": 0.6452500000000001
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 4,
+              "bajo": 0,
+              "critico": 4,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 243,
+              "critico": 0,
+              "moderado": 21
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 10,
+              "bajo": 1,
+              "critico": 0,
+              "moderado": 51
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 14,
+            "bajo": 244,
+            "critico": 4,
+            "moderado": 72
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 0.9895028820938196
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 1.8384040862521325,
+          "cambios_de_nivel": 5,
+          "cambios_de_posicion": 70,
+          "cambios_de_puntaje": {
+            "maximo": 7.243291428571439,
+            "media": 1.4047884664174217,
+            "mediana": 0.9980000000000011,
+            "minimo": -6.0,
+            "n": 88,
+            "p25": 0.26720000000000055,
+            "p75": 2.5742300000000014,
+            "p90": 4.135776000000002,
+            "p95": 4.965800000000004,
+            "p99": 6.831962885714287
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 18,
+          "coincidencias_top_50": 47,
+          "desplazamiento_maximo": 18,
+          "desplazamiento_medio": 3.0,
+          "diferencia_maxima_puntaje": 7.243291428571439,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 44.76913777777778,
+            "minimo": 0.70448
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 73,
+              "critico": 0,
+              "moderado": 4
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 1,
+              "critico": 0,
+              "moderado": 10
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 74,
+            "critico": 0,
+            "moderado": 14
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 0.9860871402909372
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 3.260143766287527,
+          "cambios_de_nivel": 63,
+          "cambios_de_posicion": 456,
+          "cambios_de_puntaje": {
+            "maximo": 16.290133333333337,
+            "media": 2.793648717541963,
+            "mediana": 2.0596999999999994,
+            "minimo": -4.564450000000001,
+            "n": 469,
+            "p25": 0.16631250000000009,
+            "p75": 4.81900000000001,
+            "p90": 7.405633333333332,
+            "p95": 9.821164444444442,
+            "p99": 12.966894666666672
+          },
+          "coincidencias_top_100": 94,
+          "coincidencias_top_20": 19,
+          "coincidencias_top_50": 45,
+          "desplazamiento_maximo": 72,
+          "desplazamiento_medio": 17.66311300639659,
+          "diferencia_maxima_puntaje": 16.290133333333337,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 76.84259999999999,
+            "minimo": 0.534
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 18,
+              "bajo": 0,
+              "critico": 2,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 285,
+              "critico": 0,
+              "moderado": 37
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 21,
+              "bajo": 3,
+              "critico": 0,
+              "moderado": 103
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 39,
+            "bajo": 288,
+            "critico": 2,
+            "moderado": 140
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 0.9841881302040261
+        }
+      },
+      "spearman": 0.9862489457332512
+    },
+    "opcionales_exigidos": {
+      "cambio_absoluto_medio_puntaje": 0.0,
+      "cambios_de_nivel": 0,
+      "cambios_de_posicion": 0,
+      "cambios_de_puntaje": {
+        "maximo": 0.0,
+        "media": 0.0,
+        "mediana": 0.0,
+        "minimo": 0.0,
+        "n": 891,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "coincidencias_top_100": 100,
+      "coincidencias_top_20": 20,
+      "coincidencias_top_50": 50,
+      "desplazamiento_maximo": 0,
+      "desplazamiento_medio": 0.0,
+      "diferencia_maxima_puntaje": 0.0,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 28,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 663,
+          "critico": 0,
+          "moderado": 0
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 200
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 0,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 334,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 100,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 68.5776,
+            "minimo": 0.4839375000000001
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 8,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 264,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 62
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 8,
+            "bajo": 264,
+            "critico": 0,
+            "moderado": 62
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 1.0
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 0,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 88,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 40.43907555555555,
+            "minimo": 0.52836
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 77,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 11
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 77,
+            "critico": 0,
+            "moderado": 11
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 1.0
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 0,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 469,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 100,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 68.63813333333336,
+            "minimo": 0.4005
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 20,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 322,
+              "critico": 0,
+              "moderado": 0
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 127
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 20,
+            "bajo": 322,
+            "critico": 0,
+            "moderado": 127
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 1.0
+        }
+      },
+      "spearman": 1.0
+    },
+    "umbrales_20_45_70": {
+      "cambio_absoluto_medio_puntaje": 0.0,
+      "cambios_de_nivel": 107,
+      "cambios_de_posicion": 0,
+      "cambios_de_puntaje": {
+        "maximo": 0.0,
+        "media": 0.0,
+        "mediana": 0.0,
+        "minimo": 0.0,
+        "n": 891,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "coincidencias_top_100": 100,
+      "coincidencias_top_20": 20,
+      "coincidencias_top_50": 50,
+      "desplazamiento_maximo": 0,
+      "desplazamiento_medio": 0.0,
+      "diferencia_maxima_puntaje": 0.0,
+      "matriz_transicion_nivel": {
+        "alto": {
+          "alto": 28,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "bajo": {
+          "alto": 0,
+          "bajo": 576,
+          "critico": 0,
+          "moderado": 87
+        },
+        "critico": {
+          "alto": 0,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 0
+        },
+        "moderado": {
+          "alto": 20,
+          "bajo": 0,
+          "critico": 0,
+          "moderado": 180
+        }
+      },
+      "nuevos_evaluables": 0,
+      "nuevos_no_evaluables": 0,
+      "pares_comparables": 891,
+      "por_amenaza": {
+        "deslizamiento": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 32,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 334,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 100,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 334,
+          "extremos": {
+            "maximo": 68.5776,
+            "minimo": 0.4839375000000001
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 8,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 237,
+              "critico": 0,
+              "moderado": 27
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 5,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 57
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 10,
+            "material_predominante (desconocido)": 4
+          },
+          "niveles": {
+            "alto": 13,
+            "bajo": 237,
+            "critico": 0,
+            "moderado": 84
+          },
+          "no_evaluables": 14,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 348,
+          "pares_comparables": 334,
+          "spearman": 1.0
+        },
+        "incendio_forestal": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 5,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 88,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 88,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 88,
+          "extremos": {
+            "maximo": 40.43907555555555,
+            "minimo": 0.52836
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 72,
+              "critico": 0,
+              "moderado": 5
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 11
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 2
+          },
+          "niveles": {
+            "alto": 0,
+            "bajo": 72,
+            "critico": 0,
+            "moderado": 16
+          },
+          "no_evaluables": 2,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 90,
+          "pares_comparables": 88,
+          "spearman": 1.0
+        },
+        "inundacion": {
+          "cambio_absoluto_medio_puntaje": 0.0,
+          "cambios_de_nivel": 70,
+          "cambios_de_posicion": 0,
+          "cambios_de_puntaje": {
+            "maximo": 0.0,
+            "media": 0.0,
+            "mediana": 0.0,
+            "minimo": 0.0,
+            "n": 469,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "coincidencias_top_100": 100,
+          "coincidencias_top_20": 20,
+          "coincidencias_top_50": 50,
+          "desplazamiento_maximo": 0,
+          "desplazamiento_medio": 0.0,
+          "diferencia_maxima_puntaje": 0.0,
+          "evaluables": 469,
+          "extremos": {
+            "maximo": 68.63813333333336,
+            "minimo": 0.4005
+          },
+          "matriz_transicion_nivel": {
+            "alto": {
+              "alto": 20,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "bajo": {
+              "alto": 0,
+              "bajo": 267,
+              "critico": 0,
+              "moderado": 55
+            },
+            "critico": {
+              "alto": 0,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 0
+            },
+            "moderado": {
+              "alto": 15,
+              "bajo": 0,
+              "critico": 0,
+              "moderado": 112
+            }
+          },
+          "motivos_no_evaluable": {
+            "estado_estructural (desconocido)": 11,
+            "material_predominante (desconocido)": 11
+          },
+          "niveles": {
+            "alto": 35,
+            "bajo": 267,
+            "critico": 0,
+            "moderado": 167
+          },
+          "no_evaluables": 22,
+          "nuevos_evaluables": 0,
+          "nuevos_no_evaluables": 0,
+          "pares": 491,
+          "pares_comparables": 469,
+          "spearman": 1.0
+        }
+      },
+      "spearman": 1.0
+    }
+  },
+  "sha256_configuracion": "15dd3aed6fda4ff258bed440966e5f96f448f77f22517ac639a24b5bcb9d3e44",
+  "snapshot": "DATA-002-v1:89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+  "version_modelo": "1.0.0",
+  "version_reglas_inspeccion": "1.0.0",
+  "versiones_configuracion": {
+    "deslizamiento": "1.0.0",
+    "incendio_forestal": "1.0.0",
+    "inundacion": "1.0.0"
+  }
+}

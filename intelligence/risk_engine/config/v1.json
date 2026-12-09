@@ -1,0 +1,177 @@
+{
+  "inundacion": {
+    "version": "1.0.0",
+    "weights": {
+      "amenaza": {
+        "nivel_amenaza": 0.8,
+        "distancia_cauce_m": 0.2
+      },
+      "vulnerabilidad_fisica": {
+        "estado_estructural": 0.55,
+        "material_predominante": 0.35,
+        "tiene_alcantarillado": 0.1
+      },
+      "vulnerabilidad_social": {
+        "composicion_hogares": 1
+      }
+    },
+    "vulnerability": [
+      0.6,
+      0.4
+    ],
+    "thresholds": [
+      25,
+      50,
+      75
+    ],
+    "required": [
+      "nivel_amenaza",
+      "estado_estructural",
+      "material_predominante"
+    ],
+    "scales": {
+      "distancia_cauce_m": 300,
+      "num_personas": 8,
+      "area_construida_m2": 120
+    },
+    "optional_policy": "renormalizar",
+    "categories": {
+      "nivel_amenaza": {
+        "baja": 0.25,
+        "media": 0.6,
+        "alta": 1
+      },
+      "estado_estructural": {
+        "Bueno": 0.2,
+        "Regular": 0.6,
+        "Malo": 1
+      },
+      "material_predominante": {
+        "Bloque/concreto": 0.25,
+        "Mixto": 0.65,
+        "Madera": 0.65,
+        "Bahareque": 0.8,
+        "Materiales recuperados": 0.95
+      },
+      "tiene_alcantarillado": {
+        "True": 0.25,
+        "False": 1
+      }
+    }
+  },
+  "deslizamiento": {
+    "version": "1.0.0",
+    "weights": {
+      "amenaza": {
+        "nivel_amenaza": 0.8,
+        "pendiente_terreno_pct": 0.2
+      },
+      "vulnerabilidad_fisica": {
+        "estado_estructural": 0.55,
+        "material_predominante": 0.3,
+        "tiene_muro_contencion": 0.15
+      },
+      "vulnerabilidad_social": {
+        "composicion_hogares": 1
+      }
+    },
+    "vulnerability": [
+      0.6,
+      0.4
+    ],
+    "thresholds": [
+      25,
+      50,
+      75
+    ],
+    "required": [
+      "nivel_amenaza",
+      "estado_estructural",
+      "material_predominante"
+    ],
+    "scales": {
+      "pendiente_terreno_pct": 50,
+      "num_personas": 8,
+      "area_construida_m2": 120
+    },
+    "optional_policy": "renormalizar",
+    "categories": {
+      "nivel_amenaza": {
+        "baja": 0.25,
+        "media": 0.6,
+        "alta": 1
+      },
+      "estado_estructural": {
+        "Bueno": 0.2,
+        "Regular": 0.6,
+        "Malo": 1
+      },
+      "material_predominante": {
+        "Bloque/concreto": 0.25,
+        "Mixto": 0.6,
+        "Madera": 0.65,
+        "Bahareque": 0.8,
+        "Materiales recuperados": 0.95
+      },
+      "tiene_muro_contencion": {
+        "True": 0.25,
+        "False": 1
+      }
+    }
+  },
+  "incendio_forestal": {
+    "version": "1.0.0",
+    "weights": {
+      "amenaza": {
+        "nivel_amenaza": 0.8,
+        "distancia_vegetacion_m": 0.2
+      },
+      "vulnerabilidad_fisica": {
+        "estado_estructural": 0.35,
+        "material_predominante": 0.65
+      },
+      "vulnerabilidad_social": {
+        "composicion_hogares": 1
+      }
+    },
+    "vulnerability": [
+      0.6,
+      0.4
+    ],
+    "thresholds": [
+      25,
+      50,
+      75
+    ],
+    "required": [
+      "nivel_amenaza",
+      "estado_estructural",
+      "material_predominante"
+    ],
+    "scales": {
+      "distancia_vegetacion_m": 250,
+      "num_personas": 8,
+      "area_construida_m2": 120
+    },
+    "optional_policy": "renormalizar",
+    "categories": {
+      "nivel_amenaza": {
+        "baja": 0.25,
+        "media": 0.6,
+        "alta": 1
+      },
+      "estado_estructural": {
+        "Bueno": 0.2,
+        "Regular": 0.6,
+        "Malo": 1
+      },
+      "material_predominante": {
+        "Bloque/concreto": 0.2,
+        "Mixto": 0.55,
+        "Madera": 0.95,
+        "Bahareque": 0.65,
+        "Materiales recuperados": 0.9
+      }
+    }
+  }
+}
