@@ -1,0 +1,5359 @@
+{
+  "datos_sinteticos": true,
+  "escenarios": {
+    "baseline": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 0,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 0,
+          "personas_conocidas": 0
+        },
+        "cobertura_potencial": {
+          "inmuebles": 0,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 0,
+          "personas_conocidas": 0
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "no_aplicable",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 0,
+          "subtotal_conocido_cop": 0
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 68.63813333333336,
+          "media_antes": 18.426800332973947,
+          "media_despues": 18.426800332973947,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.0,
+          "reduccion_relativa_pct": 0.0
+        },
+        "inmuebles_bajan": 0,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 910,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 28,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 28,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 0,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4560,
+          "trasladada": 0,
+          "trasladada_con_destino_desconocido": 0
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 68.5776,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.795505051368096,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 348,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 40.43907555555555,
+              "media_antes": 12.63364193080152,
+              "media_despues": 12.63364193080152,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 90,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 68.63813333333336,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.675522216657374,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 491,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 0,
+          "relativa_pct": 0.0
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 0,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 0,
+          "personas_conocidas": 0
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "no_aplicable",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 0,
+          "subtotal_conocido_cop": 0
+        },
+        "dependencias_hipoteticas": [],
+        "estado_validacion": "hipotesis_no_validada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            0,
+            0
+          ],
+          "inmuebles_bajan": [
+            0,
+            0
+          ],
+          "reduccion_indice": [
+            0.0,
+            0.0
+          ]
+        },
+        "reduccion_indice": 0.0,
+        "restricciones": [],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 0,
+            "reduccion_indice": 0.0
+          },
+          "intermedio": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 0,
+            "reduccion_indice": 0.0
+          },
+          "optimista": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 0,
+            "reduccion_indice": 0.0
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {},
+          "intermedio": {},
+          "optimista": {}
+        },
+        "version_efectos": "1.0.0"
+      }
+    },
+    "deslizamiento": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 49,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 264,
+          "personas_conocidas": 264
+        },
+        "cobertura_potencial": {
+          "inmuebles": 52,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 283,
+          "personas_conocidas": 283
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 26,
+            "bajo": 651,
+            "critico": 0,
+            "moderado": 196,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 26,
+            "bajo": 666,
+            "critico": 0,
+            "moderado": 199,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 26,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 225,
+              "personas_conocidas": 225
+            },
+            "bajo": {
+              "inmuebles": 651,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2857,
+              "personas_conocidas": 2857
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 196,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1296,
+              "personas_conocidas": 1296
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 68.63813333333336,
+          "media_antes": 18.426800332973947,
+          "media_despues": 18.213484694705745,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.21331563826820396,
+          "reduccion_relativa_pct": 1.1576379751968389
+        },
+        "inmuebles_bajan": 5,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 905,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 26,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 2,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 3,
+            "critico": 0,
+            "moderado": 194,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 26,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 2,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 3,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 34,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4560,
+          "trasladada": 0,
+          "trasladada_con_destino_desconocido": 0
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 6,
+                "bajo": 267,
+                "critico": 0,
+                "moderado": 61,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 6,
+                "bajo": 267,
+                "critico": 0,
+                "moderado": 61,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 6,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 53,
+                  "personas_conocidas": 53
+                },
+                "bajo": {
+                  "inmuebles": 267,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1160,
+                  "personas_conocidas": 1160
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 61,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 407,
+                  "personas_conocidas": 407
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 61.7,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.226450459461002,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.569054591907095,
+              "reduccion_relativa_pct": 3.388136231489758
+            },
+            "inmuebles_bajan": 5,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 343,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 6,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 2,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 3,
+                "critico": 0,
+                "moderado": 59,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 6,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 2,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 3,
+                "critico": 0,
+                "moderado": 59,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 34,
+            "reduccion_altas": {
+              "absoluta": 2,
+              "relativa_pct": 25.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 40.43907555555555,
+              "media_antes": 12.63364193080152,
+              "media_despues": 12.63364193080152,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 90,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 68.63813333333336,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.675522216657374,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 491,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 2,
+          "relativa_pct": 7.142857142857143
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 52,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 283,
+          "personas_conocidas": 283
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "dependencias_hipoteticas": [],
+        "estado_validacion": "hipotesis_condicionada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            2,
+            5
+          ],
+          "inmuebles_bajan": [
+            3,
+            10
+          ],
+          "reduccion_indice": [
+            0.07110521275606799,
+            0.3555260637803399
+          ]
+        },
+        "reduccion_indice": 0.21331563826820396,
+        "restricciones": [
+          "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+        ],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 2,
+            "inmuebles_bajan": 3,
+            "reduccion_indice": 0.07110521275606799
+          },
+          "intermedio": {
+            "altas_reducidas": 2,
+            "inmuebles_bajan": 5,
+            "reduccion_indice": 0.21331563826820396
+          },
+          "optimista": {
+            "altas_reducidas": 5,
+            "inmuebles_bajan": 10,
+            "reduccion_indice": 0.3555260637803399
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            }
+          },
+          "intermedio": {
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            }
+          },
+          "optimista": {
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            }
+          }
+        },
+        "version_efectos": "1.0.0"
+      }
+    },
+    "incendio": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 40,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 186,
+          "personas_conocidas": 186
+        },
+        "cobertura_potencial": {
+          "inmuebles": 42,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 193,
+          "personas_conocidas": 193
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 649,
+            "critico": 0,
+            "moderado": 196,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 664,
+            "critico": 0,
+            "moderado": 199,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 649,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 196,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 68.63813333333336,
+          "media_antes": 18.426800332973947,
+          "media_despues": 18.326984703082438,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.09981562989150766,
+          "reduccion_relativa_pct": 0.5416872603372817
+        },
+        "inmuebles_bajan": 1,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 909,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 28,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 196,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 28,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 199,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 0,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4560,
+          "trasladada": 0,
+          "trasladada_con_destino_desconocido": 0
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 68.5776,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.795505051368096,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 348,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 78,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 78,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 78,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 10,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 36.907017142857136,
+              "media_antes": 12.63364193080152,
+              "media_despues": 11.623008678150006,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 1.0106332526515152,
+              "reduccion_relativa_pct": 7.999540102427117
+            },
+            "inmuebles_bajan": 1,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 89,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 68.63813333333336,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.675522216657374,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 491,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 20,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 0,
+          "relativa_pct": 0.0
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 42,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 193,
+          "personas_conocidas": 193
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "dependencias_hipoteticas": [],
+        "estado_validacion": "hipotesis_condicionada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            0,
+            0
+          ],
+          "inmuebles_bajan": [
+            0,
+            4
+          ],
+          "reduccion_indice": [
+            0.03327187663050256,
+            0.16635938315251278
+          ]
+        },
+        "reduccion_indice": 0.09981562989150766,
+        "restricciones": [
+          "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+        ],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 0,
+            "reduccion_indice": 0.03327187663050256
+          },
+          "intermedio": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 1,
+            "reduccion_indice": 0.09981562989150766
+          },
+          "optimista": {
+            "altas_reducidas": 0,
+            "inmuebles_bajan": 4,
+            "reduccion_indice": 0.16635938315251278
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            }
+          },
+          "intermedio": {
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            }
+          },
+          "optimista": {
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            }
+          }
+        },
+        "version_efectos": "1.0.0"
+      }
+    },
+    "inundacion": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 43,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 238,
+          "personas_conocidas": 238
+        },
+        "cobertura_potencial": {
+          "inmuebles": 43,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 238,
+          "personas_conocidas": 238
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 24,
+            "bajo": 649,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 24,
+            "bajo": 664,
+            "critico": 0,
+            "moderado": 203,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 24,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 200,
+              "personas_conocidas": 200
+            },
+            "bajo": {
+              "inmuebles": 649,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2855,
+              "personas_conocidas": 2855
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 200,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1323,
+              "personas_conocidas": 1323
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 68.5776,
+          "media_antes": 18.426800332973947,
+          "media_despues": 18.215345392515058,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.21145494045888957,
+          "reduccion_relativa_pct": 1.1475401949219597
+        },
+        "inmuebles_bajan": 5,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 905,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 24,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 4,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 196,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 24,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 4,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 199,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 57,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4560,
+          "trasladada": 0,
+          "trasladada_con_destino_desconocido": 0
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 68.5776,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.795505051368096,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 348,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 40.43907555555555,
+              "media_antes": 12.63364193080152,
+              "media_despues": 12.63364193080152,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 90,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 16,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 130,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 16,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 130,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 16,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 129,
+                  "personas_conocidas": 129
+                },
+                "bajo": {
+                  "inmuebles": 323,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1431,
+                  "personas_conocidas": 1431
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 130,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 880,
+                  "personas_conocidas": 880
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 62.148799999999994,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.273802916126733,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.401719300530641,
+              "reduccion_relativa_pct": 1.9429705151872445
+            },
+            "inmuebles_bajan": 5,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 486,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 16,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 4,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 126,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 16,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 4,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 126,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 57,
+            "reduccion_altas": {
+              "absoluta": 4,
+              "relativa_pct": 20.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 4,
+          "relativa_pct": 14.285714285714286
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 43,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 238,
+          "personas_conocidas": 238
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 1,
+          "subtotal_conocido_cop": 0
+        },
+        "dependencias_hipoteticas": [],
+        "estado_validacion": "hipotesis_condicionada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            1,
+            6
+          ],
+          "inmuebles_bajan": [
+            1,
+            14
+          ],
+          "reduccion_indice": [
+            0.0704849801529632,
+            0.3524249007648159
+          ]
+        },
+        "reduccion_indice": 0.21145494045888957,
+        "restricciones": [
+          "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+        ],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 1,
+            "inmuebles_bajan": 1,
+            "reduccion_indice": 0.0704849801529632
+          },
+          "intermedio": {
+            "altas_reducidas": 4,
+            "inmuebles_bajan": 5,
+            "reduccion_indice": 0.21145494045888957
+          },
+          "optimista": {
+            "altas_reducidas": 6,
+            "inmuebles_bajan": 14,
+            "reduccion_indice": 0.3524249007648159
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            }
+          },
+          "intermedio": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            }
+          },
+          "optimista": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            }
+          }
+        },
+        "version_efectos": "1.0.0"
+      }
+    },
+    "multiamenaza": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 132,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 688,
+          "personas_conocidas": 688
+        },
+        "cobertura_potencial": {
+          "inmuebles": 137,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 714,
+          "personas_conocidas": 714
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 3,
+          "subtotal_conocido_cop": 0
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 22,
+            "bajo": 653,
+            "critico": 0,
+            "moderado": 198,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 22,
+            "bajo": 668,
+            "critico": 0,
+            "moderado": 201,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 22,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            },
+            "bajo": {
+              "inmuebles": 653,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2871,
+              "personas_conocidas": 2871
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 198,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1325,
+              "personas_conocidas": 1325
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 62.148799999999994,
+          "media_antes": 18.426800332973947,
+          "media_despues": 17.902214124355346,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.5245862086186012,
+          "reduccion_relativa_pct": 2.8468654304560803
+        },
+        "inmuebles_bajan": 11,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 899,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 22,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 6,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 5,
+            "critico": 0,
+            "moderado": 192,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 22,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 6,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 5,
+            "critico": 0,
+            "moderado": 195,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 91,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4560,
+          "trasladada": 0,
+          "trasladada_con_destino_desconocido": 0
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 6,
+                "bajo": 267,
+                "critico": 0,
+                "moderado": 61,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 6,
+                "bajo": 267,
+                "critico": 0,
+                "moderado": 61,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 6,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 53,
+                  "personas_conocidas": 53
+                },
+                "bajo": {
+                  "inmuebles": 267,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1160,
+                  "personas_conocidas": 1160
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 61,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 407,
+                  "personas_conocidas": 407
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 61.7,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.226450459461002,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.569054591907095,
+              "reduccion_relativa_pct": 3.388136231489758
+            },
+            "inmuebles_bajan": 5,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 343,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 6,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 2,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 3,
+                "critico": 0,
+                "moderado": 59,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 6,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 2,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 3,
+                "critico": 0,
+                "moderado": 59,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 34,
+            "reduccion_altas": {
+              "absoluta": 2,
+              "relativa_pct": 25.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 78,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 78,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 78,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 10,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 36.907017142857136,
+              "media_antes": 12.63364193080152,
+              "media_despues": 11.623008678150006,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 1.0106332526515152,
+              "reduccion_relativa_pct": 7.999540102427117
+            },
+            "inmuebles_bajan": 1,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 89,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 10,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 16,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 130,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 16,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 130,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 16,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 129,
+                  "personas_conocidas": 129
+                },
+                "bajo": {
+                  "inmuebles": 323,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1431,
+                  "personas_conocidas": 1431
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 130,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 880,
+                  "personas_conocidas": 880
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 62.148799999999994,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.273802916126733,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.401719300530641,
+              "reduccion_relativa_pct": 1.9429705151872445
+            },
+            "inmuebles_bajan": 5,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 486,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 16,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 4,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 126,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 16,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 4,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 126,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 57,
+            "reduccion_altas": {
+              "absoluta": 4,
+              "relativa_pct": 20.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 6,
+          "relativa_pct": 21.428571428571427
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 137,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 714,
+          "personas_conocidas": 714
+        },
+        "costos": {
+          "costo_total_cop": null,
+          "estado": "pendiente",
+          "lineas_conocidas": 0,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 3,
+          "subtotal_conocido_cop": 0
+        },
+        "dependencias_hipoteticas": [],
+        "estado_validacion": "hipotesis_condicionada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            3,
+            11
+          ],
+          "inmuebles_bajan": [
+            4,
+            28
+          ],
+          "reduccion_indice": [
+            0.17486206953953376,
+            0.8743103476976686
+          ]
+        },
+        "reduccion_indice": 0.5245862086186012,
+        "restricciones": [
+          "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+        ],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 3,
+            "inmuebles_bajan": 4,
+            "reduccion_indice": 0.17486206953953376
+          },
+          "intermedio": {
+            "altas_reducidas": 6,
+            "inmuebles_bajan": 11,
+            "reduccion_indice": 0.5245862086186012
+          },
+          "optimista": {
+            "altas_reducidas": 11,
+            "inmuebles_bajan": 28,
+            "reduccion_indice": 0.8743103476976686
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            },
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            },
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.05
+            }
+          },
+          "intermedio": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            },
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            },
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.15
+            }
+          },
+          "optimista": {
+            "control_inundacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si un control del cauce resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            },
+            "estabilidad": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la actuación geotécnica resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            },
+            "vegetacion": {
+              "componente": "amenaza",
+              "justificacion": "Se ensaya menor intensidad normalizada si la gestión de vegetación resulta viable. Magnitud de ensayo para sensibilidad del índice.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -0.25
+            }
+          }
+        },
+        "version_efectos": "1.0.0"
+      }
+    },
+    "reubicacion": {
+      "indicadores": {
+        "antes": {
+          "inmuebles": {
+            "alto": 28,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 28,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 28,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 243,
+              "personas_conocidas": 243
+            },
+            "bajo": {
+              "inmuebles": 648,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "cobertura_con_cambio_componentes": {
+          "inmuebles": 1,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 4,
+          "personas_conocidas": 4
+        },
+        "cobertura_potencial": {
+          "inmuebles": 1,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 4,
+          "personas_conocidas": 4
+        },
+        "costos": {
+          "costo_total_cop": 135000000,
+          "estado": "conocido",
+          "lineas_conocidas": 1,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 0,
+          "subtotal_conocido_cop": 135000000
+        },
+        "despues": {
+          "inmuebles": {
+            "alto": 27,
+            "bajo": 649,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 37
+          },
+          "pares": {
+            "alto": 27,
+            "bajo": 664,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 38
+          },
+          "personas_en_origen": {
+            "alto": {
+              "inmuebles": 27,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 239,
+              "personas_conocidas": 239
+            },
+            "bajo": {
+              "inmuebles": 649,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 2841,
+              "personas_conocidas": 2841
+            },
+            "critico": {
+              "inmuebles": 0,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 0,
+              "personas_conocidas": 0
+            },
+            "moderado": {
+              "inmuebles": 197,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 1294,
+              "personas_conocidas": 1294
+            },
+            "no_evaluable": {
+              "inmuebles": 37,
+              "inmuebles_con_poblacion_desconocida": 0,
+              "personas": 182,
+              "personas_conocidas": 182
+            }
+          }
+        },
+        "indice": {
+          "maximo_antes": 68.63813333333336,
+          "maximo_despues": 68.5776,
+          "media_antes": 18.426800332973947,
+          "media_despues": 18.349765390961227,
+          "pares_comparables": 891,
+          "reduccion_absoluta": 0.07703494201271982,
+          "reduccion_relativa_pct": 0.41805924317131277
+        },
+        "inmuebles_bajan": 1,
+        "inmuebles_no_comparables": 0,
+        "inmuebles_sin_cambios": 909,
+        "inmuebles_suben": 0,
+        "matriz_inmuebles": {
+          "alto": {
+            "alto": 27,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 648,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 197,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 37
+          }
+        },
+        "matriz_pares": {
+          "alto": {
+            "alto": 27,
+            "bajo": 1,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "bajo": {
+            "alto": 0,
+            "bajo": 663,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "critico": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 0
+          },
+          "moderado": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 200,
+            "no_evaluable": 0
+          },
+          "no_evaluable": {
+            "alto": 0,
+            "bajo": 0,
+            "critico": 0,
+            "moderado": 0,
+            "no_evaluable": 38
+          }
+        },
+        "personas_bajan": 0,
+        "poblacion": {
+          "antes": 4560,
+          "restante_en_origen": 4556,
+          "trasladada": 4,
+          "trasladada_con_destino_desconocido": 4
+        },
+        "por_amenaza": {
+          "deslizamiento": {
+            "antes": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "pares": {
+                "alto": 8,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 14
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 8,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 71,
+                  "personas_conocidas": 71
+                },
+                "bajo": {
+                  "inmuebles": 264,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1144,
+                  "personas_conocidas": 1144
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 62,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 405,
+                  "personas_conocidas": 405
+                },
+                "no_evaluable": {
+                  "inmuebles": 14,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 72,
+                  "personas_conocidas": 72
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.5776,
+              "maximo_despues": 68.5776,
+              "media_antes": 16.795505051368096,
+              "media_despues": 16.795505051368096,
+              "pares_comparables": 334,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 348,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 8,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 264,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 62,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 14
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": 0.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "incendio_forestal": {
+            "antes": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "pares": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 2
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "bajo": {
+                  "inmuebles": 77,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 363,
+                  "personas_conocidas": 363
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 11,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 60,
+                  "personas_conocidas": 60
+                },
+                "no_evaluable": {
+                  "inmuebles": 2,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 7,
+                  "personas_conocidas": 7
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 40.43907555555555,
+              "maximo_despues": 40.43907555555555,
+              "media_antes": 12.63364193080152,
+              "media_despues": 12.63364193080152,
+              "pares_comparables": 88,
+              "reduccion_absoluta": 0.0,
+              "reduccion_relativa_pct": 0.0
+            },
+            "inmuebles_bajan": 0,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 90,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 77,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 11,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 2
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          },
+          "inundacion": {
+            "antes": {
+              "inmuebles": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 20,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 20,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 172,
+                  "personas_conocidas": 172
+                },
+                "bajo": {
+                  "inmuebles": 322,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "despues": {
+              "inmuebles": {
+                "alto": 19,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "pares": {
+                "alto": 19,
+                "bajo": 323,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 22
+              },
+              "personas_en_origen": {
+                "alto": {
+                  "inmuebles": 19,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 168,
+                  "personas_conocidas": 168
+                },
+                "bajo": {
+                  "inmuebles": 323,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 1417,
+                  "personas_conocidas": 1417
+                },
+                "critico": {
+                  "inmuebles": 0,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 0,
+                  "personas_conocidas": 0
+                },
+                "moderado": {
+                  "inmuebles": 127,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 851,
+                  "personas_conocidas": 851
+                },
+                "no_evaluable": {
+                  "inmuebles": 22,
+                  "inmuebles_con_poblacion_desconocida": 0,
+                  "personas": 118,
+                  "personas_conocidas": 118
+                }
+              }
+            },
+            "indice": {
+              "maximo_antes": 68.63813333333336,
+              "maximo_despues": 66.62570000000001,
+              "media_antes": 20.675522216657374,
+              "media_despues": 20.529172252193973,
+              "pares_comparables": 469,
+              "reduccion_absoluta": 0.14634996446339735,
+              "reduccion_relativa_pct": 0.7078416831739781
+            },
+            "inmuebles_bajan": 1,
+            "inmuebles_no_comparables": 0,
+            "inmuebles_sin_cambios": 490,
+            "inmuebles_suben": 0,
+            "matriz_inmuebles": {
+              "alto": {
+                "alto": 19,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "matriz_pares": {
+              "alto": {
+                "alto": 19,
+                "bajo": 1,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "bajo": {
+                "alto": 0,
+                "bajo": 322,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "critico": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 0
+              },
+              "moderado": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 127,
+                "no_evaluable": 0
+              },
+              "no_evaluable": {
+                "alto": 0,
+                "bajo": 0,
+                "critico": 0,
+                "moderado": 0,
+                "no_evaluable": 22
+              }
+            },
+            "personas_bajan": 0,
+            "reduccion_altas": {
+              "absoluta": 1,
+              "relativa_pct": 5.0
+            },
+            "reduccion_criticas": {
+              "absoluta": 0,
+              "relativa_pct": null
+            }
+          }
+        },
+        "reduccion_altas": {
+          "absoluta": 1,
+          "relativa_pct": 3.5714285714285716
+        },
+        "reduccion_criticas": {
+          "absoluta": 0,
+          "relativa_pct": null
+        }
+      },
+      "sensibilidad": {
+        "cobertura": {
+          "inmuebles": 1,
+          "inmuebles_con_poblacion_desconocida": 0,
+          "personas": 4,
+          "personas_conocidas": 4
+        },
+        "costos": {
+          "costo_total_cop": 135000000,
+          "estado": "conocido",
+          "lineas_conocidas": 1,
+          "lineas_no_aplicables": 0,
+          "lineas_pendientes": 0,
+          "subtotal_conocido_cop": 135000000
+        },
+        "dependencias_hipoteticas": [
+          "visita_verificada"
+        ],
+        "estado_validacion": "hipotesis_condicionada",
+        "rangos_condicionados": {
+          "altas_reducidas": [
+            1,
+            1
+          ],
+          "inmuebles_bajan": [
+            1,
+            1
+          ],
+          "reduccion_indice": [
+            0.07703494201271982,
+            0.07703494201271982
+          ]
+        },
+        "reduccion_indice": 0.07703494201271982,
+        "restricciones": [
+          "Confirmar en campo y obtener concepto profesional antes de ejecutar."
+        ],
+        "resultados_por_perfil": {
+          "conservador": {
+            "altas_reducidas": 1,
+            "inmuebles_bajan": 1,
+            "reduccion_indice": 0.07703494201271982
+          },
+          "intermedio": {
+            "altas_reducidas": 1,
+            "inmuebles_bajan": 1,
+            "reduccion_indice": 0.07703494201271982
+          },
+          "optimista": {
+            "altas_reducidas": 1,
+            "inmuebles_bajan": 1,
+            "reduccion_indice": 0.07703494201271982
+          }
+        },
+        "supuestos_por_perfil": {
+          "conservador": {
+            "reubicacion": {
+              "componente": "exposicion",
+              "justificacion": "Traslado completo supuesto y retiro de toda exposición de origen. El destino y su riesgo se desconocen.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -1
+            }
+          },
+          "intermedio": {
+            "reubicacion": {
+              "componente": "exposicion",
+              "justificacion": "Traslado completo supuesto y retiro de toda exposición de origen. El destino y su riesgo se desconocen.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -1
+            }
+          },
+          "optimista": {
+            "reubicacion": {
+              "componente": "exposicion",
+              "justificacion": "Traslado completo supuesto y retiro de toda exposición de origen. El destino y su riesgo se desconocen.",
+              "modo": "relativo",
+              "unidad": "fraccion",
+              "valor": -1
+            }
+          }
+        },
+        "version_efectos": "1.0.0"
+      }
+    }
+  },
+  "fecha_corte": "2026-12-09",
+  "version_simulador": "1.0.0"
+}

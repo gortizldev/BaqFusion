@@ -1,0 +1,7 @@
+{
+  "id_plan": "SINT-P1",
+  "ids_intervencion": [
+    "SINT-M1"
+  ],
+  "version_configuracion": "fixture"
+}

@@ -1,0 +1,6 @@
+{
+  "id_plan": "SINT-P1",
+  "presupuesto_cop": 1000000,
+  "objetivo": "maximizar_inmuebles_bajan_nivel",
+  "version_configuracion": "fixture"
+}

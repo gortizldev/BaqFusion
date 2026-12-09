@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.8,
+              11
+            ],
+            [
+              -74.7,
+              11
+            ],
+            [
+              -74.7,
+              11.1
+            ],
+            [
+              -74.8,
+              11
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id_zona": "SINT-Z1",
+        "tipo_amenaza": "inundacion",
+        "nombre_zona": "Zona sintética",
+        "localidad": "Localidad sintética",
+        "elemento": "zona",
+        "nivel_amenaza": "media"
+      }
+    }
+  ],
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09"
+  }
+}

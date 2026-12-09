@@ -1,0 +1,4639 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BAQ Fusion API",
+    "version": "1.0.0",
+    "description": "Propuesta ARCH-001 para revisión conjunta."
+  },
+  "paths": {
+    "/api/v1/public/indicadores": {
+      "get": {
+        "operationId": "consultarIndicadoresPublicos",
+        "summary": "consultarIndicadoresPublicos",
+        "security": [],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicadoresPublicos"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/public/zonas": {
+      "get": {
+        "operationId": "consultarZonasPublicas",
+        "summary": "consultarZonasPublicas",
+        "security": [],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZonasPublicas"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/indicadores": {
+      "get": {
+        "operationId": "consultarIndicadores",
+        "summary": "consultarIndicadores",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "barrio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Nombre normalizado dentro de la localidad o zona."
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicadoresOperativos"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/zonas": {
+      "get": {
+        "operationId": "consultarZonas",
+        "summary": "consultarZonas",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "barrio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Nombre normalizado dentro de la localidad o zona."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/geo+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZonasOperativas"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/inmuebles": {
+      "get": {
+        "operationId": "listarInmuebles",
+        "summary": "listarInmuebles",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "barrio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Nombre normalizado dentro de la localidad o zona."
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inmuebles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/inmuebles/{id}": {
+      "get": {
+        "operationId": "obtenerFichaInmueble",
+        "summary": "obtenerFichaInmueble",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Identificador del inmueble."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FichaInmueble"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identificador no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/riesgos": {
+      "get": {
+        "operationId": "consultarRanking",
+        "summary": "consultarRanking",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "barrio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Nombre normalizado dentro de la localidad o zona."
+          },
+          {
+            "name": "nivel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/NivelRiesgo"
+            },
+            "description": ""
+          },
+          {
+            "name": "estado_evaluacion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EstadoEvaluacion"
+            },
+            "description": ""
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ranking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/plan": {
+      "get": {
+        "operationId": "listarPlanes",
+        "summary": "listarPlanes",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Planes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp"
+      }
+    },
+    "/api/v1/simular": {
+      "post": {
+        "operationId": "simularIntervenciones",
+        "summary": "simularIntervenciones",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Simulacion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identificador no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Versión de configuración incompatible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "mvp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudSimulacion"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/optimizar": {
+      "post": {
+        "operationId": "optimizarPresupuesto",
+        "summary": "optimizarPresupuesto",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Optimizacion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identificador no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Versión de configuración incompatible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "extension",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudOptimizacion"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/historico": {
+      "get": {
+        "operationId": "consultarHistorico",
+        "summary": "consultarHistorico",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "amenaza",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "description": "Repetir el parámetro para varias amenazas. Omitir para consultar todas."
+          },
+          {
+            "name": "localidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "barrio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Nombre normalizado dentro de la localidad o zona."
+          },
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Fecha inicial inclusiva."
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Fecha final inclusiva."
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Historico"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "extension"
+      }
+    },
+    "/api/v1/monitoreo": {
+      "get": {
+        "operationId": "consultarMonitoreo",
+        "summary": "consultarMonitoreo",
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_estacion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "id_zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Fecha inicial inclusiva."
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Fecha final inclusiva."
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": ""
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la consulta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Monitoreo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtros o cuerpo inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lote o capacidad temporalmente indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente o inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-baq-alcance": "extension"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Fuente": {
+        "type": "object",
+        "properties": {
+          "conjunto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fecha_corte": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "conjunto",
+          "version",
+          "fecha_corte"
+        ],
+        "additionalProperties": false
+      },
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "version_contrato": {
+            "const": "1.0.0"
+          },
+          "datos_sinteticos": {
+            "type": "boolean"
+          },
+          "fecha_corte": {
+            "type": "string",
+            "format": "date"
+          },
+          "fuentes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fuente"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "version_contrato",
+          "datos_sinteticos",
+          "fecha_corte",
+          "fuentes"
+        ],
+        "additionalProperties": false
+      },
+      "MetaPublica": {
+        "type": "object",
+        "properties": {
+          "version_contrato": {
+            "const": "1.0.0"
+          },
+          "datos_sinteticos": {
+            "type": "boolean"
+          },
+          "fecha_corte": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "version_contrato",
+          "datos_sinteticos",
+          "fecha_corte"
+        ],
+        "additionalProperties": false
+      },
+      "Amenaza": {
+        "enum": [
+          "inundacion",
+          "deslizamiento",
+          "incendio_forestal"
+        ]
+      },
+      "NivelRiesgo": {
+        "enum": [
+          "bajo",
+          "moderado",
+          "alto",
+          "critico"
+        ]
+      },
+      "NivelAmenaza": {
+        "enum": [
+          "baja",
+          "media",
+          "alta"
+        ]
+      },
+      "EstadoEvaluacion": {
+        "enum": [
+          "evaluable",
+          "pendiente",
+          "no_evaluable"
+        ]
+      },
+      "DataConfidence": {
+        "type": "object",
+        "properties": {
+          "estado_coordenadas": {
+            "enum": [
+              "normal",
+              "corregida",
+              "fuera_de_envolvente",
+              "inválida",
+              "inversión_sin_confirmar",
+              "desconocido"
+            ]
+          },
+          "estado_estructural_datos": {
+            "enum": [
+              "completa",
+              "incompleta",
+              "desconocido"
+            ]
+          },
+          "estado_social": {
+            "enum": [
+              "disponible",
+              "parcial",
+              "desconocido",
+              "no_aplica"
+            ]
+          },
+          "estado_inspeccion": {
+            "enum": [
+              "vigente",
+              "vencida",
+              "inválida",
+              "sin_registro",
+              "cronología_desconocida",
+              "desconocido"
+            ]
+          },
+          "estado_temporal": {
+            "enum": [
+              "sin_inconsistencia_detectada",
+              "requiere_revisión",
+              "desconocido"
+            ]
+          },
+          "estado_geoespacial": {
+            "enum": [
+              "zona_declarada_confirmada",
+              "solo_otras_zonas",
+              "sin_coincidencia",
+              "no_evaluable",
+              "desconocido"
+            ]
+          },
+          "construccion_reciente": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reciente_pendiente_inspeccion": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "motivos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "prioridad_inspeccion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "baja",
+                  "media",
+                  "alta",
+                  "urgente"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "estado_coordenadas",
+          "estado_estructural_datos",
+          "estado_social",
+          "estado_inspeccion",
+          "estado_temporal",
+          "estado_geoespacial",
+          "construccion_reciente",
+          "reciente_pendiente_inspeccion",
+          "motivos",
+          "prioridad_inspeccion"
+        ],
+        "additionalProperties": false
+      },
+      "CruceTerritorial": {
+        "type": "object",
+        "properties": {
+          "estado_cruce": {
+            "enum": [
+              "zona_declarada_confirmada",
+              "solo_otras_zonas",
+              "sin_coincidencia",
+              "no_evaluable"
+            ]
+          },
+          "poligonos_coincidentes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id_zona": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "nivel_amenaza": {
+                  "$ref": "#/components/schemas/NivelAmenaza"
+                }
+              },
+              "required": [
+                "id_zona",
+                "nivel_amenaza"
+              ],
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          },
+          "multiples_poligonos": {
+            "type": "boolean"
+          },
+          "multiples_zonas": {
+            "type": "boolean"
+          },
+          "nivel_declarado_coincide": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distancia_cauce_calculada_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_distancia_cauce_calculada": {
+            "enum": [
+              "disponible",
+              "desconocido",
+              "no_aplica",
+              "inválido"
+            ]
+          }
+        },
+        "required": [
+          "estado_cruce",
+          "poligonos_coincidentes",
+          "multiples_poligonos",
+          "multiples_zonas",
+          "nivel_declarado_coincide",
+          "distancia_cauce_calculada_m",
+          "estado_distancia_cauce_calculada"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado_distancia_cauce_calculada": {
+                  "const": "disponible"
+                }
+              },
+              "required": [
+                "estado_distancia_cauce_calculada"
+              ]
+            },
+            "then": {
+              "properties": {
+                "distancia_cauce_calculada_m": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_distancia_cauce_calculada": {
+                  "const": "desconocido"
+                }
+              },
+              "required": [
+                "estado_distancia_cauce_calculada"
+              ]
+            },
+            "then": {
+              "properties": {
+                "distancia_cauce_calculada_m": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_distancia_cauce_calculada": {
+                  "const": "no_aplica"
+                }
+              },
+              "required": [
+                "estado_distancia_cauce_calculada"
+              ]
+            },
+            "then": {
+              "properties": {
+                "distancia_cauce_calculada_m": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_distancia_cauce_calculada": {
+                  "const": "inválido"
+                }
+              },
+              "required": [
+                "estado_distancia_cauce_calculada"
+              ]
+            },
+            "then": {
+              "properties": {
+                "distancia_cauce_calculada_m": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Posicion": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          }
+        ],
+        "minItems": 2,
+        "items": false
+      },
+      "Punto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "Point"
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/Posicion"
+          }
+        },
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "additionalProperties": false
+      },
+      "PoblacionInmueble": {
+        "type": "object",
+        "properties": {
+          "num_hogares": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "num_personas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "menores_5": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "adultos_mayores": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personas_discapacidad": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_poblacion": {
+            "enum": [
+              "disponible",
+              "desconocido",
+              "no_aplica",
+              "inválido"
+            ]
+          }
+        },
+        "required": [
+          "num_hogares",
+          "num_personas",
+          "menores_5",
+          "adultos_mayores",
+          "personas_discapacidad",
+          "estado_poblacion"
+        ],
+        "additionalProperties": false
+      },
+      "Inmueble": {
+        "type": "object",
+        "properties": {
+          "id_inmueble": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_zona_declarada": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "localidad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "barrio": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nivel_amenaza": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelAmenaza"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ubicacion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Punto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uso": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "material_predominante": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_estructural": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "num_pisos": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "area_construida_m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anio_construccion_aprox": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fecha_ultima_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tiene_alcantarillado": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tiene_muro_contencion": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendiente_terreno_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distancia_cauce_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distancia_vegetacion_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "poblacion": {
+            "$ref": "#/components/schemas/PoblacionInmueble"
+          },
+          "cruce": {
+            "$ref": "#/components/schemas/CruceTerritorial"
+          },
+          "calidad": {
+            "$ref": "#/components/schemas/DataConfidence"
+          }
+        },
+        "required": [
+          "id_inmueble",
+          "id_zona_declarada",
+          "tipo_amenaza",
+          "localidad",
+          "barrio",
+          "nivel_amenaza",
+          "ubicacion",
+          "uso",
+          "material_predominante",
+          "estado_estructural",
+          "num_pisos",
+          "area_construida_m2",
+          "anio_construccion_aprox",
+          "fecha_ultima_visita",
+          "tiene_alcantarillado",
+          "tiene_muro_contencion",
+          "pendiente_terreno_pct",
+          "distancia_cauce_m",
+          "distancia_vegetacion_m",
+          "poblacion",
+          "cruce",
+          "calidad"
+        ],
+        "additionalProperties": false
+      },
+      "ZonaPublica": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "geometry": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "Polygon"
+              },
+              "coordinates": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Posicion"
+                  },
+                  "minItems": 4
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "coordinates"
+            ],
+            "additionalProperties": false
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "id_zona": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nombre_zona": {
+                "type": "string",
+                "minLength": 1
+              },
+              "localidad": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tipo_amenaza": {
+                "$ref": "#/components/schemas/Amenaza"
+              },
+              "elemento": {
+                "const": "zona"
+              },
+              "nivel_amenaza": {
+                "$ref": "#/components/schemas/NivelAmenaza"
+              }
+            },
+            "required": [
+              "id_zona",
+              "nombre_zona",
+              "localidad",
+              "tipo_amenaza",
+              "elemento",
+              "nivel_amenaza"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "geometry",
+          "properties"
+        ],
+        "additionalProperties": false
+      },
+      "ZonasPublicas": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "FeatureCollection"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ZonaPublica"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MetaPublica"
+          }
+        },
+        "required": [
+          "type",
+          "features",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "ZonaOperativa": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "Feature"
+              },
+              "geometry": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "Polygon"
+                  },
+                  "coordinates": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Posicion"
+                      },
+                      "minItems": 4
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "coordinates"
+                ],
+                "additionalProperties": false
+              },
+              "properties": {
+                "type": "object",
+                "properties": {
+                  "id_zona": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "nombre_zona": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "localidad": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tipo_amenaza": {
+                    "$ref": "#/components/schemas/Amenaza"
+                  },
+                  "barrios": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "fuente": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "umbral_lluvia_mm_h": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "estado_umbral_lluvia": {
+                    "enum": [
+                      "disponible",
+                      "no_aplica",
+                      "desconocido"
+                    ]
+                  },
+                  "elemento": {
+                    "const": "zona"
+                  },
+                  "nivel_amenaza": {
+                    "$ref": "#/components/schemas/NivelAmenaza"
+                  }
+                },
+                "required": [
+                  "id_zona",
+                  "nombre_zona",
+                  "localidad",
+                  "tipo_amenaza",
+                  "barrios",
+                  "fuente",
+                  "umbral_lluvia_mm_h",
+                  "estado_umbral_lluvia",
+                  "elemento",
+                  "nivel_amenaza"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "disponible"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "no_aplica"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "desconocido"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "geometry",
+              "properties"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "Feature"
+              },
+              "geometry": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "LineString"
+                  },
+                  "coordinates": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Posicion"
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "type",
+                  "coordinates"
+                ],
+                "additionalProperties": false
+              },
+              "properties": {
+                "type": "object",
+                "properties": {
+                  "id_zona": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "nombre_zona": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "localidad": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tipo_amenaza": {
+                    "$ref": "#/components/schemas/Amenaza"
+                  },
+                  "barrios": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "fuente": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "umbral_lluvia_mm_h": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "estado_umbral_lluvia": {
+                    "enum": [
+                      "disponible",
+                      "no_aplica",
+                      "desconocido"
+                    ]
+                  },
+                  "elemento": {
+                    "const": "cauce"
+                  },
+                  "nivel_amenaza": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "id_zona",
+                  "nombre_zona",
+                  "localidad",
+                  "tipo_amenaza",
+                  "barrios",
+                  "fuente",
+                  "umbral_lluvia_mm_h",
+                  "estado_umbral_lluvia",
+                  "elemento",
+                  "nivel_amenaza"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "disponible"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "no_aplica"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "estado_umbral_lluvia": {
+                          "const": "desconocido"
+                        }
+                      },
+                      "required": [
+                        "estado_umbral_lluvia"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "umbral_lluvia_mm_h": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "geometry",
+              "properties"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ZonasOperativas": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "FeatureCollection"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ZonaOperativa"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "type",
+          "features",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "FactorExplicativo": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "componente": {
+            "enum": [
+              "amenaza",
+              "vulnerabilidad_fisica",
+              "vulnerabilidad_social",
+              "exposicion"
+            ]
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "enum": [
+              "disponible",
+              "desconocido",
+              "no_aplica",
+              "inválido"
+            ]
+          },
+          "valor_normalizado": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "peso": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fuente": {
+            "$ref": "#/components/schemas/Fuente"
+          }
+        },
+        "required": [
+          "codigo",
+          "componente",
+          "descripcion",
+          "estado",
+          "valor_normalizado",
+          "peso",
+          "fuente"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "disponible"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "valor_normalizado": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "desconocido"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "valor_normalizado": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "no_aplica"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "valor_normalizado": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "inválido"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "valor_normalizado": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ComponentesRiesgo": {
+        "type": "object",
+        "properties": {
+          "amenaza": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vulnerabilidad_fisica": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vulnerabilidad_social": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vulnerabilidad": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exposicion": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "amenaza",
+          "vulnerabilidad_fisica",
+          "vulnerabilidad_social",
+          "vulnerabilidad",
+          "exposicion"
+        ],
+        "additionalProperties": false
+      },
+      "EvaluacionRiesgo": {
+        "type": "object",
+        "properties": {
+          "id_inmueble": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "puntaje": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelRiesgo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_evaluacion": {
+            "$ref": "#/components/schemas/EstadoEvaluacion"
+          },
+          "componentes": {
+            "$ref": "#/components/schemas/ComponentesRiesgo"
+          },
+          "factores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactorExplicativo"
+            }
+          },
+          "prioridad_intervencion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "baja",
+                  "media",
+                  "alta",
+                  "urgente"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "motivo_evaluacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calidad": {
+            "$ref": "#/components/schemas/DataConfidence"
+          },
+          "version_modelo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version_configuracion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fecha_evaluacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "procedencia": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fuente"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id_inmueble",
+          "tipo_amenaza",
+          "puntaje",
+          "nivel",
+          "estado_evaluacion",
+          "componentes",
+          "factores",
+          "prioridad_intervencion",
+          "motivo_evaluacion",
+          "calidad",
+          "version_modelo",
+          "version_configuracion",
+          "fecha_evaluacion",
+          "procedencia"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado_evaluacion": {
+                  "const": "evaluable"
+                }
+              },
+              "required": [
+                "estado_evaluacion"
+              ]
+            },
+            "then": {
+              "properties": {
+                "puntaje": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "nivel": {
+                  "$ref": "#/components/schemas/NivelRiesgo"
+                },
+                "componentes": {
+                  "type": "object",
+                  "properties": {
+                    "amenaza": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "vulnerabilidad_fisica": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "vulnerabilidad_social": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "vulnerabilidad": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "exposicion": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "amenaza",
+                    "vulnerabilidad_fisica",
+                    "vulnerabilidad_social",
+                    "vulnerabilidad",
+                    "exposicion"
+                  ],
+                  "additionalProperties": false
+                },
+                "factores": {
+                  "minItems": 1
+                },
+                "motivo_evaluacion": {
+                  "type": "null"
+                },
+                "fecha_evaluacion": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "prioridad_intervencion": {
+                  "enum": [
+                    "baja",
+                    "media",
+                    "alta",
+                    "urgente"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_evaluacion": {
+                  "const": "pendiente"
+                }
+              },
+              "required": [
+                "estado_evaluacion"
+              ]
+            },
+            "then": {
+              "properties": {
+                "puntaje": {
+                  "type": "null"
+                },
+                "nivel": {
+                  "type": "null"
+                },
+                "prioridad_intervencion": {
+                  "type": "null"
+                },
+                "motivo_evaluacion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_evaluacion": {
+                  "const": "no_evaluable"
+                }
+              },
+              "required": [
+                "estado_evaluacion"
+              ]
+            },
+            "then": {
+              "properties": {
+                "puntaje": {
+                  "type": "null"
+                },
+                "nivel": {
+                  "type": "null"
+                },
+                "prioridad_intervencion": {
+                  "type": "null"
+                },
+                "motivo_evaluacion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_evaluacion": {
+                  "const": "pendiente"
+                }
+              },
+              "required": [
+                "estado_evaluacion"
+              ]
+            },
+            "then": {
+              "properties": {
+                "fecha_evaluacion": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_evaluacion": {
+                  "const": "no_evaluable"
+                }
+              },
+              "required": [
+                "estado_evaluacion"
+              ]
+            },
+            "then": {
+              "properties": {
+                "fecha_evaluacion": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EntradaRanking": {
+        "type": "object",
+        "properties": {
+          "posicion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evaluacion": {
+            "$ref": "#/components/schemas/EvaluacionRiesgo"
+          }
+        },
+        "required": [
+          "posicion",
+          "evaluacion"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evaluacion": {
+                  "properties": {
+                    "estado_evaluacion": {
+                      "const": "evaluable"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "posicion": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "posicion": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "FichaInmueble": {
+        "type": "object",
+        "properties": {
+          "inmueble": {
+            "$ref": "#/components/schemas/Inmueble"
+          },
+          "evaluaciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluacionRiesgo"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "inmueble",
+          "evaluaciones",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "IndicadorPublico": {
+        "type": "object",
+        "properties": {
+          "id_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nombre_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "localidad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "estado": {
+            "enum": [
+              "disponible",
+              "suprimido",
+              "desconocido"
+            ]
+          },
+          "inmuebles": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inmuebles_por_estado": {
+            "type": "object",
+            "properties": {
+              "bajo": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "moderado": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "alto": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "critico": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pendiente": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "no_evaluable": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "bajo",
+              "moderado",
+              "alto",
+              "critico",
+              "pendiente",
+              "no_evaluable"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id_zona",
+          "nombre_zona",
+          "localidad",
+          "tipo_amenaza",
+          "estado",
+          "inmuebles",
+          "personas",
+          "inmuebles_por_estado"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "suprimido"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inmuebles": {
+                  "type": "null"
+                },
+                "personas": {
+                  "type": "null"
+                },
+                "inmuebles_por_estado": {
+                  "type": "object",
+                  "properties": {
+                    "bajo": {
+                      "type": "null"
+                    },
+                    "moderado": {
+                      "type": "null"
+                    },
+                    "alto": {
+                      "type": "null"
+                    },
+                    "critico": {
+                      "type": "null"
+                    },
+                    "pendiente": {
+                      "type": "null"
+                    },
+                    "no_evaluable": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "bajo",
+                    "moderado",
+                    "alto",
+                    "critico",
+                    "pendiente",
+                    "no_evaluable"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "desconocido"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inmuebles": {
+                  "type": "null"
+                },
+                "personas": {
+                  "type": "null"
+                },
+                "inmuebles_por_estado": {
+                  "type": "object",
+                  "properties": {
+                    "bajo": {
+                      "type": "null"
+                    },
+                    "moderado": {
+                      "type": "null"
+                    },
+                    "alto": {
+                      "type": "null"
+                    },
+                    "critico": {
+                      "type": "null"
+                    },
+                    "pendiente": {
+                      "type": "null"
+                    },
+                    "no_evaluable": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "bajo",
+                    "moderado",
+                    "alto",
+                    "critico",
+                    "pendiente",
+                    "no_evaluable"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IndicadorOperativo": {
+        "type": "object",
+        "properties": {
+          "id_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "inmuebles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "personas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inmuebles_por_estado": {
+            "type": "object",
+            "properties": {
+              "bajo": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "moderado": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "alto": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "critico": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pendiente": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "no_evaluable": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "bajo",
+              "moderado",
+              "alto",
+              "critico",
+              "pendiente",
+              "no_evaluable"
+            ],
+            "additionalProperties": false
+          },
+          "menores_5_en_critico": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "adultos_mayores_en_critico": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personas_discapacidad_en_critico": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id_zona",
+          "tipo_amenaza",
+          "inmuebles",
+          "personas",
+          "inmuebles_por_estado",
+          "menores_5_en_critico",
+          "adultos_mayores_en_critico",
+          "personas_discapacidad_en_critico"
+        ],
+        "additionalProperties": false
+      },
+      "Paginacion": {
+        "type": "object",
+        "properties": {
+          "pagina": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "pagina",
+          "limite",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "IndicadoresPublicos": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndicadorPublico"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MetaPublica"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "IndicadoresOperativos": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndicadorOperativo"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "Inmuebles": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Inmueble"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "Ranking": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntradaRanking"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "Intervencion": {
+        "type": "object",
+        "properties": {
+          "id_intervencion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo": {
+            "enum": [
+              "mitigar",
+              "reubicar",
+              "vigilar_controlar_ocupacion",
+              "comunicar"
+            ]
+          },
+          "id_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "justificacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inmuebles_objetivo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "personas_cubiertas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "costo_estimado_cop": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "incompatible_con": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "supuestos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id_intervencion",
+          "tipo",
+          "id_zona",
+          "tipo_amenaza",
+          "descripcion",
+          "justificacion",
+          "inmuebles_objetivo",
+          "personas_cubiertas",
+          "costo_estimado_cop",
+          "incompatible_con",
+          "supuestos"
+        ],
+        "additionalProperties": false
+      },
+      "PlanPreventivo": {
+        "type": "object",
+        "properties": {
+          "id_plan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "orden": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "justificacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intervenciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Intervencion"
+            }
+          },
+          "inmuebles_cubiertos": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "personas_cubiertas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado": {
+            "enum": [
+              "propuesto",
+              "revisado"
+            ]
+          }
+        },
+        "required": [
+          "id_plan",
+          "id_zona",
+          "tipo_amenaza",
+          "orden",
+          "justificacion",
+          "intervenciones",
+          "inmuebles_cubiertos",
+          "personas_cubiertas",
+          "estado"
+        ],
+        "additionalProperties": false
+      },
+      "Planes": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanPreventivo"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "SolicitudSimulacion": {
+        "type": "object",
+        "properties": {
+          "id_plan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ids_intervencion": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "version_configuracion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id_plan",
+          "ids_intervencion",
+          "version_configuracion"
+        ],
+        "additionalProperties": false
+      },
+      "CambioRiesgo": {
+        "type": "object",
+        "properties": {
+          "id_inmueble": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "puntaje_antes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "puntaje_despues": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nivel_antes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelRiesgo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nivel_despues": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelRiesgo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id_inmueble",
+          "tipo_amenaza",
+          "puntaje_antes",
+          "puntaje_despues",
+          "nivel_antes",
+          "nivel_despues"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "puntaje_antes": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "nivel_antes": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "nivel_antes": {
+                  "$ref": "#/components/schemas/NivelRiesgo"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "puntaje_despues": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "nivel_despues": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "nivel_despues": {
+                  "$ref": "#/components/schemas/NivelRiesgo"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Simulacion": {
+        "type": "object",
+        "properties": {
+          "escenario_hipotetico": {
+            "const": true
+          },
+          "solicitud": {
+            "$ref": "#/components/schemas/SolicitudSimulacion"
+          },
+          "supuestos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "cambios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CambioRiesgo"
+            }
+          },
+          "inmuebles_bajan_nivel": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "personas_bajan_nivel": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inmuebles_criticos_antes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inmuebles_criticos_despues": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "escenario_hipotetico",
+          "solicitud",
+          "supuestos",
+          "cambios",
+          "inmuebles_bajan_nivel",
+          "personas_bajan_nivel",
+          "inmuebles_criticos_antes",
+          "inmuebles_criticos_despues",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "SolicitudOptimizacion": {
+        "type": "object",
+        "properties": {
+          "id_plan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "presupuesto_cop": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "objetivo": {
+            "enum": [
+              "maximizar_personas_bajan_nivel",
+              "maximizar_inmuebles_bajan_nivel"
+            ]
+          },
+          "version_configuracion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id_plan",
+          "presupuesto_cop",
+          "objetivo",
+          "version_configuracion"
+        ],
+        "additionalProperties": false
+      },
+      "Optimizacion": {
+        "type": "object",
+        "properties": {
+          "escenario_hipotetico": {
+            "const": true
+          },
+          "solicitud": {
+            "$ref": "#/components/schemas/SolicitudOptimizacion"
+          },
+          "estado": {
+            "enum": [
+              "optima",
+              "factible",
+              "inviable"
+            ]
+          },
+          "ids_intervencion": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "costo_total_cop": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valor_objetivo": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supuestos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "escenario_hipotetico",
+          "solicitud",
+          "estado",
+          "ids_intervencion",
+          "costo_total_cop",
+          "valor_objetivo",
+          "supuestos",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "inviable"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ids_intervencion": {
+                  "maxItems": 0
+                },
+                "costo_total_cop": {
+                  "type": "null"
+                },
+                "valor_objetivo": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "optima"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "costo_total_cop": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "valor_objetivo": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado": {
+                  "const": "factible"
+                }
+              },
+              "required": [
+                "estado"
+              ]
+            },
+            "then": {
+              "properties": {
+                "costo_total_cop": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "valor_objetivo": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EventoHistorico": {
+        "type": "object",
+        "properties": {
+          "id_evento": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_zona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_evento": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tipo_amenaza": {
+            "$ref": "#/components/schemas/Amenaza"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date"
+          },
+          "barrio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lluvia_mm_24h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "viviendas_afectadas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "viviendas_destruidas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personas_afectadas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personas_heridas": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id_evento",
+          "id_zona",
+          "tipo_evento",
+          "tipo_amenaza",
+          "fecha",
+          "barrio",
+          "lluvia_mm_24h",
+          "viviendas_afectadas",
+          "viviendas_destruidas",
+          "personas_afectadas",
+          "personas_heridas"
+        ],
+        "additionalProperties": false
+      },
+      "Historico": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventoHistorico"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "ObservacionLluvia": {
+        "type": "object",
+        "properties": {
+          "id_estacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fecha_hora": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):00$"
+          },
+          "zona_horaria": {
+            "type": "null"
+          },
+          "duracion_minutos": {
+            "const": 60
+          },
+          "lluvia_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_lluvia": {
+            "enum": [
+              "disponible",
+              "desconocido",
+              "no_aplica",
+              "inválido"
+            ]
+          }
+        },
+        "required": [
+          "id_estacion",
+          "fecha_hora",
+          "zona_horaria",
+          "duracion_minutos",
+          "lluvia_mm",
+          "estado_lluvia"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "estado_lluvia": {
+                  "const": "disponible"
+                }
+              },
+              "required": [
+                "estado_lluvia"
+              ]
+            },
+            "then": {
+              "properties": {
+                "lluvia_mm": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_lluvia": {
+                  "const": "desconocido"
+                }
+              },
+              "required": [
+                "estado_lluvia"
+              ]
+            },
+            "then": {
+              "properties": {
+                "lluvia_mm": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_lluvia": {
+                  "const": "no_aplica"
+                }
+              },
+              "required": [
+                "estado_lluvia"
+              ]
+            },
+            "then": {
+              "properties": {
+                "lluvia_mm": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "estado_lluvia": {
+                  "const": "inválido"
+                }
+              },
+              "required": [
+                "estado_lluvia"
+              ]
+            },
+            "then": {
+              "properties": {
+                "lluvia_mm": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Monitoreo": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObservacionLluvia"
+            }
+          },
+          "paginacion": {
+            "$ref": "#/components/schemas/Paginacion"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "items",
+          "paginacion",
+          "meta"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "enum": [
+              "solicitud_invalida",
+              "no_autenticado",
+              "no_autorizado",
+              "no_encontrado",
+              "conflicto_version",
+              "datos_no_disponibles",
+              "error_interno"
+            ]
+          },
+          "mensaje": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_solicitud": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "codigo",
+          "mensaje",
+          "id_solicitud"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "sesionFuncionario": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Transporte propuesto. El servidor valida la sesión y el rol."
+      }
+    }
+  }
+}

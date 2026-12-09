@@ -1,0 +1,757 @@
+{
+  "cobertura": {
+    "inmuebles": 910,
+    "inmuebles_con_poblacion_desconocida": 0,
+    "inmuebles_elegibles": 910,
+    "inmuebles_pendientes_informacion": 51,
+    "inmuebles_pendientes_revision": 862,
+    "inmuebles_seleccionados": 0,
+    "personas": 4560,
+    "personas_conocidas": 4560
+  },
+  "costos": {
+    "inspecciones": {
+      "costo_total_cop": 295050000,
+      "estado": "conocido",
+      "lineas_conocidas": 843,
+      "lineas_no_aplicables": 67,
+      "lineas_pendientes": 0,
+      "subtotal_conocido_cop": 295050000
+    },
+    "preventivas": {
+      "costo_total_cop": null,
+      "estado": "parcialmente_conocido",
+      "lineas_conocidas": 726,
+      "lineas_no_aplicables": 0,
+      "lineas_pendientes": 513,
+      "subtotal_conocido_cop": 34345000000
+    },
+    "total": {
+      "costo_total_cop": null,
+      "estado": "parcialmente_conocido",
+      "lineas_conocidas": 1569,
+      "lineas_no_aplicables": 67,
+      "lineas_pendientes": 513,
+      "subtotal_conocido_cop": 34640050000
+    }
+  },
+  "datos_sinteticos": true,
+  "discrepancias": 153,
+  "fecha_corte": "2026-12-09",
+  "inspecciones": {
+    "alta": 181,
+    "baja": 67,
+    "media": 623,
+    "urgente": 39
+  },
+  "inspecciones_requeridas": 843,
+  "intervenciones_pendientes_revision": 1220,
+  "medidas_candidatas": 1252,
+  "no_evaluables_con_verificacion": 38,
+  "pares": 929,
+  "pares_secundarios": 19,
+  "por_amenaza": {
+    "deslizamiento": {
+      "cobertura": {
+        "inmuebles": 348,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 348,
+        "inmuebles_pendientes_informacion": 21,
+        "inmuebles_pendientes_revision": 315,
+        "inmuebles_seleccionados": 0,
+        "personas": 1692,
+        "personas_conocidas": 1692
+      },
+      "costos_preventivos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 271,
+        "lineas_no_aplicables": 0,
+        "lineas_pendientes": 247,
+        "subtotal_conocido_cop": 11333000000
+      },
+      "medidas_candidatas": 518,
+      "pares": 348,
+      "riesgo": {
+        "alto": 8,
+        "bajo": 264,
+        "critico": 0,
+        "moderado": 62,
+        "no_evaluable": 14
+      }
+    },
+    "incendio_forestal": {
+      "cobertura": {
+        "inmuebles": 90,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 90,
+        "inmuebles_pendientes_informacion": 2,
+        "inmuebles_pendientes_revision": 90,
+        "inmuebles_seleccionados": 0,
+        "personas": 430,
+        "personas_conocidas": 430
+      },
+      "costos_preventivos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 54,
+        "lineas_no_aplicables": 0,
+        "lineas_pendientes": 100,
+        "subtotal_conocido_cop": 1512000000
+      },
+      "medidas_candidatas": 154,
+      "pares": 90,
+      "riesgo": {
+        "alto": 0,
+        "bajo": 77,
+        "critico": 0,
+        "moderado": 11,
+        "no_evaluable": 2
+      }
+    },
+    "inundacion": {
+      "cobertura": {
+        "inmuebles": 491,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 491,
+        "inmuebles_pendientes_informacion": 29,
+        "inmuebles_pendientes_revision": 472,
+        "inmuebles_seleccionados": 0,
+        "personas": 2558,
+        "personas_conocidas": 2558
+      },
+      "costos_preventivos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 411,
+        "lineas_no_aplicables": 0,
+        "lineas_pendientes": 169,
+        "subtotal_conocido_cop": 21780000000
+      },
+      "medidas_candidatas": 580,
+      "pares": 491,
+      "riesgo": {
+        "alto": 20,
+        "bajo": 322,
+        "critico": 0,
+        "moderado": 127,
+        "no_evaluable": 22
+      }
+    }
+  },
+  "por_categoria": {
+    "comunicar": 16,
+    "mitigar": 984,
+    "reubicar": 138,
+    "vigilar": 114
+  },
+  "por_zona": [
+    {
+      "cobertura": {
+        "inmuebles": 85,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 85,
+        "inmuebles_pendientes_informacion": 10,
+        "inmuebles_pendientes_revision": 81,
+        "inmuebles_seleccionados": 0,
+        "personas": 493,
+        "personas_conocidas": 493
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 158,
+        "lineas_no_aplicables": 1,
+        "lineas_pendientes": 39,
+        "subtotal_conocido_cop": 4027400000
+      },
+      "diagnostico": "85 inmuebles adscritos y 93 pares evaluados, con 8 pares secundarios y 8 discrepancias de adscripción.",
+      "discrepancias": 8,
+      "estado": "propuesto",
+      "id_zona": "ZI-05",
+      "inspecciones_requeridas": 84,
+      "inspecciones_urgentes": 3,
+      "justificacion": "85 inmuebles adscritos y 93 pares evaluados, con 8 pares secundarios y 8 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 1,
+      "pares": 93,
+      "pares_secundarios": 8,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 7,
+        "bajo": 57,
+        "critico": 0,
+        "moderado": 25,
+        "no_evaluable": 4
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 70,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 70,
+        "inmuebles_pendientes_informacion": 5,
+        "inmuebles_pendientes_revision": 63,
+        "inmuebles_seleccionados": 0,
+        "personas": 360,
+        "personas_conocidas": 360
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 127,
+        "lineas_no_aplicables": 6,
+        "lineas_pendientes": 51,
+        "subtotal_conocido_cop": 3177400000
+      },
+      "diagnostico": "70 inmuebles adscritos y 70 pares evaluados, con 0 pares secundarios y 18 discrepancias de adscripción.",
+      "discrepancias": 18,
+      "estado": "propuesto",
+      "id_zona": "ZD-01",
+      "inspecciones_requeridas": 64,
+      "inspecciones_urgentes": 4,
+      "justificacion": "70 inmuebles adscritos y 70 pares evaluados, con 0 pares secundarios y 18 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 2,
+      "pares": 70,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 6,
+        "bajo": 47,
+        "critico": 0,
+        "moderado": 12,
+        "no_evaluable": 5
+      },
+      "tipo_amenaza": "deslizamiento",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 60,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 60,
+        "inmuebles_pendientes_informacion": 1,
+        "inmuebles_pendientes_revision": 59,
+        "inmuebles_seleccionados": 0,
+        "personas": 284,
+        "personas_conocidas": 284
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 119,
+        "lineas_no_aplicables": 4,
+        "lineas_pendientes": 22,
+        "subtotal_conocido_cop": 3602600000
+      },
+      "diagnostico": "60 inmuebles adscritos y 60 pares evaluados, con 0 pares secundarios y 4 discrepancias de adscripción.",
+      "discrepancias": 4,
+      "estado": "propuesto",
+      "id_zona": "ZI-07",
+      "inspecciones_requeridas": 56,
+      "inspecciones_urgentes": 3,
+      "justificacion": "60 inmuebles adscritos y 60 pares evaluados, con 0 pares secundarios y 4 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 3,
+      "pares": 60,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 4,
+        "bajo": 41,
+        "critico": 0,
+        "moderado": 13,
+        "no_evaluable": 2
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 45,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 45,
+        "inmuebles_pendientes_informacion": 2,
+        "inmuebles_pendientes_revision": 40,
+        "inmuebles_seleccionados": 0,
+        "personas": 191,
+        "personas_conocidas": 191
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 69,
+        "lineas_no_aplicables": 5,
+        "lineas_pendientes": 36,
+        "subtotal_conocido_cop": 1254000000
+      },
+      "diagnostico": "45 inmuebles adscritos y 45 pares evaluados, con 0 pares secundarios y 11 discrepancias de adscripción.",
+      "discrepancias": 11,
+      "estado": "propuesto",
+      "id_zona": "ZD-05",
+      "inspecciones_requeridas": 40,
+      "inspecciones_urgentes": 3,
+      "justificacion": "45 inmuebles adscritos y 45 pares evaluados, con 0 pares secundarios y 11 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 4,
+      "pares": 45,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 1,
+        "bajo": 39,
+        "critico": 0,
+        "moderado": 3,
+        "no_evaluable": 2
+      },
+      "tipo_amenaza": "deslizamiento",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 95,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 95,
+        "inmuebles_pendientes_informacion": 4,
+        "inmuebles_pendientes_revision": 90,
+        "inmuebles_seleccionados": 0,
+        "personas": 497,
+        "personas_conocidas": 497
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 171,
+        "lineas_no_aplicables": 8,
+        "lineas_pendientes": 32,
+        "subtotal_conocido_cop": 4629450000
+      },
+      "diagnostico": "95 inmuebles adscritos y 95 pares evaluados, con 0 pares secundarios y 9 discrepancias de adscripción.",
+      "discrepancias": 9,
+      "estado": "propuesto",
+      "id_zona": "ZI-01",
+      "inspecciones_requeridas": 87,
+      "inspecciones_urgentes": 3,
+      "justificacion": "95 inmuebles adscritos y 95 pares evaluados, con 0 pares secundarios y 9 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 5,
+      "pares": 95,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 5,
+        "bajo": 60,
+        "critico": 0,
+        "moderado": 26,
+        "no_evaluable": 4
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 90,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 90,
+        "inmuebles_pendientes_informacion": 2,
+        "inmuebles_pendientes_revision": 89,
+        "inmuebles_seleccionados": 0,
+        "personas": 462,
+        "personas_conocidas": 462
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 144,
+        "lineas_no_aplicables": 11,
+        "lineas_pendientes": 30,
+        "subtotal_conocido_cop": 3024650000
+      },
+      "diagnostico": "90 inmuebles adscritos y 90 pares evaluados, con 0 pares secundarios y 5 discrepancias de adscripción.",
+      "discrepancias": 5,
+      "estado": "propuesto",
+      "id_zona": "ZI-04",
+      "inspecciones_requeridas": 79,
+      "inspecciones_urgentes": 2,
+      "justificacion": "90 inmuebles adscritos y 90 pares evaluados, con 0 pares secundarios y 5 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 6,
+      "pares": 90,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 2,
+        "bajo": 65,
+        "critico": 0,
+        "moderado": 21,
+        "no_evaluable": 2
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 70,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 70,
+        "inmuebles_pendientes_informacion": 13,
+        "inmuebles_pendientes_revision": 61,
+        "inmuebles_seleccionados": 0,
+        "personas": 370,
+        "personas_conocidas": 370
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 122,
+        "lineas_no_aplicables": 3,
+        "lineas_pendientes": 51,
+        "subtotal_conocido_cop": 2419450000
+      },
+      "diagnostico": "70 inmuebles adscritos y 81 pares evaluados, con 11 pares secundarios y 19 discrepancias de adscripción.",
+      "discrepancias": 19,
+      "estado": "propuesto",
+      "id_zona": "ZD-04",
+      "inspecciones_requeridas": 67,
+      "inspecciones_urgentes": 4,
+      "justificacion": "70 inmuebles adscritos y 81 pares evaluados, con 11 pares secundarios y 19 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 7,
+      "pares": 81,
+      "pares_secundarios": 11,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 1,
+        "bajo": 60,
+        "critico": 0,
+        "moderado": 18,
+        "no_evaluable": 2
+      },
+      "tipo_amenaza": "deslizamiento",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 45,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 45,
+        "inmuebles_pendientes_informacion": 5,
+        "inmuebles_pendientes_revision": 42,
+        "inmuebles_seleccionados": 0,
+        "personas": 243,
+        "personas_conocidas": 243
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 71,
+        "lineas_no_aplicables": 6,
+        "lineas_pendientes": 18,
+        "subtotal_conocido_cop": 1658650000
+      },
+      "diagnostico": "45 inmuebles adscritos y 45 pares evaluados, con 0 pares secundarios y 5 discrepancias de adscripción.",
+      "discrepancias": 5,
+      "estado": "propuesto",
+      "id_zona": "ZI-06",
+      "inspecciones_requeridas": 39,
+      "inspecciones_urgentes": 1,
+      "justificacion": "45 inmuebles adscritos y 45 pares evaluados, con 0 pares secundarios y 5 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 8,
+      "pares": 45,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 1,
+        "bajo": 27,
+        "critico": 0,
+        "moderado": 11,
+        "no_evaluable": 6
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 55,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 55,
+        "inmuebles_pendientes_informacion": 2,
+        "inmuebles_pendientes_revision": 54,
+        "inmuebles_seleccionados": 0,
+        "personas": 254,
+        "personas_conocidas": 254
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 93,
+        "lineas_no_aplicables": 4,
+        "lineas_pendientes": 14,
+        "subtotal_conocido_cop": 2263850000
+      },
+      "diagnostico": "55 inmuebles adscritos y 55 pares evaluados, con 0 pares secundarios y 4 discrepancias de adscripción.",
+      "discrepancias": 4,
+      "estado": "propuesto",
+      "id_zona": "ZI-02",
+      "inspecciones_requeridas": 51,
+      "inspecciones_urgentes": 2,
+      "justificacion": "55 inmuebles adscritos y 55 pares evaluados, con 0 pares secundarios y 4 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 9,
+      "pares": 55,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 1,
+        "bajo": 37,
+        "critico": 0,
+        "moderado": 13,
+        "no_evaluable": 4
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 50,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 50,
+        "inmuebles_pendientes_informacion": 1,
+        "inmuebles_pendientes_revision": 50,
+        "inmuebles_seleccionados": 0,
+        "personas": 265,
+        "personas_conocidas": 265
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 83,
+        "lineas_no_aplicables": 10,
+        "lineas_pendientes": 20,
+        "subtotal_conocido_cop": 2395000000
+      },
+      "diagnostico": "50 inmuebles adscritos y 50 pares evaluados, con 0 pares secundarios y 2 discrepancias de adscripción.",
+      "discrepancias": 2,
+      "estado": "propuesto",
+      "id_zona": "ZI-03",
+      "inspecciones_requeridas": 40,
+      "inspecciones_urgentes": 2,
+      "justificacion": "50 inmuebles adscritos y 50 pares evaluados, con 0 pares secundarios y 2 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 10,
+      "pares": 50,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 0,
+        "bajo": 32,
+        "critico": 0,
+        "moderado": 17,
+        "no_evaluable": 1
+      },
+      "tipo_amenaza": "inundacion",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 75,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 75,
+        "inmuebles_pendientes_informacion": 4,
+        "inmuebles_pendientes_revision": 66,
+        "inmuebles_seleccionados": 0,
+        "personas": 342,
+        "personas_conocidas": 342
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 132,
+        "lineas_no_aplicables": 0,
+        "lineas_pendientes": 51,
+        "subtotal_conocido_cop": 2157250000
+      },
+      "diagnostico": "75 inmuebles adscritos y 75 pares evaluados, con 0 pares secundarios y 28 discrepancias de adscripción.",
+      "discrepancias": 28,
+      "estado": "propuesto",
+      "id_zona": "ZD-02",
+      "inspecciones_requeridas": 75,
+      "inspecciones_urgentes": 5,
+      "justificacion": "75 inmuebles adscritos y 75 pares evaluados, con 0 pares secundarios y 28 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 11,
+      "pares": 75,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 0,
+        "bajo": 58,
+        "critico": 0,
+        "moderado": 13,
+        "no_evaluable": 4
+      },
+      "tipo_amenaza": "deslizamiento",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 80,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 80,
+        "inmuebles_pendientes_informacion": 0,
+        "inmuebles_pendientes_revision": 77,
+        "inmuebles_seleccionados": 0,
+        "personas": 369,
+        "personas_conocidas": 369
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 142,
+        "lineas_no_aplicables": 3,
+        "lineas_pendientes": 49,
+        "subtotal_conocido_cop": 2488950000
+      },
+      "diagnostico": "80 inmuebles adscritos y 80 pares evaluados, con 0 pares secundarios y 19 discrepancias de adscripción.",
+      "discrepancias": 19,
+      "estado": "propuesto",
+      "id_zona": "ZD-03",
+      "inspecciones_requeridas": 77,
+      "inspecciones_urgentes": 5,
+      "justificacion": "80 inmuebles adscritos y 80 pares evaluados, con 0 pares secundarios y 19 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 12,
+      "pares": 80,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 0,
+        "bajo": 63,
+        "critico": 0,
+        "moderado": 17,
+        "no_evaluable": 0
+      },
+      "tipo_amenaza": "deslizamiento",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 50,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 50,
+        "inmuebles_pendientes_informacion": 2,
+        "inmuebles_pendientes_revision": 50,
+        "inmuebles_seleccionados": 0,
+        "personas": 231,
+        "personas_conocidas": 231
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 78,
+        "lineas_no_aplicables": 2,
+        "lineas_pendientes": 56,
+        "subtotal_conocido_cop": 856800000
+      },
+      "diagnostico": "50 inmuebles adscritos y 50 pares evaluados, con 0 pares secundarios y 9 discrepancias de adscripción.",
+      "discrepancias": 9,
+      "estado": "propuesto",
+      "id_zona": "ZF-01",
+      "inspecciones_requeridas": 48,
+      "inspecciones_urgentes": 1,
+      "justificacion": "50 inmuebles adscritos y 50 pares evaluados, con 0 pares secundarios y 9 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 13,
+      "pares": 50,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 0,
+        "bajo": 41,
+        "critico": 0,
+        "moderado": 7,
+        "no_evaluable": 2
+      },
+      "tipo_amenaza": "incendio_forestal",
+      "version": "1.0.0"
+    },
+    {
+      "cobertura": {
+        "inmuebles": 40,
+        "inmuebles_con_poblacion_desconocida": 0,
+        "inmuebles_elegibles": 40,
+        "inmuebles_pendientes_informacion": 0,
+        "inmuebles_pendientes_revision": 40,
+        "inmuebles_seleccionados": 0,
+        "personas": 199,
+        "personas_conocidas": 199
+      },
+      "costos": {
+        "costo_total_cop": null,
+        "estado": "parcialmente_conocido",
+        "lineas_conocidas": 60,
+        "lineas_no_aplicables": 4,
+        "lineas_pendientes": 44,
+        "subtotal_conocido_cop": 684600000
+      },
+      "diagnostico": "40 inmuebles adscritos y 40 pares evaluados, con 0 pares secundarios y 12 discrepancias de adscripción.",
+      "discrepancias": 12,
+      "estado": "propuesto",
+      "id_zona": "ZF-02",
+      "inspecciones_requeridas": 36,
+      "inspecciones_urgentes": 1,
+      "justificacion": "40 inmuebles adscritos y 40 pares evaluados, con 0 pares secundarios y 12 discrepancias de adscripción. Orden según la primera candidata del ranking preventivo.",
+      "orden": 14,
+      "pares": 40,
+      "pares_secundarios": 0,
+      "restricciones": [
+        "Conservar adscripción declarada y verificar discrepancias en campo."
+      ],
+      "riesgo": {
+        "alto": 0,
+        "bajo": 36,
+        "critico": 0,
+        "moderado": 4,
+        "no_evaluable": 0
+      },
+      "tipo_amenaza": "incendio_forestal",
+      "version": "1.0.0"
+    }
+  ],
+  "reduccion_porcentual_criticos": {
+    "estado": "no_aplicable",
+    "valor": null
+  },
+  "riesgo": {
+    "alto": 28,
+    "bajo": 663,
+    "critico": 0,
+    "moderado": 200,
+    "no_evaluable": 38
+  },
+  "universo": {
+    "inmuebles": 910,
+    "inmuebles_con_poblacion_desconocida": 0,
+    "personas": 4560,
+    "personas_conocidas": 4560
+  },
+  "version_plan": "1.0.0",
+  "zonas_con_plan": 14
+}

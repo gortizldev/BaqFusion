@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "id_zona": "SINT-Z1",
+      "tipo_amenaza": "inundacion",
+      "inmuebles": 2,
+      "personas": null,
+      "inmuebles_por_estado": {
+        "bajo": 0,
+        "moderado": 0,
+        "alto": 0,
+        "critico": 1,
+        "pendiente": 1,
+        "no_evaluable": 0
+      },
+      "menores_5_en_critico": null,
+      "adultos_mayores_en_critico": null,
+      "personas_discapacidad_en_critico": null
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 1
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}

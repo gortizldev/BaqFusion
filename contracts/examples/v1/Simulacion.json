@@ -1,0 +1,39 @@
+{
+  "escenario_hipotetico": true,
+  "solicitud": {
+    "id_plan": "SINT-P1",
+    "ids_intervencion": [
+      "SINT-M1"
+    ],
+    "version_configuracion": "fixture"
+  },
+  "supuestos": [
+    "Costo y efecto ficticios."
+  ],
+  "cambios": [
+    {
+      "id_inmueble": "SINT-I2",
+      "tipo_amenaza": "inundacion",
+      "puntaje_antes": 84,
+      "puntaje_despues": 66,
+      "nivel_antes": "critico",
+      "nivel_despues": "alto"
+    }
+  ],
+  "inmuebles_bajan_nivel": 1,
+  "personas_bajan_nivel": null,
+  "inmuebles_criticos_antes": 1,
+  "inmuebles_criticos_despues": 0,
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}
