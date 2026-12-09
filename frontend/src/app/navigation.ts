@@ -82,7 +82,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Comparación antes y después de escenarios hipotéticos por inmueble y zona.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'SlidersHorizontal',
     allowedRoles: ['funcionario'],
     roadmapTask: 'UI-003',

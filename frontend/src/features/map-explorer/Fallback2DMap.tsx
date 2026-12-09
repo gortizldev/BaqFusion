@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Compass, Layers, MapPin } from 'lucide-react';
 import type {
   CauceFeatureProperties,
@@ -30,6 +30,8 @@ interface Fallback2DMapProps {
   layers: Record<TerritorialLayerId, boolean>;
   vizMode: MapVisualizationMode;
   selectedEntity: SelectedMapEntity;
+  highlightedZoneId?: string;
+  comparisonBounds?: [[number, number], [number, number]];
   onSelectEntity: (entity: SelectedMapEntity) => void;
   fallbackReason?: string | null;
   onRestoreWebGL?: () => void;
@@ -70,6 +72,8 @@ export function Fallback2DMap({
   layers,
   vizMode,
   selectedEntity,
+  highlightedZoneId,
+  comparisonBounds,
   onSelectEntity,
   fallbackReason,
   onRestoreWebGL,
@@ -101,6 +105,22 @@ export function Fallback2DMap({
     return propertiesGeoJSON.features;
   }, [role, layers.inmuebles, layers.inspecciones_pendientes, propertiesGeoJSON]);
 
+  useEffect(() => {
+    if (vizMode === 'comparacion') setHoveredLabel(null);
+  }, [vizMode, visibleZones, visibleProperties]);
+
+  const selectedZone = highlightedZoneId ?? (selectedEntity?.kind === 'zona' ? selectedEntity.id : undefined);
+  let viewBox = `0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`;
+  if (comparisonBounds) {
+    const [[west, south], [east, north]] = comparisonBounds;
+    const [left, top] = projectCoord([west, north]);
+    const [right, bottom] = projectCoord([east, south]);
+    const width = Math.max(right - left, 1);
+    const height = Math.max(bottom - top, 1);
+    const padding = Math.max(width, height) * 0.12;
+    viewBox = `${left - padding} ${top - padding} ${width + 2 * padding} ${height + 2 * padding}`;
+  }
+
   return (
     <div
       data-testid="fallback-2d-map"
@@ -116,7 +136,7 @@ export function Fallback2DMap({
           }}
         >
           <svg
-            viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+            viewBox={viewBox}
             role="img"
             aria-label="Mapa territorial interactivo 2D de respaldo (EPSG:4326)"
             className="h-full max-h-full w-full rounded-lg border border-border bg-[#eef3f5] shadow-inner dark:bg-[#0c1620]"
@@ -151,14 +171,14 @@ export function Fallback2DMap({
             {visibleZones.map((zone) => {
               const p = zone.properties;
               const threatMeta = NIVEL_AMENAZA_META[p.nivel_amenaza];
-              const isSelected =
-                selectedEntity?.kind === 'zona' && selectedEntity.id === p.id_zona;
+              const boundaryOnly = 'comparison_boundary_only' in p && p.comparison_boundary_only === true;
+              const isSelected = selectedZone === p.id_zona;
               const [cx, cy] = projectCoord(
                 getPolygonCentroid(zone.geometry.coordinates),
               );
 
               return (
-                <g key={p.id_zona}>
+                <g key={zone.id ?? p.id_zona}>
                   <polygon
                     points={polygonToSvgPoints(zone.geometry.coordinates)}
                     fill={
@@ -166,7 +186,7 @@ export function Fallback2DMap({
                         ? AMENAZA_CONTRACT_META[p.tipo_amenaza].colorHex
                         : threatMeta.fillHex
                     }
-                    fillOpacity={isSelected ? 0.36 : 0.18}
+                    fillOpacity={boundaryOnly ? 0 : isSelected ? 0.36 : 0.18}
                     stroke={isSelected ? '#0f4c5c' : threatMeta.strokeHex}
                     strokeWidth={isSelected ? 3 : 1.5}
                     strokeDasharray={p.nivel_amenaza === 'alta' ? undefined : '5 3'}
@@ -174,7 +194,7 @@ export function Fallback2DMap({
                     onClick={() => onSelectEntity({ kind: 'zona', id: p.id_zona })}
                     onMouseEnter={() =>
                       setHoveredLabel(
-                        `${p.nombre_zona} · ${AMENAZA_CONTRACT_META[p.tipo_amenaza].shortLabel} (${threatMeta.label})`,
+                        boundaryOnly ? p.nombre_zona : `${p.nombre_zona} · ${AMENAZA_CONTRACT_META[p.tipo_amenaza].shortLabel} (${threatMeta.label})`,
                       )
                     }
                     onMouseLeave={() => setHoveredLabel(null)}
@@ -220,10 +240,10 @@ export function Fallback2DMap({
                   key={p.id_inmueble}
                   cx={x}
                   cy={y}
-                  r={isSelected ? 6.5 : 3.2}
+                  r={isSelected ? 6.5 : p.comparison_changed ? 5.2 : 3.2}
                   fill={p.color_hex}
                   stroke={isSelected ? '#ffffff' : '#0f172a'}
-                  strokeWidth={isSelected ? 2 : 0.6}
+                  strokeWidth={isSelected ? 2 : p.comparison_changed ? 1.8 : 0.6}
                   opacity={0.92}
                   className="cursor-pointer"
                   onClick={() =>
@@ -334,12 +354,10 @@ export function Fallback2DMap({
           Zonas ({visibleZones.length}):
         </span>
         {visibleZones.map((zone) => {
-          const isSelected =
-            selectedEntity?.kind === 'zona' &&
-            selectedEntity.id === zone.properties.id_zona;
+          const isSelected = selectedZone === zone.properties.id_zona;
           return (
             <button
-              key={zone.properties.id_zona}
+              key={zone.id ?? zone.properties.id_zona}
               type="button"
               onClick={() =>
                 onSelectEntity({ kind: 'zona', id: zone.properties.id_zona })
