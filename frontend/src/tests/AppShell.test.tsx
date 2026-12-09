@@ -78,10 +78,12 @@ describe('AppShell y navegación principal', () => {
     renderAtRoute('/panorama');
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
-    await user.click(within(nav).getByRole('link', { name: /mapa de riesgos/i }));
+    await user.click(
+      within(nav).getByRole('link', { name: /^simulador$/i }),
+    );
 
     expect(screen.getByText(/pendiente de implementación/i)).toBeInTheDocument();
-    expect(screen.getByText(/tarea ui-002/i)).toBeInTheDocument();
+    expect(screen.getByText(/tarea ui-003/i)).toBeInTheDocument();
   });
 
   it('oculta módulos internos en vista de consulta pública y protege rutas restringidas', async () => {

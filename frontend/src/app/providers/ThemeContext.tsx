@@ -23,7 +23,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return 'light';
+    return 'dark';
   }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
@@ -47,7 +47,7 @@ function readInitialTheme(defaultTheme?: ThemePreference): ThemePreference {
   } catch {
     // Ignora restricciones de almacenamiento local
   }
-  return 'system';
+  return 'dark';
 }
 
 interface ThemeProviderProps {

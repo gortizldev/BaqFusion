@@ -115,7 +115,7 @@ describe('OverviewPage (/panorama) y PublicLookupPage', () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/no incluye nombres, números telefónicos, direcciones exactas/i),
+      screen.getByText(/datos visibles son sintéticos: no representan riesgo real en barranquilla/i),
     ).toBeInTheDocument();
   });
 });

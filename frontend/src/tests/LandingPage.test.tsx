@@ -28,7 +28,7 @@ describe('LandingPage (/)', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /inteligencia territorial para prevenir, proteger y transformar\./i,
+        name: /inteligencia territorial, en una sola lectura\./i,
       }),
     ).toBeInTheDocument();
 
@@ -48,7 +48,7 @@ describe('LandingPage (/)', () => {
     renderLanding('/');
 
     await user.click(
-      screen.getByRole('link', { name: /explorar panorama territorial/i }),
+      screen.getByRole('link', { name: /abrir centro de análisis/i }),
     );
     expect(
       screen.getByRole('heading', { name: /^panorama territorial$/i }),

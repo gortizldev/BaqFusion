@@ -25,14 +25,14 @@ export const NAV_MODULES: NavModuleItem[] = [
     path: '/mapa-riesgos',
     label: 'Mapa de riesgos',
     shortDescription:
-      'Polígonos, cauces e inmuebles por nivel de riesgo con filtros territoriales.',
+      'Explorador territorial 2D/3D con zonas, cauces e inmuebles según rol autorizado.',
     group: 'panorama',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Map',
     allowedRoles: ['funcionario', 'publico'],
     roadmapTask: 'UI-002',
     plannedCapabilities: [
-      'Visualización interactiva con Leaflet y capas alternativas sin dependencia obligatoria de teselas externas.',
+      'Visualización interactiva 2D/3D con MapLibre GL JS y capas alternativas sin conexión.',
       'Capas de amenaza (inundaciones, deslizamientos e incendios vegetales), cauces y zonas priorizadas.',
       'Sincronización bidireccional entre mapa y listado de prioridad.',
     ],

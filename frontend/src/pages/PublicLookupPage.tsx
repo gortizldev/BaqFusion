@@ -34,8 +34,10 @@ export function PublicLookupPage() {
             <p className="text-sm text-muted-foreground">
               Esta vista muestra exclusivamente resúmenes territoriales agregados.{' '}
               <strong className="text-foreground">
-                No incluye nombres, números telefónicos, direcciones exactas ni
-                información individual de hogares.
+                Los datos visibles son sintéticos: no representan riesgo real en
+                Barranquilla ni deben usarse para tomar decisiones. No incluye nombres,
+                números telefónicos, direcciones exactas ni información individual de
+                hogares; la API todavía no está conectada.
               </strong>
             </p>
           </div>

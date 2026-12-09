@@ -121,8 +121,7 @@ export function LandingPage() {
         Saltar al contenido principal
       </a>
 
-      {/* Header público adaptado de @efferd/hero-1 */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface-ink/90 backdrop-blur-md">
         <nav
           aria-label="Navegación pública"
           className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
@@ -158,49 +157,34 @@ export function LandingPage() {
       </header>
 
       <main id="landing-main" tabIndex={-1}>
-        {/* Hero adaptado de @efferd/hero-1 */}
-        <section className="relative overflow-hidden border-b border-border">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_65%_at_50%_0%,rgba(20,125,146,0.14),transparent)] dark:bg-[radial-gradient(55%_65%_at_50%_0%,rgba(42,163,188,0.18),transparent)]"
-          />
-
-          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-16 text-center sm:px-6 md:py-24">
-            <div className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs shadow-xs">
-              <span className="font-semibold text-primary dark:text-petrol-300">
-                Prototipo Territorio Previene
-              </span>
-              <span className="h-3.5 w-px bg-border" aria-hidden="true" />
-              <span className="text-muted-foreground">
-                Base auditada DATA-002 · Muestra sintética
-              </span>
+        <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-12">
+          <div className="dashboard-hero topographic-field mx-auto grid min-h-[420px] max-w-7xl items-center gap-6 p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:p-14">
+            <div className="relative z-10 max-w-2xl">
+              <div className="eyebrow inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-brand-coral" />BAQ FUSION 3.0 <span className="text-border">/</span> PLATAFORMA TERRITORIAL</div>
+              <h1 className="mt-5 text-balance text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-5xl lg:text-[56px]">
+                Inteligencia territorial, en una sola lectura.
+              </h1>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Explora capas territoriales, calidad de datos y contexto multiamenaza desde un espacio de trabajo común. Los registros de esta demostración son sintéticos.
+              </p>
+              <div className="mt-7 flex flex-col gap-2 sm:flex-row">
+                <Button asChild size="lg" variant="primary" className="rounded-md">
+                  <Link to="/panorama"><Compass className="h-4 w-4" aria-hidden="true" />Abrir centro de análisis<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-md"><Link to="/consulta-publica"><Users className="h-4 w-4" aria-hidden="true" />Vista pública</Link></Button>
+              </div>
+              <p className="mt-5 font-mono text-[10px] text-muted-foreground">DATA-002 · UI DEMO · API-001 NO CONECTADA</p>
             </div>
-
-            <h1 className="max-w-4xl text-balance text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Inteligencia territorial para prevenir, proteger y transformar.
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Una plataforma que integra datos, inteligencia artificial y análisis
-              territorial para comprender el riesgo, priorizar intervenciones y
-              proteger comunidades.
-            </p>
-
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" variant="primary" className="rounded-full">
-                <Link to="/panorama">
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  Explorar panorama territorial
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-
-              <Button asChild size="lg" variant="outline" className="rounded-full">
-                <Link to="/consulta-publica">
-                  <Users className="h-4 w-4" aria-hidden="true" />
-                  Consultar información pública
-                </Link>
-              </Button>
+            <div className="relative z-10 hidden min-h-[280px] items-center justify-center lg:flex" aria-hidden="true">
+              <svg viewBox="0 0 460 340" className="w-full max-w-[460px]">
+                <defs><radialGradient id="territory-glow"><stop stopColor="#ff6363" stopOpacity=".22"/><stop offset="1" stopColor="#ff6363" stopOpacity="0"/></radialGradient></defs>
+                <circle cx="256" cy="170" r="150" fill="url(#territory-glow)" />
+                <g fill="none" stroke="rgb(255 255 255 / .12)"><ellipse cx="256" cy="170" rx="184" ry="82" transform="rotate(-27 256 170)"/><ellipse cx="256" cy="170" rx="155" ry="68" transform="rotate(-27 256 170)"/><ellipse cx="256" cy="170" rx="122" ry="53" transform="rotate(-27 256 170)"/></g>
+                <path d="M69 230 113 189l48 11 33-57 57 12 43-48 48 16 36-37 55 9-16 48 24 36-40 47-55-12-41 46-62-18-46 35-67-30-52 18z" fill="rgb(255 99 99 / .08)" stroke="rgb(255 99 99 / .56)" strokeWidth="1.5"/>
+                <path d="M63 106c54 18 72 8 111 42s66 2 100 37 61 20 106 59 58 19 48 44" fill="none" stroke="rgb(99 161 255 / .52)" strokeWidth="2" strokeDasharray="4 8"/>
+                <g fill="#ff7777" stroke="#111214" strokeWidth="5">{[[113,189],[194,143],[251,155],[294,107],[342,123],[381,86],[326,218],[264,200],[175,230]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i%3===0?5:3}/>)}</g>
+                <text x="326" y="290" fill="rgb(255 255 255 / .45)" fontFamily="monospace" fontSize="9">VIEW / TERRITORIAL SIGNAL</text>
+              </svg>
             </div>
           </div>
         </section>
@@ -208,7 +192,7 @@ export function LandingPage() {
         {/* Tres amenazas */}
         <section
           aria-labelledby="threats-heading"
-          className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+          className="mx-auto max-w-7xl px-4 py-12 sm:px-6"
         >
           <div className="mb-8 max-w-2xl space-y-2">
             <Badge variant="petrol">Enfoque multiamenaza</Badge>
@@ -250,7 +234,7 @@ export function LandingPage() {
         {/* Ciclo de prevención */}
         <section
           aria-labelledby="cycle-heading"
-          className="border-y border-border bg-secondary/40"
+          className="border-y border-border bg-surface-ink/60"
         >
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <div className="mb-8 max-w-2xl space-y-2">
