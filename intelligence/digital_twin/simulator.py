@@ -38,6 +38,12 @@ class DigitalTwin:
                         or measure["componente"] != effect.componente):
                     raise ValueError(f"Efecto fuera del componente autorizado por PLAN-001: {code}.")
 
+    def effect_for(self, code: str, profile: str) -> Effect | None:
+        return RELOCATION if code == "reubicacion" else self.profiles[profile].get(code)
+
+    def target_threats(self, code: str, identifier: str, threat: str) -> tuple[str, ...]:
+        return tuple(self.threats_by_property[identifier]) if code == "reubicacion" else (threat,)
+
     def simular(self, plan: str | tuple[str, ...], medidas: tuple[str, ...],
                 contexto: ScenarioContext) -> Scenario:
         if (contexto.snapshot != self.provider.snapshot or contexto.perfil not in self.profiles
@@ -51,17 +57,15 @@ class DigitalTwin:
                                    or costs["subtotal_conocido_cop"] > budget or costs["lineas_pendientes"]):
             raise ValueError("El escenario no acredita el cumplimiento del presupuesto.")
 
-        rules = self.profiles[contexto.perfil]
         actions = defaultdict(dict)
         targeted = defaultdict(set)
         covered = set()
         movements = {}
         for row in selected:
             code, key, threat = (row[field] for field in ("id_medida", "id_intervencion", "tipo_amenaza"))
-            effect = RELOCATION if code == "reubicacion" else rules.get(code)
+            effect = self.effect_for(code, contexto.perfil)
             for identifier in row["inmuebles_objetivo"]:
                 covered.add(identifier)
-                threats = (threat,)
                 if code == "reubicacion":
                     if not contexto.reubicacion_realizada_hipoteticamente:
                         raise ValueError("La reubicación requiere un supuesto explícito de traslado y retiro de exposición.")
@@ -75,8 +79,7 @@ class DigitalTwin:
                                                      estado_destino="desconocido", riesgo_destino=None,
                                                      intervenciones=[])
                     movements[identifier]["intervenciones"].append(key)
-                    threats = self.threats_by_property[identifier]
-                for affected_threat in threats:
+                for affected_threat in self.target_threats(code, identifier, threat):
                     pair = identifier, affected_threat
                     targeted[pair].add(key)
                     if effect is None:
@@ -152,8 +155,7 @@ class DigitalTwin:
                 "estado", "costo", "dependencias", "compatible_con", "incompatible_con", "restricciones",
                 "revision_profesional", "informacion_para_ejecucion", "inmuebles_objetivo",
             )} for row in selected],
-            supuestos={row["id_medida"]: asdict(RELOCATION if row["id_medida"] == "reubicacion"
-                                                 else rules[row["id_medida"]])
-                       for row in selected if row["id_medida"] == "reubicacion" or row["id_medida"] in rules},
+            supuestos={row["id_medida"]: asdict(effect)
+                       for row in selected if (effect := self.effect_for(row["id_medida"], contexto.perfil)) is not None},
         )
         return Scenario(metadata, rows, indicators, list(movements.values()))
