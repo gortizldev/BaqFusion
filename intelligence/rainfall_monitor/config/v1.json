@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "inicio": "2026-09-01T00:00",
+  "fin": "2026-09-30T23:00",
+  "zona_horaria": null,
+  "unidad_observacion": "mm",
+  "duracion_minutos": 60,
+  "ventanas_horas": [1, 3, 6, 12, 24],
+  "unidad_umbral": "mm/h",
+  "ventana_umbral_horas": 1
+}
