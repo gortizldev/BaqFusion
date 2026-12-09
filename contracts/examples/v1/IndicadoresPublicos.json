@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id_zona": "SINT-Z1",
+      "tipo_amenaza": "inundacion",
+      "nombre_zona": "Zona sintética",
+      "localidad": "Localidad sintética",
+      "estado": "suprimido",
+      "inmuebles": null,
+      "personas": null,
+      "inmuebles_por_estado": {
+        "bajo": null,
+        "moderado": null,
+        "alto": null,
+        "critico": null,
+        "pendiente": null,
+        "no_evaluable": null
+      }
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 1
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09"
+  }
+}

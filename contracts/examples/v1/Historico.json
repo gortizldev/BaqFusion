@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id_zona": "SINT-Z1",
+      "tipo_amenaza": "inundacion",
+      "id_evento": "SINT-E1",
+      "tipo_evento": "Inundación",
+      "fecha": "2026-01-01",
+      "barrio": null,
+      "lluvia_mm_24h": null,
+      "viviendas_afectadas": 2,
+      "viviendas_destruidas": 0,
+      "personas_afectadas": 3,
+      "personas_heridas": 0
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 1
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}

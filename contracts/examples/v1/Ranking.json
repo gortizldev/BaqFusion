@@ -1,0 +1,126 @@
+{
+  "items": [
+    {
+      "posicion": 1,
+      "evaluacion": {
+        "id_inmueble": "SINT-I2",
+        "tipo_amenaza": "inundacion",
+        "puntaje": 84,
+        "nivel": "critico",
+        "estado_evaluacion": "evaluable",
+        "componentes": {
+          "amenaza": 1,
+          "vulnerabilidad_fisica": 0.88,
+          "vulnerabilidad_social": 0.8,
+          "vulnerabilidad": 0.84,
+          "exposicion": 1
+        },
+        "factores": [
+          {
+            "codigo": "exp_demo",
+            "componente": "exposicion",
+            "descripcion": "Variable de ejemplo sintético.",
+            "estado": "disponible",
+            "valor_normalizado": 1,
+            "peso": 1,
+            "fuente": {
+              "conjunto": "fixture_sintetico_arch001",
+              "version": "1",
+              "fecha_corte": "2026-12-09"
+            }
+          }
+        ],
+        "prioridad_intervencion": "urgente",
+        "motivo_evaluacion": null,
+        "calidad": {
+          "estado_coordenadas": "normal",
+          "estado_estructural_datos": "completa",
+          "estado_social": "desconocido",
+          "estado_inspeccion": "vencida",
+          "estado_temporal": "sin_inconsistencia_detectada",
+          "estado_geoespacial": "sin_coincidencia",
+          "construccion_reciente": false,
+          "reciente_pendiente_inspeccion": false,
+          "motivos": [
+            "cruce_sin_coincidencia",
+            "inspección_vencida"
+          ],
+          "prioridad_inspeccion": "urgente"
+        },
+        "version_modelo": "fixture",
+        "version_configuracion": "fixture",
+        "fecha_evaluacion": "2026-12-09T12:00:00Z",
+        "procedencia": [
+          {
+            "conjunto": "fixture_sintetico_arch001",
+            "version": "1",
+            "fecha_corte": "2026-12-09"
+          }
+        ]
+      }
+    },
+    {
+      "posicion": null,
+      "evaluacion": {
+        "id_inmueble": "SINT-I1",
+        "tipo_amenaza": "inundacion",
+        "puntaje": null,
+        "nivel": null,
+        "estado_evaluacion": "pendiente",
+        "componentes": {
+          "amenaza": null,
+          "vulnerabilidad_fisica": null,
+          "vulnerabilidad_social": null,
+          "vulnerabilidad": null,
+          "exposicion": null
+        },
+        "factores": [],
+        "prioridad_intervencion": null,
+        "motivo_evaluacion": "Pendiente completar información estructural.",
+        "calidad": {
+          "estado_coordenadas": "normal",
+          "estado_estructural_datos": "incompleta",
+          "estado_social": "desconocido",
+          "estado_inspeccion": "sin_registro",
+          "estado_temporal": "sin_inconsistencia_detectada",
+          "estado_geoespacial": "sin_coincidencia",
+          "construccion_reciente": true,
+          "reciente_pendiente_inspeccion": true,
+          "motivos": [
+            "construcción_reciente_pendiente_de_inspección",
+            "estructura_sin_material_predominante",
+            "cruce_sin_coincidencia"
+          ],
+          "prioridad_inspeccion": "urgente"
+        },
+        "version_modelo": "fixture",
+        "version_configuracion": "fixture",
+        "fecha_evaluacion": null,
+        "procedencia": [
+          {
+            "conjunto": "fixture_sintetico_arch001",
+            "version": "1",
+            "fecha_corte": "2026-12-09"
+          }
+        ]
+      }
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 2
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}

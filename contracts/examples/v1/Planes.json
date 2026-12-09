@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id_zona": "SINT-Z1",
+      "tipo_amenaza": "inundacion",
+      "id_plan": "SINT-P1",
+      "orden": 1,
+      "justificacion": "Plan sintético de demostración.",
+      "intervenciones": [
+        {
+          "id_zona": "SINT-Z1",
+          "tipo_amenaza": "inundacion",
+          "id_intervencion": "SINT-M1",
+          "tipo": "mitigar",
+          "descripcion": "Medida hipotética de ejemplo.",
+          "justificacion": "Prioridad técnica ilustrativa.",
+          "inmuebles_objetivo": [
+            "SINT-I2"
+          ],
+          "personas_cubiertas": null,
+          "costo_estimado_cop": 1000000,
+          "incompatible_con": [],
+          "supuestos": [
+            "Costo y efecto ficticios."
+          ]
+        }
+      ],
+      "inmuebles_cubiertos": 1,
+      "personas_cubiertas": null,
+      "estado": "propuesto"
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "limite": 25,
+    "total": 1
+  },
+  "meta": {
+    "version_contrato": "1.0.0",
+    "datos_sinteticos": true,
+    "fecha_corte": "2026-12-09",
+    "fuentes": [
+      {
+        "conjunto": "fixture_sintetico_arch001",
+        "version": "1",
+        "fecha_corte": "2026-12-09"
+      }
+    ]
+  }
+}
