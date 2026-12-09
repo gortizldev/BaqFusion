@@ -1,0 +1,98 @@
+import type { ComponentProps } from 'react';
+import { render, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createInitialLayerVisibility } from '@/features/map-explorer/layersConfig';
+import { MapCanvas } from '@/features/map-explorer/MapCanvas';
+import type { GeoJsonFeatureCollection, GeoJsonPolygon } from '@/types/contracts';
+
+const { fakeMap, mapLoad } = vi.hoisted(() => ({
+  fakeMap: {
+    easeTo: vi.fn(),
+    getZoom: vi.fn(() => 12.15),
+  },
+  mapLoad: { current: null as null | (() => void) },
+}));
+
+vi.mock('react-map-gl/maplibre', async () => {
+  const React = await import('react');
+  const Map = React.forwardRef<unknown, Record<string, unknown>>((props, ref) => {
+    React.useImperativeHandle(ref, () => ({
+      getMap: () => fakeMap,
+      zoomIn: vi.fn(),
+      zoomOut: vi.fn(),
+    }));
+    React.useEffect(() => {
+      mapLoad.current = props.onLoad as (() => void) | undefined ?? null;
+    }, [props.onLoad]);
+    return React.createElement('div', { 'data-testid': 'mock-map' }, props.children as React.ReactNode);
+  });
+  return {
+    default: Map,
+    Layer: ({ children }: { children?: React.ReactNode }) => children ?? null,
+    Source: ({ children }: { children?: React.ReactNode }) => children ?? null,
+    Popup: () => null,
+  };
+});
+
+const emptyCollection = {
+  type: 'FeatureCollection',
+  features: [],
+  meta: {
+    version_contrato: '1.0.0',
+    datos_sinteticos: true,
+    fecha_corte: '2026-12-09',
+  },
+};
+
+const baseProps: ComponentProps<typeof MapCanvas> = {
+  role: 'funcionario',
+  isDark: false,
+  basemap: 'local',
+  dimension: '2d',
+  vizMode: 'riesgo',
+  layers: createInitialLayerVisibility(),
+  zones: emptyCollection as ComponentProps<typeof MapCanvas>['zones'],
+  propertiesGeoJSON: null,
+  analyticalColumnsGeoJSON: null,
+  cauces: emptyCollection as ComponentProps<typeof MapCanvas>['cauces'],
+  estaciones: emptyCollection as ComponentProps<typeof MapCanvas>['estaciones'],
+  selectedEntity: null,
+  onSelectEntity: vi.fn(),
+};
+
+describe('MapCanvas dimension transitions', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    fakeMap.easeTo.mockClear();
+    mapLoad.current = null;
+  });
+
+  it('applies 3D camera after load and returns the camera to 2D', async () => {
+    Object.defineProperty(window, 'WebGLRenderingContext', {
+      configurable: true,
+      value: function WebGLRenderingContext() {},
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as WebGLRenderingContext);
+
+    const { rerender } = render(<MapCanvas {...baseProps} />);
+    rerender(
+      <MapCanvas
+        {...baseProps}
+        dimension="3d"
+        analyticalColumnsGeoJSON={emptyCollection as GeoJsonFeatureCollection<GeoJsonPolygon, never>}
+      />,
+    );
+    // User can switch to 3D while the underlying map is still loading.
+    expect(fakeMap.easeTo).not.toHaveBeenCalled();
+    mapLoad.current?.();
+    await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({ pitch: 58, bearing: -18, zoom: 13.2 }),
+    ));
+
+    fakeMap.easeTo.mockClear();
+    rerender(<MapCanvas {...baseProps} />);
+    await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({ pitch: 0, bearing: 0 }),
+    ));
+  });
+});
