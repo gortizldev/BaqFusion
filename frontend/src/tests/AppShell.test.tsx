@@ -90,7 +90,11 @@ describe('AppShell y navegación principal', () => {
     const user = userEvent.setup();
     renderAtRoute('/inmuebles');
 
-    expect(screen.getByText(/tarea ui-002/i)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', {
+        name: /consulta de inmuebles y explicación de riesgo/i,
+      }),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /consulta pública/i }));
 

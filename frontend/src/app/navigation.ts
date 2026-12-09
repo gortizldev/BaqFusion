@@ -46,10 +46,10 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Ranking operativo de inmuebles vulnerables y explicación individual de factores.',
     group: 'panorama',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Building2',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-002',
+    roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Listado priorizado por localidad, barrio, zona y amenaza.',
       'Ficha explicativa individual: aporte de amenaza, vulnerabilidad física, vulnerabilidad social y exposición.',
