@@ -211,38 +211,39 @@ class Tool:
     description: str
     arguments: type[Input]
     run: Callable
+    permission: str
     nature: Nature = "resultado_sintetico"
     public: bool = False
 
     def allows(self, principal: Principal, name: str) -> bool:
-        return name in principal.permissions and (principal.role == "funcionario"
-                                                  or (principal.role == "ciudadano" and self.public))
+        return self.permission in principal.permissions and (principal.role == "funcionario"
+                                                             or (principal.role == "ciudadano" and self.public))
 
 
 REGISTRY = {
     "consultar_indicadores": Tool("Riesgo", "Distribución agregada por nivel de riesgo, zona y amenaza.", ZoneArgs,
-                                  indicators, public=True),
+                                  indicators, "territory:read", public=True),
     "consultar_zonas": Tool("Mapa de riesgos", "Zonas y niveles de amenaza. Una zona específica incluye una muestra de las evaluaciones de mayor puntaje.", ZoneArgs,
-                            zones, public=True),
+                            zones, "territory:read", public=True),
     "consultar_riesgo_inmueble": Tool("Riesgo", "Evaluación y factores normalizados de un inmueble por ID.",
-                                     RiskArgs, property_risk),
+                                     RiskArgs, property_risk, "risk:read"),
     "consultar_plan_prevencion": Tool("BAQ Planner", "Planes propuestos y primeras cinco candidatas por plan.",
-                                      ZoneArgs, plans),
+                                      ZoneArgs, plans, "plans:read"),
     "consultar_simulacion": Tool("BAQ Twin", "Ensaya medidas concretas de un plan. Usa identificadores consultados "
-                                "y una selección explícita del usuario.", SimulationArgs, simulate,
+                                "y una selección explícita del usuario.", SimulationArgs, simulate, "simulation:execute",
                                 "simulacion_hipotetica"),
     "consultar_optimizacion": Tool("BAQ Optimizer", "Ensaya una cartera con un plan consultado y el presupuesto "
-                                  "y objetivo indicados por el usuario.", OptimizationArgs, optimize,
+                                  "y objetivo indicados por el usuario.", OptimizationArgs, optimize, "optimization:execute",
                                   "simulacion_hipotetica"),
     "consultar_alertas": Tool("BAQ Monitor", "Consulta episodios de lluvia sintética por zona y fechas de septiembre "
-                              "de 2026.", AlertArgs, alerts, "replay_sintetico"),
+                              "de 2026.", AlertArgs, alerts, "monitoring:read", "replay_sintetico"),
     "consultar_eventos_historicos": Tool("BAQ TimeLens", "Consulta eventos e impactos de la muestra histórica.",
-                                        DateArgs, history),
+                                        DateArgs, history, "history:read"),
     "consultar_resultados_ml": Tool("BAQ Intelligence Lab", "Consulta métricas de validación, prueba y limitaciones "
-                                    "del experimento ML-001.", Input, ml_results, "experimento_ml"),
+                                    "del experimento ML-001.", Input, ml_results, "ml_lab:read", "experimento_ml"),
 }
-OFFICIAL_PERMISSIONS = frozenset(REGISTRY)
-CITIZEN_PERMISSIONS = frozenset(name for name, tool in REGISTRY.items() if tool.public)
+OFFICIAL_PERMISSIONS = frozenset(tool.permission for tool in REGISTRY.values())
+CITIZEN_PERMISSIONS = frozenset(tool.permission for tool in REGISTRY.values() if tool.public)
 
 
 def definitions(principal: Principal) -> list[dict]:

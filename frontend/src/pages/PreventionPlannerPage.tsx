@@ -20,9 +20,8 @@ import { usePreventionPlanner } from '@/features/prevention/usePreventionPlanner
 export function PreventionPlannerPage() {
   const {
     role,
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
     setTwinHandoff,
     setOptimizerHandoff,
   } = useAppContext();
@@ -33,13 +32,13 @@ export function PreventionPlannerPage() {
   const handleUnauthorized = useCallback(
     (message: string) => {
       setAuthError(message);
-      clearOfficialToken();
+      clearSession();
     },
-    [clearOfficialToken],
+    [clearSession],
   );
 
   const planner = usePreventionPlanner({
-    token: officialToken,
+    token: sessionUserId,
     enabled: isFuncionario,
     onUnauthorized: handleUnauthorized,
   });
@@ -120,7 +119,7 @@ export function PreventionPlannerPage() {
     );
   }
 
-  if (!officialToken) {
+  if (!sessionUserId) {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -128,13 +127,9 @@ export function PreventionPlannerPage() {
         </h1>
         <OfficialSessionGate
           moduleName="BAQ Planner"
-          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN) para consultar los planes PLAN-001, las 79 estrategias del catálogo, el mapa territorial y la previsualización real."
+          description="Inicia sesión con una cuenta que tenga permiso para consultar planes preventivos."
           loading={planner.loading}
           error={authError || planner.connectionError}
-          onConnect={(token) => {
-            setAuthError('');
-            setOfficialToken(token);
-          }}
         />
       </div>
     );
@@ -158,7 +153,7 @@ export function PreventionPlannerPage() {
           detail={planner.connectionError}
           onRetry={planner.reload}
         />
-        <Button type="button" variant="outline" onClick={clearOfficialToken}>
+        <Button type="button" variant="outline" onClick={clearSession}>
           Cambiar o limpiar credencial operativa
         </Button>
       </div>
@@ -192,7 +187,7 @@ export function PreventionPlannerPage() {
         filteredMeasures={planner.filteredMeasures}
         zonesCount={zonesCoveredCount}
         draftCount={planner.draftIndicators.totalElements}
-        onLogout={clearOfficialToken}
+        onLogout={clearSession}
       />
 
       <PlannerFiltersBar

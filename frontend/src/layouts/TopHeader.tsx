@@ -1,4 +1,4 @@
-import { Command, LogIn, Menu, Shield, Users, Activity } from 'lucide-react';
+import { Command, LogIn, LogOut, Menu, Activity } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getGroupForModule, getModuleByPath } from '@/app/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -12,13 +12,9 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { TooltipHint } from '@/components/ui/TooltipHint';
-import type { UserRole } from '@/types/domain';
-import { cn } from '@/utils/cn';
+import { useAppContext } from '@/app/providers/AppContext';
 
 interface TopHeaderProps {
-  role: UserRole;
-  onRoleChange: (role: UserRole) => void;
   isMobileOpen: boolean;
   onOpenMobile: () => void;
   onOpenCommand: () => void;
@@ -26,14 +22,13 @@ interface TopHeaderProps {
 }
 
 export function TopHeader({
-  role,
-  onRoleChange,
   isMobileOpen,
   onOpenMobile,
   onOpenCommand,
   onOpenDiagnostics,
 }: TopHeaderProps) {
   const location = useLocation();
+  const { session, logout } = useAppContext();
   const currentModule = getModuleByPath(location.pathname);
   const currentGroup = currentModule ? getGroupForModule(currentModule) : undefined;
 
@@ -96,59 +91,19 @@ export function TopHeader({
           <button type="button" onClick={onOpenDiagnostics} className="icon-button h-9 w-9" aria-label="Estado de la plataforma">
             <Activity className="h-4 w-4" aria-hidden="true" />
           </button>
-          <div
-            role="group"
-            aria-label="Selector visual de rol"
-            className="inline-flex items-center rounded-lg border border-border bg-secondary/70 p-0.5"
-          >
-            <button
-              type="button"
-              aria-pressed={role === 'funcionario'}
-              onClick={() => onRoleChange('funcionario')}
-              className={cn(
-                'inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                role === 'funcionario'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Funcionario</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={role === 'publico'}
-              onClick={() => onRoleChange('publico')}
-              className={cn(
-                'inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                role === 'publico'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Consulta pública</span>
-            </button>
-          </div>
-
-          <TooltipHint
-            label="Selector de rol"
-            content="Permite previsualizar la interfaz en modo Funcionario o Consulta pública agregada. La autorización definitiva se aplicará en el servidor (FastAPI en API-001)."
-          />
-
           <ThemeToggle compact className="hidden sm:inline-flex" />
-
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
-            <Link to="/acceso" aria-label="Acceso institucional">
-              <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Acceso</span>
+          {session ? <>
+            <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
+              <Link to="/perfil" aria-label="Mi perfil">{session.user.email}</Link>
+            </Button>
+            <Button type="button" variant="outline" size="sm" onClick={() => void logout().catch(() => undefined)} aria-label="Cerrar sesión">
+              <LogOut className="size-3.5" aria-hidden="true" /><span className="hidden sm:inline">Salir</span>
+            </Button>
+          </> : <Button asChild variant="outline" size="sm">
+            <Link to="/acceso" aria-label="Iniciar sesión">
+              <LogIn className="h-3.5 w-3.5" aria-hidden="true" /><span>Acceso</span>
             </Link>
-          </Button>
+          </Button>}
         </div>
       </div>
     </header>

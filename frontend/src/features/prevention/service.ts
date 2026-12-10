@@ -10,7 +10,7 @@ import type {
 } from '@/types/contracts';
 import type { RiesgosResponseDTO } from '@/types/dashboard';
 import type { InmueblesResponseDTO } from '@/types/properties';
-import { buildBearerHeaders } from '@/types/session';
+import { sessionHeaders } from '@/types/session';
 import type {
   EnrichedPlanMeasure,
   ExtendedStrategyPreview,
@@ -155,7 +155,7 @@ export async function loadPlannerBootstrap(
   token: string,
   signal: AbortSignal,
 ): Promise<PlannerBootstrapData> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const timeoutSignal = AbortSignal.any([signal, AbortSignal.timeout(20000)]);
 
   const [catalog, territory, plansResp, indicatorsResp] = await Promise.all([
@@ -227,7 +227,7 @@ export async function fetchScopedSummary(
   filters: Pick<PlannerFilters, 'amenaza' | 'localidad' | 'barrio' | 'id_zona' | 'nivelRiesgo'>,
   signal: AbortSignal,
 ) {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const timeoutSignal = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
   const query = buildTerritorialQueryParams(filters);
   const risksParams = new URLSearchParams(query.replace(/^\?/, ''));
@@ -258,7 +258,7 @@ export async function fetchScopedProperties(
   filters: Pick<PlannerFilters, 'amenaza' | 'localidad' | 'barrio' | 'id_zona'>,
   signal: AbortSignal,
 ): Promise<InmueblesResponseDTO> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const qs = buildTerritorialQueryParams(filters);
   const joiner = qs ? '&' : '?';
   return fetchJson<InmueblesResponseDTO>(`/inmuebles${qs}${joiner}limite=50`, {
@@ -273,7 +273,7 @@ export async function fetchPlannerPropertyDetail(
   signal: AbortSignal,
 ): Promise<FichaInmuebleDTO> {
   return fetchJson<FichaInmuebleDTO>(`/inmuebles/${encodeURIComponent(idInmueble)}`, {
-    headers: buildBearerHeaders(token),
+    headers: sessionHeaders(token),
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
   });
 }
@@ -285,7 +285,7 @@ export async function previewPlannerSelection(
 ): Promise<ExtendedStrategyPreview> {
   return fetchJson<ExtendedStrategyPreview>('/simular/previsualizar', {
     method: 'POST',
-    headers: buildBearerHeaders(token),
+    headers: sessionHeaders(token),
     body: JSON.stringify(payload),
     signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
   });

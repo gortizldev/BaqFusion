@@ -12,35 +12,37 @@ Interfaz web de **BAQ Fusion 3.0**, plataforma inteligente de prevención de rie
 ```bash
 cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-La aplicación quedará disponible en `http://localhost:5173`.
+La aplicación quedará disponible en `http://127.0.0.1:5175` y usa FastAPI en `http://127.0.0.1:8002/api/v1` por defecto.
 
 ## Rutas principales
 
 - `/`: Landing pública institucional (`hero-1` adaptado).
-- `/panorama`: Centro de inteligencia territorial (`app-shell-2` adaptado, indicadores `DATA-002`, motores y reportes de Intelligence, y **BAQ Data Confidence**).
+- `/panorama`: vista operativa para funcionarios y consulta agregada para ciudadanos con permiso territorial.
 - `/mapa-riesgos`: Explorador territorial interactivo 2D/3D (`UI-002`) con MapLibre GL JS + `react-map-gl`, worker empaquetado por Vite, huellas volumétricas del mapa base, agrupación WebGL para puntos de demostración, estilo cartográfico local y respaldo 2D cuando WebGL no está disponible.
-- `/consulta-publica`: Consulta ciudadana exclusivamente agregada por zona o barrio.
-- `/acceso`: Pantalla de autenticación de funcionarios (`auth-5` adaptado, con aviso explícito de que `API-001` aún no está conectado).
-- Módulos pendientes (`UI-002` ficha/ranking, `UI-003`, `UI-004`, `API-001`): rutas activas con ficha de alcance y estado explícito `Pendiente`.
+- `/consulta-publica`: consulta pública agregada.
+- `/acceso`: inicio de sesión y registro ciudadano. La identidad y permisos se recuperan desde FastAPI; la sesión usa cookie `HttpOnly` y no se guarda en almacenamiento web.
+- `/perfil`: perfil de la sesión actual.
+- `/administracion`: BAQ Access Control, visible y operativo solo con permisos administrativos.
+- Visitas de campo e informes conservan rutas pendientes y requieren sus permisos de servidor.
 
 ## Explorador territorial 2D/3D (`UI-002`)
 
 - **Geoespacial:** consume GeoJSON en `EPSG:4326` (orden `[longitud, latitud]`) alineado con los contratos `ARCH-001` (`contracts/openapi.yaml`).
 - **Modo 3D:** extruye huellas de edificios del esquema `openmaptiles/building` usando `render_height`/`render_min_height`. La calidad y procedencia de alturas varía; no son medidas catastrales. Los puntos sintéticos de riesgo permanecen como puntos, no se vinculan con esos edificios ni representan alturas reales.
 - **Mapa base y disponibilidad offline:** el mapa usa OpenFreeMap Positron o Dark, con atribución de OpenFreeMap/OpenMapTiles/OpenStreetMap en el control nativo de MapLibre. El selector conserva un estilo local sin teselas; la vista satelital no se ofrece porque no hay una fuente autorizada configurada.
-- **Muestra sintética:** inmuebles, cauces, estaciones y zonas se identifican como fixtures ilustrativos. Sus coordenadas se conservan tal como están en el dataset y no se presentan como ubicaciones o riesgos reales de Barranquilla. Los puntajes de demostración no sustituyen las salidas del motor RISK-001; su conexión queda pendiente de API-001.
-- **Privacidad:** en vista `Consulta pública`, las coordenadas individuales de inmuebles no se cargan ni se buscan; las zonas suprimidas muestran `"Dato protegido"`. La autorización definitiva se aplicará en el servidor (`API-001`).
+- **Muestra sintética:** los datos provienen del snapshot de prueba. No representan riesgo real y no deben usarse para tomar decisiones.
+- **Privacidad:** la ciudadanía consume únicamente las rutas públicas agregadas; FastAPI rechaza propiedades individuales y herramientas operativas sin los permisos asignados.
 
 La auditoría geoespacial, sus fuentes y limitaciones, y el roadmap 3D están en [`docs/MAP_3D_AUDIT.md`](../docs/MAP_3D_AUDIT.md). Los contratos e interfaces de los motores de Intelligence están en [`docs/INTELLIGENCE_INTEGRATION.md`](../docs/INTELLIGENCE_INTEGRATION.md).
 
 ## Scripts disponibles
 
-- `npm run dev`: inicia el servidor de desarrollo Vite en el puerto `5173`.
+- `npm run dev`: inicia Vite en `127.0.0.1:5175`.
 - `npm run test`: ejecuta la suite completa de pruebas en Vitest + React Testing Library.
+- `npm run test:e2e`: ejecuta Playwright contra FastAPI y SQLite aislada.
 - `npm run typecheck`: valida tipos estrictos de TypeScript (`tsc --noEmit`).
 - `npm run build`: verifica tipos y compila el bundle de producción en `frontend/dist/`.
 - `npm run preview`: previsualiza localmente el build compilado.

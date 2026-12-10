@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   ChevronLeft,
@@ -10,7 +10,9 @@ import {
   ShieldAlert,
   Users,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAppContext } from '@/app/providers/AppContext';
+import { NAV_MODULES } from '@/app/navigation';
 import { BaqFusionMark } from '@/assets/BaqFusionMark';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,10 @@ import { Label } from '@/components/ui/label';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export function AuthPage() {
+  const { authStatus, session, login, registerCitizen } = useAppContext();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -27,21 +33,40 @@ export function AuthPage() {
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [serverNotice, setServerNotice] = useState<string | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    if (authStatus !== 'authenticated' || !session) return;
+    const from = (location.state as { from?: { pathname?: string; search?: string } } | null)?.from;
+    const requested = from?.pathname;
+    const requestedModule = requested ? NAV_MODULES.find((module) =>
+      requested === module.path || (module.path === '/inmuebles' && requested.startsWith('/inmuebles/'))) : undefined;
+    const isPublicPath = requested === '/' || requested === '/consulta-publica';
+    const canOpenRequested = isPublicPath || Boolean(requestedModule?.requiredPermission
+      && session.permissions.includes(requestedModule.requiredPermission));
+    const defaultPath = session.user.portal === 'citizen' ? '/panorama' :
+      NAV_MODULES.find((module) => module.requiredPermission
+        && module.allowedRoles.includes('funcionario')
+        && session.permissions.includes(module.requiredPermission))?.path ?? '/acceso-denegado';
+    const destination = canOpenRequested && requested
+      ? `${requested}${from?.search ?? ''}`
+      : defaultPath;
+    navigate(destination, { replace: true });
+  }, [authStatus, session, location.state, navigate]);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setServerNotice(null);
 
     const trimmedEmail = email.trim();
     const nextEmailError = !trimmedEmail
-      ? 'Ingresa un correo electrónico institucional.'
+      ? 'Ingresa tu correo electrónico.'
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
         ? 'El formato del correo electrónico no es válido.'
         : null;
 
     const nextPasswordError = !password
       ? 'Ingresa tu contraseña para continuar.'
-      : password.length < 6
-        ? 'La contraseña debe tener al menos 6 caracteres.'
+      : mode === 'register' && password.length < 12
+        ? 'La contraseña debe tener al menos 12 caracteres.'
         : null;
 
     setEmailError(nextEmailError);
@@ -52,12 +77,15 @@ export function AuthPage() {
     }
 
     setIsSubmitting(true);
-    window.setTimeout(() => {
+    try {
+      if (mode === 'register') await registerCitizen(trimmedEmail, password);
+      else await login(trimmedEmail, password);
+      setPassword('');
       setIsSubmitting(false);
-      setServerNotice(
-        'El acceso operativo aún no está conectado al backend (API-001 pendiente). No se enviaron ni almacenaron credenciales ni se inició una sesión real.',
-      );
-    }, 220);
+    } catch (error) {
+      setIsSubmitting(false);
+      setServerNotice(error instanceof Error ? error.message : 'No fue posible iniciar sesión.');
+    }
   };
 
   return (
@@ -92,7 +120,7 @@ export function AuthPage() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             Los módulos operativos por inmueble y las visitas de campo estarán
             protegidos mediante autenticación en el servidor (FastAPI en{' '}
-            <strong className="text-foreground">API-001</strong>). La ciudadanía puede
+            <strong className="text-foreground">FastAPI</strong>). La ciudadanía puede
             consultar información agregada por zona sin iniciar sesión.
           </p>
         </div>
@@ -127,13 +155,14 @@ export function AuthPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Badge variant="pending">Backend API-001 pendiente</Badge>
+            <Badge variant="petrol">Sesión protegida por servidor</Badge>
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Acceso para funcionarios
+              {mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta ciudadana'}
             </h1>
             <p className="text-sm text-muted-foreground">
-              Pantalla preparada para la autenticación institucional. La vista previa
-              de roles en el panel no equivale a una autorización real.
+              {mode === 'login'
+                ? 'Ingresa con tu cuenta. El servidor determina tu identidad y permisos.'
+                : 'El registro público crea únicamente una cuenta ciudadana.'}
             </p>
           </div>
 
@@ -146,11 +175,12 @@ export function AuthPage() {
               aria-hidden="true"
             />
             <p>
-              <strong>Sin conexión activa:</strong> este formulario valida accesibilidad
-              y preparación visual; no almacena contraseñas en el navegador ni valida
-              sesiones hasta integrar <span className="font-semibold">API-001</span>.
+              <strong>Tu cuenta está protegida:</strong> la contraseña se envía al servidor
+              por la solicitud de autenticación y nunca se guarda en el almacenamiento web.
             </p>
           </div>
+
+          {authStatus === 'expired' && <p role="alert" className="rounded-lg border border-risk-moderate-border bg-risk-moderate-bg p-3 text-sm text-risk-moderate-fg">Tu sesión expiró o fue revocada. Inicia sesión nuevamente.</p>}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="space-y-1.5">
@@ -165,7 +195,7 @@ export function AuthPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="nombre@entidad.gov.co"
+                  placeholder="nombre@correo.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -199,7 +229,7 @@ export function AuthPage() {
                   id="auth-password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
+                  autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                   placeholder="Ingresa tu contraseña"
                   value={password}
                   onChange={(e) => {
@@ -260,10 +290,15 @@ export function AuthPage() {
                   Verificando conexión...
                 </>
               ) : (
-                'Iniciar sesión institucional'
+                  mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta ciudadana'
               )}
             </Button>
           </form>
+
+          <button type="button" className="w-full text-sm text-primary underline underline-offset-4"
+            onClick={() => { setMode((current) => current === 'login' ? 'register' : 'login'); setServerNotice(null); }}>
+            {mode === 'login' ? '¿Eres ciudadano? Crear cuenta' : 'Ya tienes cuenta. Iniciar sesión'}
+          </button>
 
           <div className="space-y-2 border-t border-border pt-4 text-center text-xs text-muted-foreground">
             <p>¿Buscas información territorial abierta para la ciudadanía?</p>
@@ -282,7 +317,7 @@ export function AuthPage() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground">
-          BAQ Fusion 3.0 · Seguridad y autorización definitiva en backend (API-001).
+        BAQ Fusion 3.0 · La sesión y autorización se verifican en FastAPI.
         </p>
       </main>
     </div>

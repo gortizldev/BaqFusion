@@ -6,13 +6,15 @@ import { NAV_MODULES } from '@/app/navigation';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-function renderAtRoute(initialEntry = '/panorama') {
-  return render(
+async function renderAtRoute(initialEntry = '/panorama', portal: 'government' | 'citizen' = 'government') {
+  mockServerSession(undefined, { portal });
+  const view = render(
     <ThemeProvider defaultTheme="light">
       <AppProvider>
         <MemoryRouter initialEntries={[initialEntry]}>
@@ -21,11 +23,14 @@ function renderAtRoute(initialEntry = '/panorama') {
       </AppProvider>
     </ThemeProvider>,
   );
+  if (portal === 'citizen' && initialEntry === '/inmuebles') await screen.findByRole('heading', { name: 'Acceso denegado' });
+  else await screen.findByRole('link', { name: 'Mi perfil' });
+  return view;
 }
 
 describe('AppShell y navegación principal', () => {
-  it('renderiza enlace para saltar al contenido, breadcrumbs y los 12 módulos agrupados en modo funcionario', () => {
-    renderAtRoute('/panorama');
+  it('renderiza enlace para saltar al contenido, breadcrumbs y los módulos disponibles por permiso', async () => {
+    await renderAtRoute('/panorama');
 
     expect(
       screen.getByRole('link', { name: /saltar al contenido principal/i }),
@@ -36,14 +41,14 @@ describe('AppShell y navegación principal', () => {
     ).toBeInTheDocument();
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
-    for (const mod of NAV_MODULES) {
+    for (const mod of NAV_MODULES.filter((module) => module.requiredPermission && module.allowedRoles.includes('funcionario'))) {
       expect(within(nav).getByRole('link', { name: mod.label })).toBeInTheDocument();
     }
   });
 
   it('permite colapsar y expandir la barra lateral en escritorio actualizando aria-expanded', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/panorama');
+    await renderAtRoute('/panorama');
 
     const collapseBtn = screen.getByRole('button', { name: /contraer menú lateral/i });
     expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
@@ -56,7 +61,7 @@ describe('AppShell y navegación principal', () => {
 
   it('abre y cierra el menú móvil con botón y tecla Escape', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/panorama');
+    await renderAtRoute('/panorama');
 
     const openMenuBtn = screen.getByRole('button', {
       name: /abrir menú de navegación/i,
@@ -75,7 +80,7 @@ describe('AppShell y navegación principal', () => {
 
   it('marca claramente los módulos pendientes al navegar hacia ellos', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/panorama');
+    await renderAtRoute('/panorama');
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
     await user.click(
@@ -86,27 +91,9 @@ describe('AppShell y navegación principal', () => {
     expect(screen.getByText(/tarea ui-004/i)).toBeInTheDocument();
   });
 
-  it('oculta módulos internos en vista de consulta pública y protege rutas restringidas', async () => {
-    const user = userEvent.setup();
-    renderAtRoute('/inmuebles');
-
-    expect(
-      await screen.findByRole('heading', {
-        name: /property intelligence · inmuebles y baq explain/i,
-      }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /consulta pública/i }));
-
-    const nav = screen.getByRole('navigation', { name: /navegación principal/i });
-    expect(
-      within(nav).queryByRole('link', { name: /^inmuebles$/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      within(nav).queryByRole('link', { name: /visitas de campo/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByText(/módulo reservado para funcionarios autorizados/i),
-    ).toBeInTheDocument();
+  it('deniega al ciudadano la ruta directa de inmuebles', async () => {
+    await renderAtRoute('/inmuebles', 'citizen');
+    expect(await screen.findByRole('heading', { name: 'Acceso denegado' })).toBeInTheDocument();
+    expect(screen.getByText(/no tiene permiso para abrir este módulo/i)).toBeInTheDocument();
   });
 });

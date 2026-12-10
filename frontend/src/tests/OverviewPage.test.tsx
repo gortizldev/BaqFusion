@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 import {
   VERIFIED_PRIORITY_ZONES,
 } from '@/mocks/dashboardSnapshotFixture';
@@ -21,8 +22,6 @@ function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-const VALID_TOKEN = 'baq-test-token-32-chars-xxxxxxxxxxxx';
-
 const ALIGNED_ZONES_FEATURES = ZONAS_OPERATIVAS_FIXTURE.features.map((f, idx) => ({
   ...f,
   properties: {
@@ -37,12 +36,10 @@ function buildDashboardFetchMock(opts?: {
   failOperationalStatus?: number;
   disconnectOperational?: boolean;
 }) {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const rawUrl = typeof input === 'string' ? input : input.toString();
     const url = new URL(rawUrl, 'http://127.0.0.1:8001');
     const path = url.pathname;
-    const headers = new Headers(init?.headers);
-    const auth = headers.get('Authorization');
 
     if (path.endsWith('/public/indicadores')) {
       return Response.json({
@@ -81,10 +78,6 @@ function buildDashboardFetchMock(opts?: {
         { status: opts.failOperationalStatus },
       );
     }
-    if (auth !== `Bearer ${VALID_TOKEN}`) {
-      return Response.json({ mensaje: 'Credencial requerida' }, { status: 401 });
-    }
-
     const amenazaParam = url.searchParams.get('amenaza');
     const zonaParam = url.searchParams.get('id_zona');
     const locParam = url.searchParams.get('localidad');
@@ -212,18 +205,19 @@ function buildDashboardFetchMock(opts?: {
 async function renderAtRoute(
   initialEntry = '/panorama',
   initialRole: UserRole = 'funcionario',
-  initialToken = VALID_TOKEN,
+  _initialToken = '',
 ) {
+  mockServerSession(globalThis.fetch, { portal: initialRole === 'publico' ? 'citizen' : 'government' });
   const view = render(
     <ThemeProvider defaultTheme="light">
-      <AppProvider initialRole={initialRole} initialToken={initialToken}>
+      <AppProvider>
         <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
-  if (initialEntry === '/panorama' && initialToken) {
+  if (initialEntry === '/panorama') {
     await screen.findByRole('heading', { name: /indicadores clave del territorio/i });
   }
   return view;
@@ -236,22 +230,9 @@ describe('Dashboard de Inteligencia Territorial (/panorama) conectado a FastAPI'
     vi.unstubAllGlobals();
   });
 
-  it('solicita sesión en memoria si falta credencial y luego carga indicadores reales de FastAPI', async () => {
+  it('recupera la sesión de servidor y carga indicadores reales de FastAPI', async () => {
     const fetchMock = buildDashboardFetchMock();
-    const user = userEvent.setup();
-    render(
-      <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken="">
-          <MemoryRouter initialEntries={['/panorama']}>
-            <AppRoutesView />
-          </MemoryRouter>
-        </AppProvider>
-      </ThemeProvider>,
-    );
-
-    const tokenInput = await screen.findByLabelText('Credencial de funcionario');
-    await user.type(tokenInput, VALID_TOKEN);
-    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
+    await renderAtRoute('/panorama');
 
     const kpiSection = await screen.findByRole('region', {
       name: /indicadores clave del territorio/i,
@@ -269,7 +250,7 @@ describe('Dashboard de Inteligencia Territorial (/panorama) conectado a FastAPI'
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/indicadores?'),
       expect.objectContaining({
-        headers: expect.objectContaining({ Authorization: `Bearer ${VALID_TOKEN}` }),
+        credentials: 'include',
       }),
     );
   });
@@ -287,7 +268,7 @@ describe('Dashboard de Inteligencia Territorial (/panorama) conectado a FastAPI'
   });
 
   it('filtra por zona contra FastAPI, maneja errores 503/desconexión sin datos demo y protege vista pública', async () => {
-    const fetchMock = buildDashboardFetchMock();
+    buildDashboardFetchMock();
     const user = userEvent.setup();
     await renderAtRoute('/panorama', 'funcionario');
 
@@ -296,35 +277,38 @@ describe('Dashboard de Inteligencia Territorial (/panorama) conectado a FastAPI'
 
     expect(await screen.findByText(/zonas prioritarias \(ranking plan-001 · 1 de 14\)/i)).toBeInTheDocument();
 
-    // Consulta pública únicamente llama /public/* sin header Authorization
-    fetchMock.mockClear();
-    await user.click(screen.getByRole('button', { name: /consulta pública/i }));
+    // Una sesión ciudadana usa solo endpoints agregados.
+    cleanup();
+    clearDashboardCache();
+    const publicFetch = buildDashboardFetchMock();
+    await renderAtRoute('/panorama', 'publico');
     expect(await screen.findByText(/solo polígonos públicos/i)).toBeInTheDocument();
-    const calledUrls = fetchMock.mock.calls.map(([u]) => String(u));
+    const calledUrls = publicFetch.mock.calls.map(([u]) => String(u));
     expect(calledUrls.every((u) => u.includes('/public/'))).toBe(true);
     expect(calledUrls.some((u) => u.includes('/inmuebles'))).toBe(false);
   });
 
   it('limpia datos operativos ante HTTP 401 y muestra ErrorState ante desconexión sin caer en fixtures', async () => {
     buildDashboardFetchMock({ failOperationalStatus: 401 });
+    mockServerSession(globalThis.fetch);
     render(
       <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+        <AppProvider>
           <MemoryRouter initialEntries={['/panorama']}>
             <AppRoutesView />
           </MemoryRouter>
         </AppProvider>
       </ThemeProvider>,
     );
-    expect(await screen.findByLabelText('Credencial de funcionario')).toBeInTheDocument();
-    expect(await screen.findByRole('alert')).toHaveTextContent(/inválida o expiró/i);
+    expect(await screen.findByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument();
     cleanup();
     clearDashboardCache();
 
     buildDashboardFetchMock({ disconnectOperational: true });
+    mockServerSession(globalThis.fetch);
     render(
       <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+        <AppProvider>
           <MemoryRouter initialEntries={['/panorama']}>
             <AppRoutesView />
           </MemoryRouter>

@@ -30,6 +30,10 @@ def login(body:Credentials,request:Request,response:Response):
   try: valid=user and user.active and ph.verify(user.password_hash,body.password)
   except Exception: valid=False
   if not valid: raise HTTPException(401)
+  old_raw=request.cookies.get('baq_session')
+  if old_raw:
+   old=db.scalar(select(Session).where(Session.token_hash==digest(old_raw),Session.revoked.is_(False)))
+   if old: old.revoked=True
   csrf=new_session(db,user,response); return {'csrf_token':csrf}
  finally: db.close()
 @router.get('/session')

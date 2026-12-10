@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { BaqFusionMark } from '@/assets/BaqFusionMark';
-import { isModuleAllowedForRole, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
+import { isModuleAllowedForSession, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
 import { ModuleIcon } from '@/components/ui/ModuleIcon';
 import {
   Tooltip,
@@ -17,9 +17,10 @@ interface SidebarProps {
   isCollapsed: boolean;
   onToggleCollapse: () => void;
   role: UserRole;
+  permissions: ReadonlySet<string>;
 }
 
-export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
+export function Sidebar({ isCollapsed, onToggleCollapse, role, permissions }: SidebarProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'b' && (event.metaKey || event.ctrlKey)) {
@@ -92,7 +93,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
         >
           {NAV_GROUPS.map((group) => {
             const items = NAV_MODULES.filter(
-              (mod) => mod.group === group.id && isModuleAllowedForRole(mod, role),
+              (mod) => mod.group === group.id && isModuleAllowedForSession(mod, role, permissions),
             );
 
             if (items.length === 0) {

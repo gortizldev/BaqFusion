@@ -18,7 +18,7 @@ import type {
   ZonasPublicasGeoJSON,
 } from '@/types/contracts';
 import type { HazardType, UserRole } from '@/types/domain';
-import { buildBearerHeaders } from '@/types/session';
+import { sessionHeaders } from '@/types/session';
 import { hazardTypeToAmenazaCodigo, resolveDisplayRiskState } from '@/utils/contractMeta';
 import { getPolygonCentroid } from '@/utils/mapGeometry';
 
@@ -210,7 +210,7 @@ export async function loadOperationalMapData(
   const cached = operationalCache.get(cacheKey);
   if (cached) return cached;
 
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const [zonasResp, indicadoresResp, firstPropsPage] = await Promise.all([
     fetchJson<ZonasOperativasGeoJSON>(`/zonas${buildMapQuery(filters)}`, {
       headers,
@@ -280,7 +280,7 @@ export async function loadOperationalPropertyFicha(
   idInmueble: string,
   signal?: AbortSignal,
 ): Promise<FichaInmuebleDTO> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const ficha = await fetchJson<FichaInmuebleDTO>(
     `/inmuebles/${encodeURIComponent(idInmueble)}`,
     { headers, signal },

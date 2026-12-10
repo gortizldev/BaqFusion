@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from contextlib import contextmanager
 
 from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator
@@ -16,31 +17,33 @@ from unittest.mock import patch
 from backend.app.api.auth import _attempts
 
 TOKEN = "integration-test-credential-not-for-deployment"
-AUTH = {"Authorization": f"Bearer {TOKEN}"}
 PREFIX = "/api/v1"
 CONTRACT = json.loads(Path("contracts/schemas/v1/catalogo.schema.json").read_text())
 
+@contextmanager
 def official_client(app):
     _attempts.clear()
-    client = TestClient(app, base_url="http://127.0.0.1")
-    client.__enter__()
-    db = client.app.state.db()
-    email = f"fixture-{id(client)}@example.test"
-    role = db.scalar(select(Role).where(Role.name == "official_manager"))
-    db.add(User(email=email, password_hash=ph.hash("fixture-password-123"), roles=[role]))
-    db.commit(); db.close()
-    with patch.dict(os.environ, {"BAQ_COOKIE_SECURE":"false"}):
-        response = client.post("/api/v1/auth/login", json={"email": email, "password": "fixture-password-123"})
-    assert response.status_code == 200, response.text
-    client.fixture_login=(email,"fixture-password-123")
-    post=client.post
-    def csrf_post(url,*args,**kwargs):
-        if client.cookies:
-            token=client.get('/api/v1/auth/csrf').json()['csrf_token']
-            headers=dict(kwargs.pop('headers',{}) or {}); headers['X-CSRF-Token']=token; kwargs['headers']=headers
-        return post(url,*args,**kwargs)
-    client.post=csrf_post
-    return client
+    with TemporaryDirectory() as temporary:
+        database = f"sqlite:///{temporary}/backend-test.db"
+        with patch.dict(os.environ, {"BAQ_DATABASE_URL": database, "BAQ_COOKIE_SECURE":"false",
+                                     "BAQ_LEGACY_TOKEN_DEV":"false", "BAQ_ENVIRONMENT":"test"}):
+            with TestClient(app, base_url="http://127.0.0.1") as client:
+                db = client.app.state.db()
+                email = f"fixture-{id(client)}@example.test"
+                role = db.scalar(select(Role).where(Role.name == "official_manager"))
+                db.add(User(email=email, password_hash=ph.hash("fixture-password-123"), roles=[role]))
+                db.commit(); db.close()
+                response = client.post("/api/v1/auth/login", json={"email": email, "password": "fixture-password-123"})
+                assert response.status_code == 200, response.text
+                client.fixture_login=(email,"fixture-password-123")
+                post=client.post
+                def csrf_post(url,*args,**kwargs):
+                    if client.cookies and url not in ('/api/v1/auth/login','/api/v1/auth/register'):
+                        token=client.get('/api/v1/auth/csrf').json()['csrf_token']
+                        headers=dict(kwargs.pop('headers',{}) or {}); headers['X-CSRF-Token']=token; kwargs['headers']=headers
+                    return post(url,*args,**kwargs)
+                client.post=csrf_post
+                yield client
 
 
 def validate_dto(name, data):
@@ -60,7 +63,7 @@ class UnavailableSnapshotTests(unittest.TestCase):
                     self.assertEqual(response.status_code, 503)
                     self.assertEqual(response.json()["id_solicitud"], response.headers["x-request-id"])
                     self.assertNotIn(directory, response.text)
-                    self.assertEqual(client.get(PREFIX + "/riesgos", headers=AUTH).status_code, 503)
+                    self.assertEqual(client.get(PREFIX + "/riesgos").status_code, 503)
 
 
 @unittest.skipUnless(all(os.environ.get(k) for k in ("BAQ_DATA_PATH", "BAQ_RISK_PATH", "BAQ_PLAN_PATH")),
@@ -74,7 +77,7 @@ class SnapshotTests(unittest.TestCase):
         assert cls.client.get("/ready").status_code == 200
 
     def get(self, path, **kwargs):
-        response = self.client.get(PREFIX + path, headers=AUTH, **kwargs)
+        response = self.client.get(PREFIX + path, **kwargs)
         self.assertEqual(response.status_code, 200, response.text[:300])
         return response.json()
 
@@ -167,7 +170,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertIsNone(monitor["replay"]["zona_horaria"])
         self.assertEqual(monitor["replay"]["ventanas_horas"], [1, 3, 6, 12, 24])
         plan = self.get("/plan", params={"id_zona": "ZI-05"})["items"][0]["id_plan"]
-        result = self.client.post(PREFIX + "/optimizar", headers=AUTH,
+        result = self.client.post(PREFIX + "/optimizar",
                                   params={"incluir_detalle": True}, json=dict(
             id_plan=plan, presupuesto_cop=0, version_configuracion="1.0.0",
             objetivo="maximizar_inmuebles_bajan_nivel",
@@ -179,7 +182,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("estado_solver", data["detalle_solver"]["milp"]["indicadores"])
         self.assertEqual(data["detalle_solver"]["milp"]["cartera"], [])
         self.assertEqual(data["detalle_solver"]["milp"]["evaluaciones_mejoran"], 0)
-        funded = self.client.post(PREFIX + "/optimizar", headers=AUTH, params={"incluir_detalle": True}, json=dict(
+        funded = self.client.post(PREFIX + "/optimizar", params={"incluir_detalle": True}, json=dict(
             id_plan=plan, presupuesto_cop=1_000_000_000, version_configuracion="1.0.0",
             objetivo="maximizar_inmuebles_bajan_nivel",
         ))
@@ -207,7 +210,7 @@ class SnapshotTests(unittest.TestCase):
                        ids_intervencion=[], ids_estrategia=["inundacion:mitigar:compartida"])
 
         def post(route, body):
-            return self.client.post(PREFIX + route, headers=AUTH, json=body)
+            return self.client.post(PREFIX + route, json=body)
 
         preview = post("/simular/previsualizar", request).json()
         validate_dto("StrategyResolution", preview)
@@ -241,7 +244,7 @@ class SnapshotTests(unittest.TestCase):
                        amenazas=[measure["tipo_amenaza"]], ids_intervencion=[measure["id_intervencion"]])
 
         def simulate(**body):
-            return self.client.post(PREFIX + "/simular", json=body, headers=AUTH)
+            return self.client.post(PREFIX + "/simular", json=body)
 
         initial = simulate(**dict(request, ids_intervencion=[])).json()
         conservative = simulate(**dict(request, perfil="conservador")).json()

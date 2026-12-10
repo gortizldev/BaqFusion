@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 import {
   CAUCES_FIXTURE,
   OPERATIONAL_INDICATORS_FIXTURE,
@@ -19,15 +20,11 @@ function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-const VALID_TOKEN = 'baq-map-token-32-chars-xxxxxxxxxxxxx';
-
 function buildMapFetchMock(opts?: { failStatus?: number; disconnect?: boolean }) {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const rawUrl = typeof input === 'string' ? input : input.toString();
     const url = new URL(rawUrl, 'http://127.0.0.1:8001');
     const path = url.pathname;
-    const headers = new Headers(init?.headers);
-    const auth = headers.get('Authorization');
 
     if (opts?.disconnect) throw new TypeError('Network failure');
     if (opts?.failStatus && !path.includes('/public/')) {
@@ -60,10 +57,6 @@ function buildMapFetchMock(opts?: { failStatus?: number; disconnect?: boolean })
         paginacion: { pagina: 1, limite: 100, total: PUBLIC_INDICATORS_FIXTURE.length },
         meta: { version_contrato: '1.0.0', datos_sinteticos: true, fecha_corte: '2026-12-09' },
       });
-    }
-
-    if (auth !== `Bearer ${VALID_TOKEN}`) {
-      return Response.json({ mensaje: 'No autorizado' }, { status: 401 });
     }
 
     const amenazaParam = url.searchParams.get('amenaza');
@@ -159,18 +152,19 @@ function buildMapFetchMock(opts?: { failStatus?: number; disconnect?: boolean })
 async function renderMapExplorer(
   initialRole: UserRole = 'funcionario',
   initialEntry = '/mapa-riesgos',
-  initialToken = VALID_TOKEN,
+  _initialToken = '',
 ) {
+  mockServerSession(globalThis.fetch, { portal: initialRole === 'publico' ? 'citizen' : 'government' });
   const rendered = render(
     <ThemeProvider defaultTheme="light">
-      <AppProvider initialRole={initialRole} initialToken={initialToken}>
+      <AppProvider>
         <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
-  if (initialToken || initialRole === 'publico') {
+  if (initialRole === 'funcionario' || initialRole === 'publico') {
     await screen.findByTestId('fallback-2d-map', {}, { timeout: 5000 });
   }
   return rendered;
@@ -183,13 +177,9 @@ describe('MapExplorerPage (/mapa-riesgos) conectado a FastAPI', () => {
     vi.unstubAllGlobals();
   });
 
-  it('requiere sesión en memoria si falta token y carga 14 zonas y 910 inmuebles desde FastAPI', async () => {
+  it('recupera sesión del servidor y carga zonas e inmuebles desde FastAPI', async () => {
     const fetchMock = buildMapFetchMock();
-    const user = userEvent.setup();
-    await renderMapExplorer('funcionario', '/mapa-riesgos', '');
-
-    await user.type(await screen.findByLabelText('Credencial de funcionario'), VALID_TOKEN);
-    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
+    await renderMapExplorer('funcionario');
 
     expect(await screen.findByTestId('fallback-2d-map')).toBeInTheDocument();
     expect(screen.getByText(/14 zonas/i)).toBeInTheDocument();
@@ -197,7 +187,7 @@ describe('MapExplorerPage (/mapa-riesgos) conectado a FastAPI', () => {
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/zonas'),
       expect.objectContaining({
-        headers: expect.objectContaining({ Authorization: `Bearer ${VALID_TOKEN}` }),
+        credentials: 'include',
       }),
     );
   });
@@ -279,9 +269,10 @@ describe('MapExplorerPage (/mapa-riesgos) conectado a FastAPI', () => {
 
     clearMapServiceCache();
     buildMapFetchMock({ disconnect: true });
+    mockServerSession(globalThis.fetch);
     render(
       <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+        <AppProvider>
           <MemoryRouter initialEntries={['/mapa-riesgos']}>
             <AppRoutesView />
           </MemoryRouter>

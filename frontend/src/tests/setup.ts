@@ -20,7 +20,9 @@ if (typeof window.matchMedia !== 'function') {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   window.localStorage.clear();
+  window.sessionStorage.clear();
   document.documentElement.classList.remove('dark');
   document.documentElement.style.colorScheme = '';
 });

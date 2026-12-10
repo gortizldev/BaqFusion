@@ -7,12 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 
-from ..dependencies import require_official
+from ..core.identity import require_permission
 from ..schemas.twin import Error
 from . import service
 from .models import ChatInput, ChatResult, Status
 from .qvac import QvacClient, QvacConfig, QvacError
-from .tools import OFFICIAL_PERMISSIONS, Principal, Sources
+from .tools import Principal, Sources
 
 MAX_BODY_BYTES = 40_000
 MAX_ACTIVE_CHATS = 4
@@ -40,13 +40,15 @@ class BoundedRoute(APIRoute):
         return limited
 
 
-def current_principal(_: Annotated[None, Depends(require_official)]) -> Principal:
-    # Replace this adapter with Security's server-validated identity and grants.
-    return Principal("funcionario", OFFICIAL_PERMISSIONS)
+def current_principal(request: Request,
+                      _: Annotated[None, Depends(require_permission("copilot:use"))]) -> Principal:
+    identity = request.state.identity
+    role = "ciudadano" if "citizen" in identity["roles"] else "funcionario"
+    return Principal(role, frozenset(identity["permissions"]))
 
 
 def official_principal(principal: Annotated[Principal, Depends(current_principal)]) -> Principal:
-    if principal.role != "funcionario" or not principal.permissions:
+    if principal.role != "funcionario" or "copilot:use" not in principal.permissions:
         raise HTTPException(403)
     return principal
 

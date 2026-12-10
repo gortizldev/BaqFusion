@@ -5,12 +5,14 @@ import { describe, expect, it } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
 function renderLanding(initialEntry = '/') {
+  mockServerSession();
   return render(
     <ThemeProvider defaultTheme="light">
       <AppProvider>
@@ -50,8 +52,8 @@ describe('LandingPage (/)', () => {
     await user.click(
       screen.getByRole('link', { name: /abrir centro de análisis/i }),
     );
-    expect(
-      screen.getByRole('heading', { name: /^panorama territorial$/i }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /ir a consulta pública/i }));
+    expect(await screen.findByRole('heading', { name: /consulta ciudadana agregada por zona y barrio/i })).toBeInTheDocument();
   });
 });

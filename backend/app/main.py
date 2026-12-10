@@ -65,7 +65,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
                   responses={status: {"model": Error} for status in ERRORS})
     app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_credentials=True,
-                       allow_methods=["GET", "POST", "PATCH", "DELETE"],
+                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                        allow_headers=["Authorization", "Content-Type", "X-CSRF-Token"],
                        expose_headers=["X-Request-ID"])
 

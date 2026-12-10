@@ -26,25 +26,24 @@ export function OverviewPage() {
     setSelectedHazard,
     uiPreviewState,
     setUiPreviewState,
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
   } = useAppContext();
   const [authError, setAuthError] = useState('');
 
   const handleUnauthorized = useCallback(
     (message: string) => {
       setAuthError(message);
-      clearOfficialToken();
+      clearSession();
     },
-    [clearOfficialToken],
+    [clearSession],
   );
 
   const handleLogout = useCallback(() => {
     setAuthError('');
     clearDashboardCache();
-    clearOfficialToken();
-  }, [clearOfficialToken]);
+    clearSession();
+  }, [clearSession]);
 
   const {
     filters,
@@ -59,13 +58,13 @@ export function OverviewPage() {
   } = useDashboardData({
     hazard: selectedHazard,
     role,
-    token: officialToken,
+    token: sessionUserId,
     uiPreviewState,
     onHazardChange: setSelectedHazard,
     onUnauthorized: handleUnauthorized,
   });
 
-  if (role === 'funcionario' && !officialToken) {
+  if (role === 'funcionario' && !sessionUserId) {
     return (
       <div className="space-y-4">
         <div className="space-y-1">
@@ -79,13 +78,9 @@ export function OverviewPage() {
         </div>
         <OfficialSessionGate
           moduleName="Panorama territorial"
-          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con Mapa, Inmuebles, BAQ Planner, BAQ Twin y BAQ Optimizer."
+          description="Inicia sesión para consultar este módulo. FastAPI valida los permisos de tu cuenta en cada solicitud."
           loading={false}
           error={authError}
-          onConnect={(token) => {
-            setAuthError('');
-            setOfficialToken(token);
-          }}
         />
         <RolePrivacyNotice />
       </div>
@@ -94,7 +89,7 @@ export function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      {role === 'funcionario' && officialToken ? (
+      {role === 'funcionario' && sessionUserId ? (
         <div className="flex flex-wrap items-center justify-end gap-2">
           <OfficialSessionStatusBar onLogout={handleLogout} />
         </div>

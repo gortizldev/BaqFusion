@@ -26,12 +26,13 @@ export interface OptimizerHandoffPayload {
   summaryLabel?: string;
 }
 
-export function buildBearerHeaders(token: string): Record<string, string> {
-  return { Authorization: `Bearer ${token.trim()}` };
+export function sessionHeaders(_sessionUserId: string): Record<string, string> {
+  // Identity is carried only by the HttpOnly cookie. CSRF is added by apiClient.
+  return {};
 }
 
 export function isAuthRejectionError(error: unknown): boolean {
-  return error instanceof ApiError && (error.status === 401 || error.status === 403);
+  return error instanceof ApiError && error.status === 401;
 }
 
 export function isUnauthorizedError(error: unknown): boolean {

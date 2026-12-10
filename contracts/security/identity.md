@@ -17,13 +17,17 @@ Backend handlers use a shared dependency equivalent to `require_permission("risk
 
 Initial permission vocabulary: `territory:read`, `properties:read`, `risk:read`, `plans:read`, `simulation:execute`, `optimization:execute`, `monitoring:read`, `history:read`, `ml_lab:read`, `copilot:use`, `field_visits:read`, `field_visits:write`, `reports:read`, `reports:generate`, `users:manage`, `roles:manage`, `audit:read`. Role mapping is server-managed. Admin authority cannot be self-assigned; actors cannot grant authority they do not possess.
 
+BAQ Copilot requires `copilot:use`; its identity and tool permissions come from the validated server session. Citizens can use only tools backed by public aggregated DTOs. Operational routes, property-level data, simulation, optimization and administration remain unavailable to citizens even if a client requests them directly.
+
+Administrative routes are `/api/v1/admin/users` (search and filters), `/api/v1/admin/users/{id}/active`, `/api/v1/admin/users/{id}/roles`, `/api/v1/admin/users/{id}/revoke-sessions`, and `/api/v1/admin/audit`. User operations require `users:manage`; role changes also require `roles:manage`; audit requires `audit:read`. Responses omit password hashes, session tokens and CSRF secrets. Administrative changes record actor, action, target and timestamp. Deactivation revokes all account sessions. The server prevents self-escalation and deactivation or demotion of the last active administrator.
+
 ## Transition from shared bearer
 
 `BAQ_OFFICIAL_TOKEN` is legacy development-only and disabled when unset. Secure profile must not accept it. If a temporary compatibility profile is enabled, it must be explicit, loopback-only, and refused in production; it must not be accepted by public deployments. No client should rely on bearer authentication as the identity contract.
 
 ## Integration requirements
 
-Dashboard/map/property clients must call `/auth/session` on startup, use same-origin credentials (`credentials: "include"`), and handle `401` by clearing in-memory session state and navigating to `/acceso`; handle `403` as an authorization denial without retry loops. Mutations send the CSRF token returned with the session (or a dedicated CSRF endpoint). Intelligence modules remain behind FastAPI and must not implement separate identity checks. QVAC integration must request its granular permission when added.
+Dashboard, map, property and intelligence clients recover `/auth/session` on startup and use `credentials: "include"`. A `401` clears in-memory session state and directs the user to `/acceso`; a `403` opens the access-denied screen without retry loops. Cookie-authenticated mutations send `X-CSRF-Token`; the client serializes concurrent mutations and refreshes CSRF through `/auth/csrf` between them. Menus and route guards improve navigation only; FastAPI enforces every permission.
 
 ## Current backend integration details
 
@@ -31,4 +35,4 @@ Identity endpoints are mounted at `/api/v1/auth`: `POST /login`, `POST /register
 
 Call `GET /csrf` after session establishment and after each state-changing request if rotating per request. It returns a new token and invalidates the preceding token. Send it in `X-CSRF-Token` on every cookie-authenticated POST/PUT/PATCH/DELETE, including logout. Session expiry is eight hours; logout revokes the server-side session. Cookies default to Secure; for local HTTP only, explicitly set `BAQ_COOKIE_SECURE=false` while binding the API to loopback.
 
-Built-in permission mapping: `citizen` gets `territory:read`; `official_viewer` gets territory, properties, risk, plans, monitoring, history and report read; `official_analyst` gets those plus simulation, optimization, ML Lab, Copilot and report generation; manager/operator/admin currently receive all catalogued permissions. Operational endpoints use `require_permission(name)` as a FastAPI dependency. Copilot should use `Depends(require_permission('copilot:use'))`; a future QVAC route must still enforce this server-side and must not infer authorization from frontend navigation.
+Built-in permission mapping: `citizen` gets `territory:read`; `official_viewer` gets territory, properties, risk, plans, monitoring, history and report read; `official_analyst` gets those plus simulation, optimization, ML Lab, Copilot and report generation; manager/operator/admin currently receive all catalogued permissions. Operational endpoints use `require_permission(name)` as a FastAPI dependency. MFA and Alembic migrations remain deployment work.

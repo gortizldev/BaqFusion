@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
 import { DemoDataBanner } from '@/components/feedback/DemoDataBanner';
 import { CommandPalette } from '@/components/shell/CommandPalette';
@@ -12,10 +12,11 @@ import { cn } from '@/utils/cn';
 
 export function AppShell() {
   const location = useLocation();
+  const navigate = useNavigate();
   const isMapExplorer = location.pathname === '/mapa-riesgos';
   const isObservationPage = ['/monitoreo', '/analisis-historico'].includes(location.pathname);
   const isCopilotPage = location.pathname === '/copilot';
-  const { role, setRole } = useAppContext();
+  const { role, permissions } = useAppContext();
   const [commandOpen, setCommandOpen] = useState(false);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const closeCommand = useCallback(() => setCommandOpen(false), []);
@@ -33,6 +34,12 @@ export function AppShell() {
     return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
 
+  useEffect(() => {
+    const handleAccessDenied = () => navigate('/acceso-denegado');
+    window.addEventListener('baq:access-denied', handleAccessDenied);
+    return () => window.removeEventListener('baq:access-denied', handleAccessDenied);
+  }, [navigate]);
+
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       <a
@@ -46,14 +53,13 @@ export function AppShell() {
         isCollapsed={isCollapsed}
         onToggleCollapse={toggleCollapsed}
         role={role}
+        permissions={permissions}
       />
 
-      <MobileNavDrawer isOpen={isMobileOpen} onClose={closeMobile} role={role} />
+      <MobileNavDrawer isOpen={isMobileOpen} onClose={closeMobile} role={role} permissions={permissions} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopHeader
-          role={role}
-          onRoleChange={setRole}
           isMobileOpen={isMobileOpen}
           onOpenMobile={openMobile}
           onOpenCommand={() => setCommandOpen(true)}

@@ -34,17 +34,15 @@ export interface CopilotReply {
   contexto_autorizado: { id_zona?: string | null };
 }
 
-export function fetchCopilotStatus(token: string, signal: AbortSignal) {
+export function fetchCopilotStatus(_sessionUserId: string, signal: AbortSignal) {
   return fetchJson<CopilotStatus>('/copilot/status', {
-    headers: { Authorization: `Bearer ${token}` },
     signal,
   });
 }
 
-export function sendCopilotMessage(token: string, message: string, questions: string[], signal: AbortSignal) {
+export function sendCopilotMessage(_sessionUserId: string, message: string, questions: string[], signal: AbortSignal) {
   return fetchJson<CopilotReply>('/copilot/chat', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
     body: JSON.stringify({ mensaje: message, preguntas_previas: questions }),
     signal,
   });

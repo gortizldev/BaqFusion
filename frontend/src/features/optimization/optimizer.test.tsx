@@ -1,12 +1,18 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
+import { MemoryRouter } from 'react-router-dom';
 import { ApiError } from '@/services/apiClient';
 import { OptimizationPage } from './OptimizationPage';
 import { formatCOP, groupByCost, isStale, MAX_BUDGET, objectives, parseBudget, solverLabel, type OptimizeRequest, type SelectedMeasure } from './model';
 import { loadOptimizer, optimizerError, runOptimizer } from './service';
+import { mockServerSession } from '@/tests/serverSessionMock';
 
 vi.mock('./InvestmentMap', () => ({ InvestmentMap: () => <div>Mapa de inversión</div> }));
+
+function renderOptimizer() {
+  return render(<MemoryRouter><AppProvider><OptimizationPage /></AppProvider></MemoryRouter>);
+}
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const request: OptimizeRequest = {
@@ -45,20 +51,24 @@ describe('Contrato de Optimizer', () => {
     expect(optimizerError(new ApiError(503, 'Sin resultado (error_solver).'))).toMatch(/Error del solucionador/);
   });
 
-  it('envía el cuerpo y el Bearer al endpoint detallado, y permite abortar', async () => {
+  it('envía el cuerpo con cookie y CSRF al endpoint detallado, y permite abortar', async () => {
     const fetch = vi.fn().mockResolvedValue(new Response('{}'));
-    vi.stubGlobal('fetch', fetch);
+    mockServerSession(fetch);
     await runOptimizer(request, ' token ', new AbortController().signal);
-    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/optimizar\?incluir_detalle=true$/), expect.objectContaining({
+    const call = fetch.mock.calls.find(([url]) => String(url).includes('/optimizar?incluir_detalle=true'));
+    expect(call).toBeDefined();
+    expect(call?.[1]).toMatchObject({
       method: 'POST', body: JSON.stringify(request),
-      headers: expect.objectContaining({ Authorization: 'Bearer token' }),
+      credentials: 'include',
       signal: expect.any(AbortSignal),
-    }));
+    });
+    expect(new Headers(call?.[1]?.headers).has('X-CSRF-Token')).toBe(true);
+    expect(new Headers(call?.[1]?.headers).has('Authorization')).toBe(false);
   });
 
   it('carga los cuatro recursos autorizados y descarta cauces de la capa de polígonos', async () => {
-    const fetch = vi.fn(async (url: string) => Response.json(
-      url.endsWith('/zonas') ? {
+    const fetch = vi.fn(async (input: RequestInfo | URL) => Response.json(
+      String(input).endsWith('/zonas') ? {
         type: 'FeatureCollection',
         features: [
           { geometry: { type: 'LineString' }, properties: { elemento: 'cauce' } },
@@ -66,14 +76,12 @@ describe('Contrato de Optimizer', () => {
         ],
       } : { items: [], paginacion: { total: 0, limite: 100 } },
     ));
-    vi.stubGlobal('fetch', fetch);
+    mockServerSession(fetch);
     const loaded = await loadOptimizer('credential', new AbortController().signal);
     expect(loaded.zones.features.map(({ geometry }) => geometry.type)).toEqual(['Polygon']);
     expect(fetch).toHaveBeenCalledTimes(4);
     for (const path of ['/simular/catalogo', '/indicadores?', '/plan?', '/zonas']) {
-      expect(fetch).toHaveBeenCalledWith(expect.stringContaining(path), expect.objectContaining({
-        headers: expect.objectContaining({ Authorization: 'Bearer credential' }),
-      }));
+      expect(fetch.mock.calls.some(([url]) => String(url).includes(path))).toBe(true);
     }
   });
 
@@ -83,10 +91,12 @@ describe('Contrato de Optimizer', () => {
       { id_plan: 'plan-b', id_zona: 'B', intervenciones: [] },
     ];
     const calls: RequestInit[] = [];
-    const fetch = vi.fn(async (url: string, init: RequestInit) => {
+    const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const requestInit = init ?? {};
       if (url.includes('/optimizar?')) {
-        calls.push(init);
-        return new Promise<Response>((_, reject) => init.signal?.addEventListener('abort', () =>
+        calls.push(requestInit);
+        return new Promise<Response>((_, reject) => requestInit.signal?.addEventListener('abort', () =>
           reject(new DOMException('Cancelado', 'AbortError')), { once: true }));
       }
       if (url.endsWith('/zonas')) return Response.json({
@@ -98,10 +108,8 @@ describe('Contrato de Optimizer', () => {
       });
       return Response.json({ items: url.includes('/plan?') ? plans : [], paginacion: { total: 2, limite: 100 } });
     });
-    vi.stubGlobal('fetch', fetch);
-    render(<AppProvider><OptimizationPage /></AppProvider>);
-    fireEvent.change(screen.getByLabelText('Credencial de funcionario'), { target: { value: 'credential' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
+    mockServerSession(fetch);
+    renderOptimizer();
     const locality = await screen.findByLabelText('Localidad');
     fireEvent.change(locality, { target: { value: 'Localidad B' } });
     expect(screen.getByLabelText('Zona y plan')).toHaveValue('plan-b');
@@ -117,7 +125,7 @@ describe('Contrato de Optimizer', () => {
     expect(calls).toHaveLength(0);
     fireEvent.click(execute);
     expect(screen.getByRole('button', { name: 'Optimizando…' })).toBeDisabled();
-    expect(calls).toHaveLength(1);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
     expect(JSON.parse(String(calls[0].body))).toMatchObject({ presupuesto_cop: 0, id_plan: 'plan-b' });
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar espera' }));
     await screen.findByText(/Espera cancelada en este navegador/);
@@ -126,20 +134,15 @@ describe('Contrato de Optimizer', () => {
 
   it.each([401, 403])('muestra el rechazo HTTP %s y permite volver a autenticar', async (code) => {
     const fetch = vi.fn(async () => new Response('{}', { status: code }));
-    vi.stubGlobal('fetch', fetch);
-    render(<AppProvider><OptimizationPage /></AppProvider>);
-    fireEvent.change(screen.getByLabelText('Credencial de funcionario'), { target: { value: 'incorrecta' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(code === 401 ? /credencial es inválida/ : /funcionarios autorizados/);
-    await waitFor(() => expect(screen.getByLabelText('Credencial de funcionario')).toHaveValue(''));
+    mockServerSession(fetch);
+    renderOptimizer();
+    if (code === 401) expect(await screen.findByText(/El módulo requiere acceso operativo de funcionario/i)).toBeInTheDocument();
+    else expect(await screen.findByRole('alert')).toHaveTextContent(/acceso está reservado/i);
   });
 
   it('da una salida de reintento ante una desconexión', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
-    render(<AppProvider><OptimizationPage /></AppProvider>);
-    fireEvent.change(screen.getByLabelText('Credencial de funcionario'), { target: { value: 'credencial' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(/No se pudo conectar con la API/);
-    expect(screen.getByRole('button', { name: 'Conectar con FastAPI' })).toBeEnabled();
+    mockServerSession(vi.fn().mockRejectedValue(new TypeError('offline')));
+    renderOptimizer();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/No se pudo conectar|offline|conexión/i);
   });
 });

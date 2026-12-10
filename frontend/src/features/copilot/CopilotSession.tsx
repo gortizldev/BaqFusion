@@ -16,7 +16,7 @@ interface Session {
 const CopilotSession = createContext<Session | undefined>(undefined);
 
 export function CopilotSessionProvider({ children }: { children: ReactNode }) {
-  const { officialToken: token, role } = useAppContext();
+  const { sessionUserId: token, role } = useAppContext();
   const [identity, setIdentity] = useState({ role, token });
   const [turns, setTurns] = useState<Turn[]>([]);
   // Clear conversation state before rendering a changed identity.

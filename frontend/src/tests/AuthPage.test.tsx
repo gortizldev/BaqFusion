@@ -1,17 +1,19 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useRoutes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-function renderAuth() {
-  return render(
+function renderAuth(fetch?: typeof globalThis.fetch) {
+  const api = mockServerSession(fetch, { authenticated: false });
+  const view = render(
     <ThemeProvider defaultTheme="light">
       <AppProvider>
         <MemoryRouter initialEntries={['/acceso']}>
@@ -20,55 +22,55 @@ function renderAuth() {
       </AppProvider>
     </ThemeProvider>,
   );
+  return { api, view };
 }
 
-describe('AuthPage (/acceso)', () => {
-  it('indica que el acceso operativo no está conectado y alterna visibilidad de contraseña', async () => {
+describe('Autenticación web con identidad del servidor', () => {
+  it('permite mostrar y ocultar la contraseña', async () => {
     const user = userEvent.setup();
     renderAuth();
-
-    expect(screen.getByText(/backend api-001 pendiente/i)).toBeInTheDocument();
-
-    const passwordInput = screen.getByLabelText(/^contraseña$/i);
-    expect(passwordInput).toHaveAttribute('type', 'password');
-
+    const password = screen.getByLabelText(/^contraseña$/i);
+    expect(password).toHaveAttribute('type', 'password');
     await user.click(screen.getByRole('button', { name: /mostrar contraseña/i }));
-    expect(passwordInput).toHaveAttribute('type', 'text');
-
+    expect(password).toHaveAttribute('type', 'text');
     await user.click(screen.getByRole('button', { name: /ocultar contraseña/i }));
-    expect(passwordInput).toHaveAttribute('type', 'password');
+    expect(password).toHaveAttribute('type', 'password');
   });
 
-  it('valida campos vacíos con alertas accesibles y no guarda credenciales en localStorage', async () => {
+  it('valida campos y autentica mediante cookie sin guardar credenciales web', async () => {
     const user = userEvent.setup();
-    renderAuth();
+    const route = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => Response.json({}));
+    const { api } = renderAuth(route);
 
-    await user.click(
-      screen.getByRole('button', { name: /iniciar sesión institucional/i }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    expect(screen.getByText(/ingresa tu correo electrónico/i)).toBeInTheDocument();
+    expect(screen.getByText(/ingresa tu contraseña/i)).toBeInTheDocument();
 
-    expect(
-      screen.getByText(/ingresa un correo electrónico institucional/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/ingresa tu contraseña para continuar/i),
-    ).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/correo electrónico/i), 'equipo@municipio.gov.co');
+    await user.type(screen.getByLabelText(/^contraseña$/i), 'clave de prueba segura');
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    await user.type(
-      screen.getByLabelText(/correo electrónico/i),
-      'equipo@municipio.gov.co',
-    );
-    await user.type(screen.getByLabelText(/^contraseña$/i), 'demo-no-valida');
-    await user.click(
-      screen.getByRole('button', { name: /iniciar sesión institucional/i }),
-    );
+    expect(await screen.findByText('equipo@municipio.gov.co')).toBeInTheDocument();
+    expect([...Object.keys(window.localStorage), ...Object.keys(window.sessionStorage)].some((key) => /credential|password|token/i.test(key))).toBe(false);
+    const login = api.mock.calls.find(([url, init]) => String(url).endsWith('/auth/login') && init?.method === 'POST');
+    expect(login?.[1]?.credentials).toBe('include');
+    expect(new Headers(login?.[1]?.headers).has('Authorization')).toBe(false);
+  });
 
-    await waitFor(() => {
-      expect(
-        screen.getByText(/el acceso operativo aún no está conectado al backend/i),
-      ).toBeInTheDocument();
-    });
+  it('registra solo una cuenta ciudadana y nunca guarda la contraseña', async () => {
+    const user = userEvent.setup();
+    const route = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => Response.json({}));
+    const { api } = renderAuth(route);
+    await user.click(screen.getByRole('button', { name: /crear cuenta/i }));
+    await user.type(screen.getByLabelText(/correo electrónico/i), 'vecina@example.test');
+    await user.type(screen.getByLabelText(/^contraseña$/i), 'frase segura de prueba');
+    await user.click(screen.getByRole('button', { name: 'Crear cuenta ciudadana' }));
 
-    expect(window.localStorage.length).toBe(0);
+    expect(await screen.findByText('vecina@example.test')).toBeInTheDocument();
+    expect([...Object.keys(window.localStorage), ...Object.keys(window.sessionStorage)].some((key) => /credential|password|token/i.test(key))).toBe(false);
+    const register = api.mock.calls.find(([url, init]) => String(url).endsWith('/auth/register') && init?.method === 'POST');
+    expect(String(register?.[0])).toContain('/auth/register');
+    expect(register?.[1]?.credentials).toBe('include');
+    expect(new Headers(register?.[1]?.headers).has('Authorization')).toBe(false);
   });
 });
