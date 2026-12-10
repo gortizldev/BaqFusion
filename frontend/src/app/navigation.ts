@@ -172,20 +172,14 @@ export const NAV_MODULES: NavModuleItem[] = [
   },
   {
     id: 'reports',
-    path: '/reportes',
+    path: '/informes',
     label: 'Informes',
-    shortDescription:
-      'Exportación de listados priorizados, fichas imprimibles y resúmenes ejecutivos.',
+    shortDescription: 'Generación de PDF y exportación CSV desde el snapshot territorial.',
     group: 'gestion',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'FileBarChart2',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-003 / QA-001',
-    plannedCapabilities: [
-      'Exportación CSV de priorización (id_inmueble, puntaje, nivel, posicion).',
-      'Generación de resúmenes por zona y metas para toma de decisiones.',
-      'Control de privacidad para evitar salida de datos personales.',
-    ],
+    roadmapTask: 'REPORT-001',
   },
   {
     id: 'administration',

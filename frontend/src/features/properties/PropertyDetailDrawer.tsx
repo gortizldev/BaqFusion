@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ReportLink } from '@/features/reports/ReportLink';
 import { useTheme } from '@/app/providers/ThemeContext';
 import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
 import { Badge } from '@/components/ui/badge';
@@ -205,6 +206,9 @@ export function PropertyDetailDrawer({
               ) : null}
             </div>
 
+            <div className="flex flex-wrap justify-end gap-2">
+              {ficha && <ReportLink label="Preparar ficha PDF" report={{ tipo: 'inmueble',
+                id_inmueble: ficha.inmueble.id_inmueble, amenaza: preferredAmenaza ?? undefined }} />}
             <Button
               type="button"
               variant="outline"
@@ -216,6 +220,7 @@ export function PropertyDetailDrawer({
               <X className="h-4 w-4" aria-hidden="true" />
               Cerrar
             </Button>
+            </div>
           </div>
 
           {ficha && activeEvaluacion ? (
