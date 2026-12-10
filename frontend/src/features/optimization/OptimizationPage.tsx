@@ -4,6 +4,7 @@ import { useAppContext } from '@/app/providers/AppContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import type { OptimizerHandoffPayload } from '@/types/session';
 import { AMENAZA_CONTRACT_META } from '@/utils/contractMeta';
 import { formatCOP, isStale, MAX_BUDGET, objectives, parseBudget, QUICK_BUDGETS, type Objective, type OptimizeRequest, type OptimizeResult } from './model';
 import { isAuthorizationError, loadOptimizer, optimizerError, runOptimizer, type OptimizerData } from './service';
@@ -12,13 +13,35 @@ import './optimization.css';
 
 const selectStyle = 'min-h-12 w-full rounded-md border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-ring';
 
-function Workspace({ data, token, onClose, onUnauthorized }: {
-  data: OptimizerData; token: string; onClose: () => void; onUnauthorized: (message: string) => void;
+function Workspace({
+  data,
+  token,
+  handoff,
+  onClearHandoff,
+  onClose,
+  onUnauthorized,
+}: {
+  data: OptimizerData;
+  token: string;
+  handoff: OptimizerHandoffPayload | null;
+  onClearHandoff: () => void;
+  onClose: () => void;
+  onUnauthorized: (message: string) => void;
 }) {
   const [budget, setBudget] = useState('250000000');
   const [objective, setObjective] = useState<Objective>('maximizar_inmuebles_bajan_nivel');
-  const [locality, setLocality] = useState('');
-  const [planId, setPlanId] = useState(data.plans[0]?.id_plan ?? '');
+  const initialPlanMatch = handoff
+    ? data.plans.find((p) => p.id_plan === handoff.id_plan || p.id_zona === handoff.id_zona)
+    : undefined;
+  const [locality, setLocality] = useState(handoff?.localidad ?? '');
+  const [planId, setPlanId] = useState(
+    initialPlanMatch?.id_plan ?? data.plans[0]?.id_plan ?? '',
+  );
+  useEffect(() => {
+    if (handoff && initialPlanMatch) {
+      onClearHandoff();
+    }
+  }, [handoff, initialPlanMatch, onClearHandoff]);
   const [validation, setValidation] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [result, setResult] = useState<OptimizeResult | null>(null);
@@ -182,8 +205,14 @@ function Workspace({ data, token, onClose, onUnauthorized }: {
 }
 
 export function OptimizationPage() {
-  const { role } = useAppContext();
-  const [token, setToken] = useState('');
+  const {
+    role,
+    officialToken,
+    setOfficialToken,
+    clearOfficialToken,
+    optimizerHandoff,
+    clearOptimizerHandoff,
+  } = useAppContext();
   const [data, setData] = useState<OptimizerData | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -193,17 +222,57 @@ export function OptimizationPage() {
   useEffect(() => {
     if (role !== 'funcionario') {
       auth.current?.abort();
+      auth.current = null;
       setLoading(false);
       setData(null);
-      setToken('');
       setError('');
     }
-    return () => auth.current?.abort();
   }, [role]);
+
+  // Conexión automática cuando la sesión compartida ya posee credencial en memoria
+  useEffect(() => {
+    if (role !== 'funcionario' || !officialToken || data) return;
+    if (auth.current && !auth.current.signal.aborted) return;
+    const controller = new AbortController();
+    auth.current = controller;
+    setLoading(true);
+    setError('');
+    loadOptimizer(officialToken, controller.signal)
+      .then((connected) => {
+        if (!controller.signal.aborted) {
+          setData(connected);
+        }
+      })
+      .catch((cause) => {
+        if (controller.signal.aborted) return;
+        if (isAuthorizationError(cause)) {
+          clearOfficialToken();
+        }
+        setError(optimizerError(cause));
+      })
+      .finally(() => {
+        if (auth.current === controller) {
+          auth.current = null;
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      controller.abort();
+      if (auth.current === controller) {
+        auth.current = null;
+      }
+    };
+  }, [role, officialToken, data, clearOfficialToken]);
+
+  useEffect(() => () => {
+    auth.current?.abort();
+    auth.current = null;
+  }, []);
 
   function close(message = '') {
     setData(null);
-    setToken('');
+    clearOfficialToken();
     setError(message);
   }
 
@@ -220,7 +289,7 @@ export function OptimizationPage() {
     try {
       const connected = await loadOptimizer(entered, controller.signal);
       if (!controller.signal.aborted) {
-        setToken(entered);
+        setOfficialToken(entered);
         setData(connected);
       }
     } catch (cause) {
@@ -238,7 +307,7 @@ export function OptimizationPage() {
         <p className="mt-1 text-sm text-muted-foreground">Asignación presupuestaria de medidas preventivas · Datos sintéticos</p></div>
     </header>
     {role !== 'funcionario' ? <p role="status">El módulo requiere acceso operativo de funcionario.</p> :
-      data ? <Workspace data={data} token={token} onClose={() => close()} onUnauthorized={close} /> :
+      data ? <Workspace data={data} token={officialToken} handoff={optimizerHandoff} onClearHandoff={clearOptimizerHandoff} onClose={() => close()} onUnauthorized={close} /> :
         <Card className="max-w-lg">
           <CardHeader><CardTitle id="optimizer-access" className="flex items-center gap-2"><LockKeyhole aria-hidden="true" className="size-4" /> Acceso operativo</CardTitle>
             <CardDescription>Usa la credencial de funcionario de FastAPI, igual que en BAQ Twin.</CardDescription></CardHeader>

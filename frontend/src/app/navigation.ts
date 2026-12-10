@@ -65,9 +65,9 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Medidas propuestas por zona (mitigar, reubicar, vigilar, comunicar) y cobertura.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'ClipboardList',
-    allowedRoles: ['funcionario', 'publico'],
+    allowedRoles: ['funcionario'],
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Plan preventivo estructurado para las 14 zonas territoriales.',
