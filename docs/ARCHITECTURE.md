@@ -37,3 +37,9 @@ Migrar a PostgreSQL/PostGIS cuando concurrencia, índices espaciales o datos ins
 `/api/v1/reports` reutiliza el snapshot activado por FastAPI y sus servicios de riesgo, prevención, Twin, optimización y evidencia ML. El adaptador de Reports valida sesión, permisos de origen, ámbito e identidad del snapshot. Los servicios seleccionan campos permitidos, construyen secciones y exportan en memoria. ReportLab dibuja tablas y gráficos vectoriales en PDF A4. El cliente consume adjuntos autorizados y transfiere parámetros de navegación entre módulos. Los cálculos de riesgo y los escenarios siguen a cargo de Intelligence.
 
 `backend/app/services/reports/access.py` concentra el punto de integración con SEC-002. La credencial operativa de desarrollo conserva su alcance global actual. La política de Reports distingue la capacidad de generar, los permisos de origen y el ámbito territorial. El despliegue institucional requiere conectar el adaptador a los permisos y zonas de la sesión comprobada en servidor. [Documentación de Reports](REPORTS.md)
+
+## Despliegue con Compose
+
+Nginx sirve el build React y reenvía `/api/` a FastAPI en la red privada del proyecto Compose. Solo se publica el puerto HTTP de Nginx, en loopback por defecto. El backend conserva salida HTTPS para QVAC. El snapshot y la evidencia ML se montan en solo lectura y SQLite de BAQ Field reside en un volumen nombrado. La activación del snapshot determina el estado de disponibilidad inicial del backend.
+
+El proxy admite streaming SSE sin buffering. La autenticación de streams y el almacenamiento de identidad, sesiones y alertas se validarán con SEC-002/003 y Citizen/Alerts una vez integrados. [Guía de despliegue](DEPLOYMENT.md)
