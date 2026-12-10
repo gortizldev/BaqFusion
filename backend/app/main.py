@@ -12,9 +12,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from .api.field_visits import router as field_router
 from .api.routes import operations, public
 from .copilot.api import Runtime as CopilotRuntime, router as copilot_router
 from .core.config import Settings
+from .repositories.field_visits import FieldVisitStore
 from .repositories.snapshot import Snapshot
 from .schemas.twin import Error
 from .services.replay import ReplayData
@@ -37,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = config
+        app.state.field_store = FieldVisitStore(config.field_db)
         app.state.snapshot = None
         try:
             app.state.snapshot = Snapshot.load(config)
@@ -56,7 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
                   responses={status: {"model": Error} for status in ERRORS})
-    app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST"],
+    app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST", "PATCH"],
                        allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID"])
 
     def error_response(request: Request, status: int, detail=None, headers=None):
@@ -104,6 +107,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(public)
     app.include_router(operations)
+    app.include_router(field_router)
     app.include_router(copilot_router)
     return app
 

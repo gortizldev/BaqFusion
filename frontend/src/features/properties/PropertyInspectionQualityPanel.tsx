@@ -161,17 +161,17 @@ export function PropertyInspectionQualityPanel({
             </p>
           </div>
 
-          {/* Acceso al futuro módulo de visitas de campo sin simular visitas realizadas */}
+          {/* Acceso a BAQ Field con inmueble preseleccionado */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
             <p className="text-xs text-muted-foreground">
-              La programación de brigadas y el registro de visitas se gestionarán en el
-              módulo de Visitas de campo (sin simular visitas realizadas).
+              Programa o registra la visita técnica de este inmueble en BAQ Field sin sobrescribir
+              el snapshot oficial.
             </p>
             <Link
-              to="/visitas-campo"
+              to={`/visitas-campo?inmueble=${encodeURIComponent(inmueble.id_inmueble)}&accion=programar`}
               className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:brightness-110"
             >
-              <span>Ir a Visitas de campo</span>
+              <span>Programar en BAQ Field</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

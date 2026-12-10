@@ -144,16 +144,16 @@ export const NAV_MODULES: NavModuleItem[] = [
     path: '/visitas-campo',
     label: 'Visitas de campo',
     shortDescription:
-      'Priorización de inspecciones en terreno, incluyendo las 39 construcciones sin inspección válida.',
+      'Gestión operativa de inspecciones en terreno a partir de las prioridades reales de RISK-001.',
     group: 'seguimiento',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Footprints',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-004',
+    roadmapTask: 'FIELD-001',
     plannedCapabilities: [
-      'Agenda sugerida de visitas según tiempo disponible e incertidumbre del registro.',
-      'Ficha resumida imprimible para equipos en territorio.',
-      'Registro de validación humana antes de ejecutar medidas.',
+      'Bandeja priorizada de inspecciones y agenda de visitas sobre SQLite independiente.',
+      'Formulario mobile-first alineado al diccionario DATA-002.',
+      'Revisión técnica posterior sin sobrescribir el snapshot oficial.',
     ],
   },
   {

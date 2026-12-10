@@ -548,6 +548,12 @@ export function PropertyDetailDrawer({
                         Abrir en BAQ Planner
                       </Link>
                       <Link
+                        to={`/visitas-campo?inmueble=${encodeURIComponent(ficha.inmueble.id_inmueble)}&accion=programar`}
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-secondary"
+                      >
+                        Programar inspección
+                      </Link>
+                      <Link
                         to={`/mapa-riesgos?focus=zona:${encodeURIComponent(ficha.inmueble.id_zona_declarada)}`}
                         className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-secondary"
                       >
