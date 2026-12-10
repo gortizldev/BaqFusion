@@ -5,9 +5,9 @@ import { fixture } from './fixtures';
 import type { Configuration, LocalResult, StrategyPreview, TwinCatalog, TwinRequestV1, TwinResponseV1 } from './types';
 
 export type RunResult = { kind: 'ready'; data: LocalResult } | { kind: 'unsupported'; message: string };
-export type SimulationService = (config: Configuration) => Promise<RunResult>;
+export type SimulationService = (config: Configuration, signal: AbortSignal) => Promise<RunResult>;
 
-export const replaySimulation: SimulationService = async (config) => {
+export async function replaySimulation(config: Configuration): Promise<RunResult> {
   const error = validateConfiguration(config);
   if (error) throw new Error(error);
   const preset = findScenario(config);
@@ -17,7 +17,7 @@ export const replaySimulation: SimulationService = async (config) => {
   };
   const entry = fixture.scenarios[preset.id];
   return { kind: 'ready', data: adaptFixture(fixture.baseline, entry.profiles[config.profile], entry.sensitivity) };
-};
+}
 
 export async function postSimulationV1(request: TwinRequestV1, token: string, signal?: AbortSignal) {
   return adaptResponse(await fetchJson<TwinResponseV1>('/simular', {
@@ -57,10 +57,10 @@ export function previewSimulation(catalog: TwinCatalog, token: string, config: C
 }
 
 export function connectedSimulation(catalog: TwinCatalog, token: string): SimulationService {
-  return async (config) => {
+  return async (config, signal) => {
     const result = await fetchJson<LocalResult>('/simular', {
       method: 'POST',
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
       headers: { Authorization: `Bearer ${token}` },
       body: scenarioBody(catalog, config),
     });

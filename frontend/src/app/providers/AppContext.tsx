@@ -62,6 +62,8 @@ export function AppProvider({
 
   const clearOfficialToken = useCallback(() => {
     setOfficialTokenState('');
+    setTwinHandoff(null);
+    setOptimizerHandoff(null);
   }, []);
 
   const clearTwinHandoff = useCallback(() => {
@@ -76,11 +78,9 @@ export function AppProvider({
     setRoleState(nextRole);
     if (nextRole !== 'funcionario') {
       // Garantía en cliente al cambiar de perfil: retira sesión y transferencias operativas en memoria.
-      setOfficialTokenState('');
-      setTwinHandoff(null);
-      setOptimizerHandoff(null);
+      clearOfficialToken();
     }
-  }, []);
+  }, [clearOfficialToken]);
 
   const value = useMemo<AppContextValue>(
     () => ({

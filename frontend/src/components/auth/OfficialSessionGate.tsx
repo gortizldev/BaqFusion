@@ -25,7 +25,7 @@ interface OfficialSessionGateProps {
  */
 export function OfficialSessionGate({
   moduleName,
-  description = 'Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con BAQ Planner, BAQ Twin y BAQ Optimizer.',
+  description = 'Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con BAQ Planner, BAQ Twin, BAQ Optimizer, BAQ Monitor y BAQ TimeLens.',
   loading = false,
   error = '',
   onConnect,

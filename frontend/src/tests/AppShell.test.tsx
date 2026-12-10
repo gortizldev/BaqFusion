@@ -79,7 +79,7 @@ describe('AppShell y navegación principal', () => {
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
     await user.click(
-      within(nav).getByRole('link', { name: /^monitoreo$/i }),
+      within(nav).getByRole('link', { name: /^visitas de campo$/i }),
     );
 
     expect(screen.getByText(/pendiente de implementación/i)).toBeInTheDocument();

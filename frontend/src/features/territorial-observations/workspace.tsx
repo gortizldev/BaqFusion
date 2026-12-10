@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useId, useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
+import { useAppContext } from '@/app/providers/AppContext';
+import { OfficialSessionGate, OfficialSessionStatusBar } from '@/components/auth/OfficialSessionGate';
+import { isAuthRejectionError, isUnauthorizedError } from '@/types/session';
 import { ApiError } from '@/services/apiClient';
 
 export function authorizationMessage(error: unknown) {
-  if (error instanceof ApiError && error.status === 401) return 'Credencial inválida. Ingresa una credencial de funcionario.';
-  if (error instanceof ApiError && error.status === 403) return 'La API requiere acceso de funcionario autorizado.';
+  if (isUnauthorizedError(error)) return 'Credencial inválida. Ingresa una credencial de funcionario.';
+  if (isAuthRejectionError(error)) return 'La API requiere acceso de funcionario autorizado.';
   return '';
 }
 
@@ -24,7 +26,11 @@ export function useObservationRequest<T>(load: (signal: AbortSignal) => Promise<
     const controller = new AbortController();
     load(controller.signal).then(
       (data) => { if (!controller.signal.aborted) setResult({ load, attempt, data }); },
-      (error: unknown) => { if (!controller.signal.aborted) setResult({ load, attempt, error }); },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        controller.abort();
+        setResult({ load, attempt, error });
+      },
     );
     return () => controller.abort();
   }, [load, attempt]);
@@ -34,18 +40,17 @@ export function useObservationRequest<T>(load: (signal: AbortSignal) => Promise<
   };
 }
 
-// Replace this credential boundary with the shared authenticated session once available.
 export function ObservationWorkspace({ title, description, icon: Icon, Workspace }: {
   title: string; description: string; icon: ComponentType<{ className?: string }>;
   Workspace: ComponentType<{ token: string; onUnauthorized: (message: string) => void }>;
 }) {
-  const [token, setToken] = useState('');
+  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
   const [message, setMessage] = useState('');
-  const credentialId = useId();
   const close = useCallback((reason = '') => {
-    setToken('');
+    clearOfficialToken();
     setMessage(reason);
-  }, []);
+  }, [clearOfficialToken]);
+  const active = role === 'funcionario' && !!officialToken;
   return <div className="space-y-5">
     <header className="flex flex-wrap items-start justify-between gap-4 rounded-xl border bg-card p-5">
       <div>
@@ -53,25 +58,14 @@ export function ObservationWorkspace({ title, description, icon: Icon, Workspace
         <h1 className="my-1 flex items-center gap-2 text-2xl font-semibold"><span aria-hidden="true"><Icon className="size-6" /></span>{title}</h1>
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
-      {token && <Button variant="outline" onClick={() => close()}>Cerrar acceso</Button>}
+      {active && <OfficialSessionStatusBar onLogout={() => close()} />}
     </header>
-    {token ? <Workspace token={token} onUnauthorized={close} /> : <Panel title="Acceso de funcionario">
-      {message && <p role="alert">{message}</p>}
-      <form className="flex flex-wrap items-end gap-3" onSubmit={(event) => {
-        event.preventDefault();
-        const field = event.currentTarget.elements.namedItem('credential') as HTMLInputElement;
-        if (field.value.trim()) {
-          setToken(field.value.trim());
-          setMessage('');
-          event.currentTarget.reset();
-        }
-      }}>
-        <label htmlFor={credentialId} className="grid gap-1 text-sm">Credencial de desarrollo
-          <Input id={credentialId} name="credential" type="password" required autoComplete="off" />
-        </label>
-        <Button type="submit">Consultar FastAPI</Button>
-      </form>
-    </Panel>}
+    {role !== 'funcionario' ? <p role="status">El módulo requiere acceso operativo de funcionario.</p> :
+      active ? <Workspace token={officialToken} onUnauthorized={close} /> :
+      <OfficialSessionGate moduleName={title} error={message} onConnect={(token) => {
+        setMessage('');
+        setOfficialToken(token);
+      }} />}
   </div>;
 }
 

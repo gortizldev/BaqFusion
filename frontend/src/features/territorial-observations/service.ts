@@ -1,3 +1,4 @@
+import { buildBearerHeaders } from '@/types/session';
 import { fetchJson } from '@/services/apiClient';
 import type { GeoJsonFeatureCollection, GeoJsonLineString, GeoJsonPolygon, MetaContratoDTO, ZonaOperativaProperties, IndicadorOperativoItemDTO } from '@/types/contracts';
 
@@ -11,7 +12,7 @@ type TerritoryProperties = Omit<ZonaOperativaProperties, 'elemento'> & { element
 
 export function operationsRequest(token: string, signal: AbortSignal): RequestInit {
   return {
-    headers: { Authorization: `Bearer ${token}` },
+    headers: buildBearerHeaders(token),
     signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
   };
 }

@@ -12,6 +12,10 @@ import { loadMonitor, loadZoneProperties, type Episode } from './service';
 
 type Data = Awaited<ReturnType<typeof loadMonitor>>;
 
+function matchesTerritory(threshold: Data['replay']['umbrales'][number], zoneId: string, hazard: string) {
+  return (!zoneId || threshold.id_zona === zoneId) && (!hazard || threshold.amenaza === hazard);
+}
+
 function MonitorAccess({ token, onUnauthorized }: { token: string; onUnauthorized: (reason: string) => void }) {
   const load = useCallback((signal: AbortSignal) => loadMonitor(token, signal), [token]);
   const { data, error, retry } = useObservationRequest(load);
@@ -48,13 +52,17 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
   const index = Math.max(0, filtered.findIndex((frame) => frame.referencia === instant));
   const frame = filtered[index];
   const activeInstant = frame?.referencia ?? '';
-  const scopedThresholds = useMemo(() => replay.umbrales.filter((threshold) =>
-    (!zone || threshold.id_zona === zone) && (!threat || threshold.amenaza === threat)
-    && (!station || replay.zonas_cubiertas[threshold.id_zona]?.includes(station))), [replay, zone, station, threat]);
+  const territorialThresholds = useMemo(() => replay.umbrales.filter((threshold) =>
+    matchesTerritory(threshold, zone, threat)), [replay, zone, threat]);
+  const availableStations = useMemo(() => replay.estaciones.filter((item) =>
+    !(zone || threat) || territorialThresholds.some((threshold) =>
+      replay.zonas_cubiertas[threshold.id_zona]?.includes(item.id_estacion))),
+  [replay, territorialThresholds, zone, threat]);
+  const scopedThresholds = useMemo(() => territorialThresholds.filter((threshold) =>
+    !station || replay.zonas_cubiertas[threshold.id_zona]?.includes(station)), [replay, territorialThresholds, station]);
   const scopedZoneIds = useMemo(() => new Set(scopedThresholds.map((threshold) => threshold.id_zona)), [scopedThresholds]);
-  const stations = useMemo(() => replay.estaciones.filter((item) => (!station || item.id_estacion === station) &&
-    (!(zone || threat) || scopedThresholds.some((threshold) => replay.zonas_cubiertas[threshold.id_zona]?.includes(item.id_estacion)))),
-  [replay, scopedThresholds, station, zone, threat]);
+  const stations = useMemo(() => availableStations.filter((item) => !station || item.id_estacion === station),
+    [availableStations, station]);
   const stationIds = useMemo(() => new Set(stations.map((item) => item.id_estacion)), [stations]);
   const episodes = useMemo(() => replay.episodios.filter((episode) =>
     scopedZoneIds.has(episode.apertura.umbral.id_zona) &&
@@ -83,11 +91,11 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
   const presentation = useMemo(() => Object.fromEntries(replay.umbrales.map((threshold) => {
     const condition = frame?.zonas.find((entry) => entry.id_zona === threshold.id_zona);
     const style = conditionStyle[condition?.estado ?? 'informacion_insuficiente'];
-    const open = replay.episodios.find((episode) => episode.apertura.umbral.id_zona === threshold.id_zona
+    const open = episodes.find((episode) => episode.apertura.umbral.id_zona === threshold.id_zona
       && frame?.episodios_abiertos[episode.id_alerta]);
     const label = open && frame ? style.label + ' · ' + episodeLabels[frame.episodios_abiertos[open.id_alerta]] : style.label;
     return [threshold.id_zona, scopedZoneIds.has(threshold.id_zona) ? { ...style, label } : { color: '#64748b', label: 'Fuera del filtro territorial' }];
-  })), [frame, replay.umbrales, replay.episodios, scopedZoneIds]);
+  })), [frame, replay.umbrales, episodes, scopedZoneIds]);
   const stationMap = useMemo(() => ({
     type: 'FeatureCollection' as const,
     features: stations.map((item) => ({
@@ -116,6 +124,29 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
     setPlaying(false);
     setInstant(value);
   }
+  function updateTerritory(nextZone: string, nextThreat: string) {
+    setZone(nextZone);
+    setThreat(nextThreat);
+    setEpisodeId('');
+    if (station && (nextZone || nextThreat) && !replay.umbrales.some((threshold) =>
+      matchesTerritory(threshold, nextZone, nextThreat) &&
+      replay.zonas_cubiertas[threshold.id_zona]?.includes(station))) {
+      setStation('');
+    }
+  }
+  function selectZone(nextZone: string) {
+    const hazard = replay.umbrales.find((item) => item.id_zona === nextZone)?.amenaza;
+    updateTerritory(nextZone, hazard && threat !== hazard ? '' : threat);
+  }
+  function selectThreat(nextThreat: string) {
+    const compatible = !nextThreat || replay.umbrales.some((item) =>
+      item.id_zona === zone && item.amenaza === nextThreat);
+    updateTerritory(compatible ? zone : '', nextThreat);
+  }
+  function selectStation(nextStation: string) {
+    setStation(nextStation);
+    setEpisodeId('');
+  }
   function jump(episode: Episode, restrict = false) {
     const start = episode.inicio.slice(0, 10);
     if (restrict) {
@@ -128,7 +159,7 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
       setTo('');
     }
     seek(episode.inicio);
-    setZone(episode.apertura.umbral.id_zona);
+    selectZone(episode.apertura.umbral.id_zona);
     setEpisodeId(episode.id_alerta);
   }
   function updatePeriod(set: (value: string) => void, value: string) {
@@ -137,20 +168,22 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
     set(value);
   }
 
+  if (authorization) return null;
+
   return <>
     <Panel title="Reproducción de septiembre de 2026">
       <p className="text-sm text-muted-foreground">{hourLabel(replay.inicio)} al {hourLabel(replay.fin)} · Hora de origen. Zona horaria e interpretación física de la etiqueta sin confirmar.</p>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <Field label="Desde">{(id) => <input id={id} className={controlClass} type="date" value={from} min={replay.inicio.slice(0, 10)} max={to || replay.fin.slice(0, 10)} onChange={(event) => updatePeriod(setFrom, event.target.value)} />}</Field>
         <Field label="Hasta">{(id) => <input id={id} className={controlClass} type="date" value={to} min={from || replay.inicio.slice(0, 10)} max={replay.fin.slice(0, 10)} onChange={(event) => updatePeriod(setTo, event.target.value)} />}</Field>
-        <Field label="Zona territorial">{(id) => <select id={id} className={controlClass} value={zone} onChange={(event) => setZone(event.target.value)}>
+        <Field label="Zona territorial">{(id) => <select id={id} className={controlClass} value={zone} onChange={(event) => selectZone(event.target.value)}>
           <option value="">Todas las zonas</option>{replay.umbrales.map((item) => <option key={item.id_zona} value={item.id_zona}>{item.id_zona}</option>)}
         </select>}</Field>
-        <Field label="Amenaza">{(id) => <select id={id} className={controlClass} value={threat} onChange={(event) => setThreat(event.target.value)}>
+        <Field label="Amenaza">{(id) => <select id={id} className={controlClass} value={threat} onChange={(event) => selectThreat(event.target.value)}>
           <option value="">Todas las amenazas</option>{Object.entries(AMENAZA_CONTRACT_META).map(([key, info]) => <option key={key} value={key}>{info.label}</option>)}
         </select>}</Field>
-        <Field label="Estación">{(id) => <select id={id} className={controlClass} value={station} onChange={(event) => setStation(event.target.value)}>
-          <option value="">Todas las estaciones</option>{replay.estaciones.map((item) => <option key={item.id_estacion} value={item.id_estacion}>{item.id_estacion} · {item.nombre}</option>)}
+        <Field label="Estación">{(id) => <select id={id} className={controlClass} value={station} onChange={(event) => selectStation(event.target.value)}>
+          <option value="">Todas las estaciones</option>{availableStations.map((item) => <option key={item.id_estacion} value={item.id_estacion}>{item.id_estacion} · {item.nombre}</option>)}
         </select>}</Field>
       </div>
       {interval && <Button variant="ghost" onClick={() => { setInterval(undefined); setFrom(''); setTo(''); }}>
@@ -179,10 +212,10 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
     </Panel>
     <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <Panel title="Mapa ambiental">
-        <TerritoryMap territory={territory} stations={stationMap} presentation={presentation} zone={zone} onZone={setZone} onStation={setStation}
+        <TerritoryMap territory={territory} stations={stationMap} presentation={presentation} zone={zone} onZone={selectZone} onStation={selectStation}
           properties={properties.data} onProperty={(id) => navigate(`/inmuebles/${encodeURIComponent(id)}`)} />
         {zone && <Button variant="outline" aria-pressed={showProperties} onClick={() => setShowProperties(!showProperties)}>Inmuebles operativos de la zona</Button>}
-        {zone && showProperties && properties.error != null && !authorization && <RequestError error={properties.error} retry={properties.retry} />}
+        {zone && showProperties && properties.error != null && <RequestError error={properties.error} retry={properties.retry} />}
         {zone && showProperties && properties.error == null && !properties.data && <p role="status">Cargando inmuebles autorizados…</p>}
         {properties.data?.features.length === 0 && <p>Sin inmuebles con ubicación para la zona.</p>}
         <ul aria-label="Leyenda de estados territoriales" className="flex flex-wrap gap-3 text-sm">
@@ -207,7 +240,7 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
         </>}
         <ul className="divide-y text-sm" aria-label="Estado de cada zona">
           {activeZones.map((item) => <li key={item.id_zona} className="py-1">
-            <button className="min-h-8 text-left underline" onClick={() => setZone(item.id_zona)}>{item.id_zona}</button>
+            <button className="min-h-8 text-left underline" onClick={() => selectZone(item.id_zona)}>{item.id_zona}</button>
             {' · '}{conditionStyle[item.estado].label}
           </li>)}
         </ul>
@@ -235,7 +268,7 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
         {stations.map((item) => {
           const observation = frame?.observaciones.find((row) => row.id_estacion === item.id_estacion);
           return <article key={item.id_estacion} className="space-y-2 rounded-lg border p-3 text-sm">
-            <h3><button className="min-h-8 text-left font-semibold underline" aria-pressed={station === item.id_estacion} onClick={() => setStation(station ? '' : item.id_estacion)}>
+            <h3><button className="min-h-8 text-left font-semibold underline" aria-pressed={station === item.id_estacion} onClick={() => selectStation(station ? '' : item.id_estacion)}>
               {item.id_estacion} · {item.nombre}</button></h3>
             <p>{item.latitud}, {item.longitud} · EPSG:4326</p>
             <p>Cobertura · {Object.entries(replay.zonas_cubiertas).filter(([, ids]) => ids.includes(item.id_estacion)).map(([id]) => id).join(', ') || 'Sin cobertura'}</p>
@@ -254,7 +287,7 @@ function Monitor({ data, token, onUnauthorized }: { data: Data; token: string; o
     <Panel title="Evolución y comparación de precipitaciones">
       <RainChart frames={filtered} stations={stations} instant={activeInstant} onInstant={seek} windows={replay.ventanas_horas} threshold={selectedThreshold} episodeStarts={starts} />
     </Panel>
-    <Episodes episodes={episodes} open={frame?.episodios_abiertos ?? {}} selected={selectedEpisode}
+    <Episodes episodes={episodes} open={Object.fromEntries(activeEpisodes.map(({ id_alerta }) => [id_alerta, frame.episodios_abiertos[id_alerta]]))} selected={selectedEpisode}
       onSelect={jump} onInterval={(episode) => jump(episode, true)} source={source} />
   </>;
 }
