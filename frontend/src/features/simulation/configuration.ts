@@ -42,7 +42,7 @@ export const candidates = [...new Map(scenarios.flatMap(({ id }) =>
 export const initialConfiguration = scenarios.find(({ id }) => id === 'inundacion')!.config;
 
 export function configurationKey(config: Configuration) {
-  return JSON.stringify([config.zone, [...config.hazards].sort(), [...config.measures].sort(), config.profile]);
+  return JSON.stringify([config.zone, [...config.hazards].sort(), [...config.measures].sort(), config.profile, [...(config.strategies ?? [])].sort(), !!config.acceptConditions]);
 }
 
 export function findScenario(config: Configuration) {
@@ -50,8 +50,8 @@ export function findScenario(config: Configuration) {
     configurationKey({ ...preset, profile: config.profile }) === configurationKey(config));
 }
 
-export function availableMeasures(config: Configuration) {
-  return candidates.filter((measure) =>
+export function availableMeasures(config: Configuration, source = candidates) {
+  return source.filter((measure) =>
     (!config.zone || config.zone === measure.id_zona) && config.hazards.includes(measure.tipo_amenaza));
 }
 
@@ -61,9 +61,10 @@ export function measuresConflict(a: Measure, b: Measure) {
   return sameScope && (a.incompatible_con.includes(b.id_medida) || b.incompatible_con.includes(a.id_medida));
 }
 
-export function validateConfiguration(config: Configuration): string | null {
+export function validateConfiguration(config: Configuration, source = candidates): string | null {
+  if (config.measures.length > 32) return 'Selecciona hasta 32 medidas.';
   if (!config.hazards.length) return 'Selecciona al menos una amenaza.';
-  const selected = availableMeasures(config).filter((measure) => config.measures.includes(measure.id_intervencion));
+  const selected = availableMeasures(config, source).filter((measure) => config.measures.includes(measure.id_intervencion));
   if (selected.length !== config.measures.length) return 'Las medidas deben corresponder a la zona y las amenazas seleccionadas.';
   if (selected.some((a, index) => selected.slice(index + 1).some((b) => measuresConflict(a, b)))) {
     return 'Hay medidas mutuamente excluyentes para un mismo objetivo.';

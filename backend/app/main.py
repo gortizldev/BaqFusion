@@ -1,0 +1,103 @@
+import json
+import logging
+from contextlib import asynccontextmanager
+from time import perf_counter
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from .api.routes import operations, public
+from .core.config import Settings
+from .repositories.snapshot import Snapshot
+from .schemas.twin import Error
+from .services.replay import ReplayData
+
+log = logging.getLogger("uvicorn.error")
+ERRORS = {
+    401: ("no_autenticado", "Se requiere una credencial válida de funcionario."),
+    404: ("no_encontrado", "El recurso solicitado no existe."),
+    422: ("solicitud_invalida", "Revisa los parámetros y la configuración solicitada."),
+    429: ("datos_no_disponibles", "Hay simulaciones en curso. Intenta nuevamente."),
+    503: ("datos_no_disponibles", "El snapshot territorial no está disponible."),
+}
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    config = settings or Settings.from_env()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.settings = config
+        app.state.snapshot = None
+        try:
+            app.state.snapshot = Snapshot.load(config)
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
+            log.error(json.dumps(dict(evento="snapshot_rechazado", tipo=type(error).__name__)))
+        app.state.replay = None
+        if app.state.snapshot is not None:
+            try:
+                app.state.replay = ReplayData.load(config.data, app.state.snapshot)
+            except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
+                log.error(json.dumps(dict(evento="replay_rechazado", tipo=type(error).__name__)))
+        yield
+        app.state.replay = None
+        app.state.snapshot = None
+
+    app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
+                  responses={status: {"model": Error} for status in ERRORS})
+    app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST"],
+                       allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID"])
+
+    def error_response(request: Request, status: int, detail=None, headers=None):
+        code, message = ERRORS.get(status, ("error_interno", "No se pudo completar la solicitud."))
+        return JSONResponse(Error(codigo=code, mensaje=detail or message,
+                                  id_solicitud=request.state.request_id).model_dump(), status, headers=headers)
+
+    @app.middleware("http")
+    async def request_context(request: Request, call_next):
+        started = perf_counter()
+        request.state.request_id = uuid4().hex
+        try:
+            response = await call_next(request)
+        except Exception as error:
+            log.error(json.dumps(dict(evento="error_solicitud", id_solicitud=request.state.request_id,
+                                      tipo=type(error).__name__)))
+            response = error_response(request, 500)
+        response.headers["X-Request-ID"] = request.state.request_id
+        if request.headers.get("authorization"):
+            response.headers["Cache-Control"] = "no-store"
+        log.info(json.dumps(dict(evento="solicitud", id_solicitud=request.state.request_id,
+                                 metodo=request.method, estado=response.status_code,
+                                 duracion_ms=round((perf_counter() - started) * 1000, 2))))
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, _error: RequestValidationError):
+        return error_response(request, 422)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, error: HTTPException):
+        detail = error.detail if error.status_code in (422, 503) and error.detail not in ("Unprocessable Entity", "Service Unavailable") else None
+        return error_response(request, error.status_code, detail, error.headers)
+
+    @app.get("/health")
+    def health():
+        return {"estado": "ok"}
+
+    @app.get("/ready")
+    def readiness(request: Request):
+        snapshot = request.app.state.snapshot
+        if snapshot is None:
+            raise HTTPException(503)
+        return {"estado": "listo", "snapshot": snapshot.provider.snapshot}
+
+    app.include_router(public)
+    app.include_router(operations)
+    return app
+
+
+app = create_app()

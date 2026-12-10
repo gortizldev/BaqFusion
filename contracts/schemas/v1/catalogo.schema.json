@@ -664,6 +664,12 @@
         },
         "calidad": {
           "$ref": "#/$defs/DataConfidence"
+        },
+        "evaluaciones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvaluacionRiesgo"
+          }
         }
       },
       "required": [
@@ -2200,6 +2206,114 @@
         },
         "meta": {
           "$ref": "#/$defs/Meta"
+        },
+        "resumen": {
+          "type": "object",
+          "properties": {
+            "inmuebles_unicos": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "personas": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "personas_conocidas": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inmuebles_poblacion_desconocida": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evaluaciones": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evaluaciones_calculadas": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evaluaciones_no_evaluables": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evaluaciones_por_nivel": {
+              "type": "object",
+              "properties": {
+                "bajo": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "moderado": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "alto": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "critico": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "bajo",
+                "moderado",
+                "alto",
+                "critico"
+              ],
+              "additionalProperties": false
+            },
+            "prioridades_inspeccion": {
+              "type": "object",
+              "properties": {
+                "urgente": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "alta": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "media": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "baja": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "urgente",
+                "alta",
+                "media",
+                "baja"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "inmuebles_unicos",
+            "personas",
+            "personas_conocidas",
+            "inmuebles_poblacion_desconocida",
+            "evaluaciones",
+            "evaluaciones_calculadas",
+            "evaluaciones_no_evaluables",
+            "evaluaciones_por_nivel",
+            "prioridades_inspeccion"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2329,6 +2443,75 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "detalle_candidata": {
+          "type": "object",
+          "properties": {
+            "estado": {
+              "type": "string"
+            },
+            "restricciones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dependencias": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "informacion_para_ejecucion": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "revision_profesional": {
+              "type": "boolean"
+            },
+            "posicion_riesgo": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "estado_seleccion": {
+              "const": "candidata"
+            },
+            "estado_costo": {
+              "type": "string"
+            },
+            "costo_unitario_cop": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "estado",
+            "restricciones",
+            "dependencias",
+            "informacion_para_ejecucion",
+            "revision_profesional",
+            "posicion_riesgo",
+            "estado_seleccion",
+            "estado_costo",
+            "costo_unitario_cop"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2722,6 +2905,37 @@
         },
         "meta": {
           "$ref": "#/$defs/Meta"
+        },
+        "detalle_solver": {
+          "type": "object",
+          "properties": {
+            "milp": {
+              "type": "object"
+            },
+            "voraz": {
+              "type": "object"
+            },
+            "sensibilidad": {
+              "type": "object"
+            },
+            "restricciones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "limite_solver_segundos": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "milp",
+            "voraz",
+            "sensibilidad",
+            "restricciones",
+            "limite_solver_segundos"
+          ]
         }
       },
       "required": [
@@ -3078,6 +3292,69 @@
         },
         "meta": {
           "$ref": "#/$defs/Meta"
+        },
+        "replay": {
+          "type": "object",
+          "properties": {
+            "modo": {
+              "const": "reproduccion_historica"
+            },
+            "inicio": {
+              "type": "string"
+            },
+            "fin": {
+              "type": "string"
+            },
+            "zona_horaria": {
+              "type": "null"
+            },
+            "ventanas_horas": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "estaciones": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "zonas_cubiertas": {
+              "type": "object"
+            },
+            "acumulaciones": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "umbrales": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "episodios": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "modo",
+            "inicio",
+            "fin",
+            "zona_horaria",
+            "ventanas_horas",
+            "estaciones",
+            "zonas_cubiertas",
+            "acumulaciones",
+            "umbrales",
+            "episodios"
+          ]
         }
       },
       "required": [
@@ -3116,6 +3393,806 @@
         "id_solicitud"
       ],
       "additionalProperties": false
+    },
+    "DynamicSimulation": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "id_zona": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id Zona"
+        },
+        "amenazas": {
+          "items": {
+            "enum": [
+              "inundacion",
+              "deslizamiento",
+              "incendio_forestal"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Amenazas",
+          "type": "array"
+        },
+        "ids_intervencion": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Ids Intervencion",
+          "type": "array"
+        },
+        "ids_plan": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 14,
+          "title": "Ids Plan",
+          "type": "array"
+        },
+        "perfil": {
+          "default": "intermedio",
+          "enum": [
+            "conservador",
+            "intermedio",
+            "optimista"
+          ],
+          "title": "Perfil",
+          "type": "string"
+        },
+        "ids_estrategia": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 18,
+          "title": "Ids Estrategia",
+          "type": "array"
+        },
+        "aceptar_validacion_condicionada": {
+          "default": false,
+          "title": "Aceptar Validacion Condicionada",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "snapshot",
+        "amenazas",
+        "ids_intervencion"
+      ],
+      "title": "DynamicSimulation",
+      "type": "object"
+    },
+    "SensitivityOutcome": {
+      "properties": {
+        "reduccion_indice": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reduccion Indice"
+        },
+        "inmuebles_bajan": {
+          "title": "Inmuebles Bajan",
+          "type": "integer"
+        },
+        "altas_reducidas": {
+          "title": "Altas Reducidas",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reduccion_indice",
+        "inmuebles_bajan",
+        "altas_reducidas"
+      ],
+      "title": "SensitivityOutcome",
+      "type": "object"
+    },
+    "SimulationComparison": {
+      "properties": {
+        "id_inmueble": {
+          "title": "Id Inmueble",
+          "type": "string"
+        },
+        "id_zona": {
+          "title": "Id Zona",
+          "type": "string"
+        },
+        "tipo_amenaza": {
+          "enum": [
+            "inundacion",
+            "deslizamiento",
+            "incendio_forestal"
+          ],
+          "title": "Tipo Amenaza",
+          "type": "string"
+        },
+        "puntaje_antes": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Puntaje Antes"
+        },
+        "puntaje_despues": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Puntaje Despues"
+        },
+        "nivel_antes": {
+          "anyOf": [
+            {
+              "enum": [
+                "bajo",
+                "moderado",
+                "alto",
+                "critico"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nivel Antes"
+        },
+        "nivel_despues": {
+          "anyOf": [
+            {
+              "enum": [
+                "bajo",
+                "moderado",
+                "alto",
+                "critico"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nivel Despues"
+        },
+        "reduccion_absoluta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reduccion Absoluta"
+        },
+        "reduccion_relativa_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reduccion Relativa Pct"
+        },
+        "estado_antes": {
+          "title": "Estado Antes",
+          "type": "string"
+        },
+        "estado_despues": {
+          "title": "Estado Despues",
+          "type": "string"
+        },
+        "motivo_evaluacion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Motivo Evaluacion"
+        },
+        "componentes_modificados": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "title": "Componentes Modificados",
+          "type": "object"
+        },
+        "intervenciones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intervenciones",
+          "type": "array"
+        },
+        "supuestos_aplicados": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Supuestos Aplicados",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id_inmueble",
+        "id_zona",
+        "tipo_amenaza",
+        "puntaje_antes",
+        "puntaje_despues",
+        "nivel_antes",
+        "nivel_despues",
+        "reduccion_absoluta",
+        "reduccion_relativa_pct",
+        "estado_antes",
+        "estado_despues",
+        "motivo_evaluacion",
+        "componentes_modificados",
+        "intervenciones",
+        "supuestos_aplicados"
+      ],
+      "title": "SimulationComparison",
+      "type": "object"
+    },
+    "DynamicResult": {
+      "properties": {
+        "escenario_hipotetico": {
+          "const": true,
+          "title": "Escenario Hipotetico",
+          "type": "boolean"
+        },
+        "solicitud": {
+          "$ref": "#/$defs/DynamicSimulation"
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "indicators": {
+          "additionalProperties": true,
+          "title": "Indicators",
+          "type": "object"
+        },
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/SimulationComparison"
+          },
+          "title": "Comparisons",
+          "type": "array"
+        },
+        "movements": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Movements",
+          "type": "array"
+        },
+        "sensitivity": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SensitivityOutcome"
+          },
+          "propertyNames": {
+            "enum": [
+              "conservador",
+              "intermedio",
+              "optimista"
+            ]
+          },
+          "title": "Sensitivity",
+          "type": "object"
+        },
+        "advertencias": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Advertencias",
+          "type": "array"
+        },
+        "tiempo_motor_ms": {
+          "title": "Tiempo Motor Ms",
+          "type": "number"
+        },
+        "resolucion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrategyResolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "escenario_hipotetico",
+        "solicitud",
+        "meta",
+        "metadata",
+        "indicators",
+        "comparisons",
+        "movements",
+        "sensitivity",
+        "advertencias",
+        "tiempo_motor_ms"
+      ],
+      "title": "DynamicResult",
+      "type": "object"
+    },
+    "ResolvedMeasure": {
+      "properties": {
+        "id_intervencion": {
+          "title": "Id Intervencion",
+          "type": "string"
+        },
+        "id_medida": {
+          "title": "Id Medida",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "ids_estrategia": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ids Estrategia",
+          "type": "array"
+        },
+        "requiere_validacion": {
+          "title": "Requiere Validacion",
+          "type": "boolean"
+        },
+        "dependencias": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencias",
+          "type": "array"
+        },
+        "validaciones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validaciones",
+          "type": "array"
+        },
+        "restricciones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Restricciones",
+          "type": "array"
+        },
+        "revision_profesional": {
+          "title": "Revision Profesional",
+          "type": "boolean"
+        },
+        "alcance": {
+          "title": "Alcance",
+          "type": "string"
+        },
+        "tipo_amenaza": {
+          "enum": [
+            "inundacion",
+            "deslizamiento",
+            "incendio_forestal"
+          ],
+          "title": "Tipo Amenaza",
+          "type": "string"
+        },
+        "id_zona": {
+          "title": "Id Zona",
+          "type": "string"
+        },
+        "objetivo": {
+          "title": "Objetivo",
+          "type": "string"
+        },
+        "costo_cop": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Costo Cop"
+        }
+      },
+      "required": [
+        "id_intervencion",
+        "id_medida",
+        "nombre",
+        "ids_estrategia",
+        "requiere_validacion",
+        "dependencias",
+        "validaciones",
+        "restricciones",
+        "revision_profesional",
+        "alcance",
+        "tipo_amenaza",
+        "id_zona",
+        "objetivo",
+        "costo_cop"
+      ],
+      "title": "ResolvedMeasure",
+      "type": "object"
+    },
+    "StrategyCosts": {
+      "properties": {
+        "estado": {
+          "title": "Estado",
+          "type": "string"
+        },
+        "subtotal_conocido_cop": {
+          "title": "Subtotal Conocido Cop",
+          "type": "integer"
+        },
+        "costo_total_cop": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Costo Total Cop"
+        },
+        "lineas_conocidas": {
+          "title": "Lineas Conocidas",
+          "type": "integer"
+        },
+        "lineas_pendientes": {
+          "title": "Lineas Pendientes",
+          "type": "integer"
+        },
+        "lineas_no_aplicables": {
+          "title": "Lineas No Aplicables",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "estado",
+        "subtotal_conocido_cop",
+        "costo_total_cop",
+        "lineas_conocidas",
+        "lineas_pendientes",
+        "lineas_no_aplicables"
+      ],
+      "title": "StrategyCosts",
+      "type": "object"
+    },
+    "StrategyCoverage": {
+      "properties": {
+        "inmuebles": {
+          "title": "Inmuebles",
+          "type": "integer"
+        },
+        "personas": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Personas"
+        },
+        "personas_conocidas": {
+          "title": "Personas Conocidas",
+          "type": "integer"
+        },
+        "inmuebles_con_poblacion_desconocida": {
+          "title": "Inmuebles Con Poblacion Desconocida",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "inmuebles",
+        "personas",
+        "personas_conocidas",
+        "inmuebles_con_poblacion_desconocida"
+      ],
+      "title": "StrategyCoverage",
+      "type": "object"
+    },
+    "StrategyResolution": {
+      "properties": {
+        "medidas": {
+          "items": {
+            "$ref": "#/$defs/ResolvedMeasure"
+          },
+          "title": "Medidas",
+          "type": "array"
+        },
+        "ids_plan": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ids Plan",
+          "type": "array"
+        },
+        "bloqueos": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bloqueos",
+          "type": "array"
+        },
+        "requiere_confirmacion": {
+          "title": "Requiere Confirmacion",
+          "type": "boolean"
+        },
+        "limite_medidas": {
+          "title": "Limite Medidas",
+          "type": "integer"
+        },
+        "cobertura": {
+          "$ref": "#/$defs/StrategyCoverage"
+        },
+        "costos": {
+          "$ref": "#/$defs/StrategyCosts"
+        }
+      },
+      "required": [
+        "medidas",
+        "ids_plan",
+        "bloqueos",
+        "requiere_confirmacion",
+        "limite_medidas",
+        "cobertura",
+        "costos"
+      ],
+      "title": "StrategyResolution",
+      "type": "object"
+    },
+    "StrategyCard": {
+      "properties": {
+        "id_estrategia": {
+          "title": "Id Estrategia",
+          "type": "string"
+        },
+        "id_zona": {
+          "title": "Id Zona",
+          "type": "string"
+        },
+        "tipo_amenaza": {
+          "enum": [
+            "inundacion",
+            "deslizamiento",
+            "incendio_forestal"
+          ],
+          "title": "Tipo Amenaza",
+          "type": "string"
+        },
+        "categoria": {
+          "title": "Categoria",
+          "type": "string"
+        },
+        "alcance": {
+          "title": "Alcance",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "tipos": {
+          "items": {
+            "$ref": "#/$defs/StrategyType"
+          },
+          "title": "Tipos",
+          "type": "array"
+        },
+        "candidatas": {
+          "title": "Candidatas",
+          "type": "integer"
+        },
+        "elegibles": {
+          "title": "Elegibles",
+          "type": "integer"
+        },
+        "requieren_validacion": {
+          "title": "Requieren Validacion",
+          "type": "integer"
+        },
+        "restricciones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Restricciones",
+          "type": "array"
+        },
+        "validaciones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validaciones",
+          "type": "array"
+        },
+        "cobertura": {
+          "$ref": "#/$defs/StrategyCoverage"
+        },
+        "costos": {
+          "$ref": "#/$defs/StrategyCosts"
+        }
+      },
+      "required": [
+        "id_estrategia",
+        "id_zona",
+        "tipo_amenaza",
+        "categoria",
+        "alcance",
+        "nombre",
+        "tipos",
+        "candidatas",
+        "elegibles",
+        "requieren_validacion",
+        "restricciones",
+        "validaciones",
+        "cobertura",
+        "costos"
+      ],
+      "title": "StrategyCard",
+      "type": "object"
+    },
+    "StrategyType": {
+      "properties": {
+        "id_medida": {
+          "title": "Id Medida",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "descripcion": {
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "componente": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Componente"
+        }
+      },
+      "required": [
+        "id_medida",
+        "nombre",
+        "descripcion",
+        "componente"
+      ],
+      "title": "StrategyType",
+      "type": "object"
+    },
+    "TwinCatalogResult": {
+      "properties": {
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "cutoff": {
+          "title": "Cutoff",
+          "type": "string"
+        },
+        "baseline": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Baseline",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "coordinates": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Coordinates",
+          "type": "object"
+        },
+        "zones": {
+          "additionalProperties": true,
+          "title": "Zones",
+          "type": "object"
+        },
+        "estrategias": {
+          "items": {
+            "$ref": "#/$defs/StrategyCard"
+          },
+          "title": "Estrategias",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot",
+        "cutoff",
+        "baseline",
+        "candidates",
+        "coordinates",
+        "zones",
+        "estrategias"
+      ],
+      "title": "TwinCatalogResult",
+      "type": "object"
     }
   }
 }

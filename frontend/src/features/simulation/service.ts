@@ -2,7 +2,7 @@ import { fetchJson } from '@/services/apiClient';
 import { adaptFixture, adaptResponse } from './adapters';
 import { findScenario, validateConfiguration } from './configuration';
 import { fixture } from './fixtures';
-import type { Configuration, LocalResult, TwinRequestV1, TwinResponseV1 } from './types';
+import type { Configuration, LocalResult, StrategyPreview, TwinCatalog, TwinRequestV1, TwinResponseV1 } from './types';
 
 export type RunResult = { kind: 'ready'; data: LocalResult } | { kind: 'unsupported'; message: string };
 export type SimulationService = (config: Configuration) => Promise<RunResult>;
@@ -26,4 +26,44 @@ export async function postSimulationV1(request: TwinRequestV1, token: string, si
     body: JSON.stringify(request),
     signal,
   }));
+}
+
+export function loadTwinCatalog(token: string, signal: AbortSignal) {
+  return fetchJson<TwinCatalog>('/simular/catalogo', {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+  });
+}
+
+function scenarioBody(catalog: TwinCatalog, config: Configuration) {
+  return JSON.stringify({
+    snapshot: catalog.snapshot,
+    id_zona: config.zone || null,
+    amenazas: config.hazards,
+    ids_intervencion: config.measures,
+    perfil: config.profile,
+    ids_estrategia: config.strategies ?? [],
+    aceptar_validacion_condicionada: !!config.acceptConditions,
+  });
+}
+
+export function previewSimulation(catalog: TwinCatalog, token: string, config: Configuration, signal: AbortSignal) {
+  return fetchJson<StrategyPreview>('/simular/previsualizar', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    body: scenarioBody(catalog, config),
+  });
+}
+
+export function connectedSimulation(catalog: TwinCatalog, token: string): SimulationService {
+  return async (config) => {
+    const result = await fetchJson<LocalResult>('/simular', {
+      method: 'POST',
+      signal: AbortSignal.timeout(30000),
+      headers: { Authorization: `Bearer ${token}` },
+      body: scenarioBody(catalog, config),
+    });
+    return { kind: 'ready', data: result };
+  };
 }
