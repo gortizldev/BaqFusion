@@ -12,14 +12,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from .api.alerts import alerts_router, citizen_router
 from .api.field_visits import router as field_router
 from .api.reports import router as reports_router
 from .api.routes import operations, public
 from .copilot.api import Runtime as CopilotRuntime, router as copilot_router
 from .core.config import Settings
+from .repositories.alerts import AlertsStore
 from .repositories.field_visits import FieldVisitStore
 from .repositories.snapshot import Snapshot
 from .schemas.twin import Error
+from .services.alerts_broker import AlertBroker
 from .services.replay import ReplayData
 
 log = logging.getLogger("uvicorn.error")
@@ -41,6 +44,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         app.state.settings = config
         app.state.field_store = FieldVisitStore(config.field_db)
+        app.state.alerts_store = AlertsStore(config.alerts_db)
+        app.state.alerts_broker = AlertBroker()
         app.state.snapshot = None
         try:
             app.state.snapshot = Snapshot.load(config)
@@ -61,7 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
                   responses={status: {"model": Error} for status in ERRORS})
     app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST", "PATCH"],
-                       allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID", "Content-Disposition"])
+                       allow_headers=["Authorization", "Content-Type", "Last-Event-ID"], expose_headers=["X-Request-ID", "Content-Disposition"])
 
     def error_response(request: Request, status: int, detail=None, headers=None):
         code, message = ERRORS.get(status, ("error_interno", "No se pudo completar la solicitud."))
@@ -109,6 +114,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(public)
     app.include_router(operations)
     app.include_router(field_router)
+    app.include_router(alerts_router)
+    app.include_router(citizen_router)
     app.include_router(copilot_router)
     app.include_router(reports_router)
     return app

@@ -53,6 +53,44 @@ const ReportsPage = lazy(() =>
   import('@/features/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })),
 );
 
+const AlertsPage = lazy(() =>
+  import('@/features/alerts/AlertsPage').then((module) => ({ default: module.AlertsPage })),
+);
+
+const CitizenSessionProvider = lazy(() =>
+  import('@/features/citizen/CitizenSessionContext').then((module) => ({
+    default: module.CitizenSessionProvider,
+  })),
+);
+
+const CitizenLayout = lazy(() =>
+  import('@/features/citizen/CitizenLayout').then((module) => ({ default: module.CitizenLayout })),
+);
+
+const CitizenHomePage = lazy(() =>
+  import('@/features/citizen/CitizenHomePage').then((module) => ({
+    default: module.CitizenHomePage,
+  })),
+);
+
+const CitizenMapPage = lazy(() =>
+  import('@/features/citizen/CitizenMapPage').then((module) => ({
+    default: module.CitizenMapPage,
+  })),
+);
+
+const CitizenAlertsPage = lazy(() =>
+  import('@/features/citizen/CitizenAlertsPage').then((module) => ({
+    default: module.CitizenAlertsPage,
+  })),
+);
+
+const CitizenProfilePage = lazy(() =>
+  import('@/features/citizen/CitizenProfilePage').then((module) => ({
+    default: module.CitizenProfilePage,
+  })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -68,6 +106,22 @@ export const appRoutes: RouteObject[] = [
   {
     path: '/acceso',
     element: <AuthPage />,
+  },
+  {
+    path: '/ciudadano',
+    element: (
+      <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Citizen…</div>}>
+        <CitizenSessionProvider>
+          <CitizenLayout />
+        </CitizenSessionProvider>
+      </Suspense>
+    ),
+    children: [
+      { index: true, element: <CitizenHomePage /> },
+      { path: 'mapa', element: <CitizenMapPage /> },
+      { path: 'alertas', element: <CitizenAlertsPage /> },
+      { path: 'perfil', element: <CitizenProfilePage /> },
+    ],
   },
   {
     element: <CopilotSessionProvider><AppShell /></CopilotSessionProvider>,
@@ -137,6 +191,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Field…</div>}>
             <FieldVisitsPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/alertas',
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Alerts…</div>}>
+            <AlertsPage />
           </Suspense>
         ),
       },

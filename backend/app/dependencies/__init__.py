@@ -11,7 +11,15 @@ from ..services.territory import Filters
 
 bearer = HTTPBearer(auto_error=False)
 FIELD_DEFAULT_PERMISSIONS = frozenset(
-    ("field_visits:read", "field_visits:write", "field_visits:review")
+    (
+        "field_visits:read",
+        "field_visits:write",
+        "field_visits:review",
+        "alerts:read",
+        "alerts:create",
+        "alerts:send",
+        "alerts:manage",
+    )
 )
 
 
@@ -19,6 +27,12 @@ FIELD_DEFAULT_PERMISSIONS = frozenset(
 class OfficialActor:
     actor_id: str
     permissions: frozenset[str]
+
+
+@dataclass(frozen=True)
+class CitizenActor:
+    citizen_id: str
+    display_label: str
 
 
 def require_official(request: Request, credentials: Annotated[
@@ -39,6 +53,36 @@ def require_field_permission(permission: str):
         return actor
 
     return checker
+
+
+require_alert_permission = require_field_permission
+
+
+def require_citizen(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> CitizenActor:
+    # Nunca aceptar credenciales en query string; únicamente Authorization Bearer (o futuro cookie SEC-002).
+    if "token" in request.query_params or "access_token" in request.query_params:
+        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+    if not credentials or not credentials.credentials:
+        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+
+    token_pairs = request.app.state.settings.citizen_tokens
+    matched_id: str | None = None
+    for cid, expected_tok in token_pairs:
+        if len(expected_tok) >= 16 and compare_digest(expected_tok.encode(), credentials.credentials.encode()):
+            matched_id = cid
+            break
+
+    if matched_id is None:
+        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+
+    store = getattr(request.app.state, "alerts_store", None)
+    if store is not None and store.is_session_revoked(matched_id):
+        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+
+    return CitizenActor(citizen_id=matched_id, display_label=f"Dispositivo {matched_id}")
 
 
 def active_snapshot(request: Request) -> Snapshot:

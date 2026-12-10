@@ -157,6 +157,18 @@ export const NAV_MODULES: NavModuleItem[] = [
     ],
   },
   {
+    id: 'alerts',
+    path: '/alertas',
+    label: 'BAQ Alerts',
+    shortDescription:
+      'Emisión controlada de simulacros por localidad y verificación de recepción/lectura vía SSE.',
+    group: 'seguimiento',
+    status: 'implemented',
+    iconName: 'CloudRain',
+    allowedRoles: ['funcionario'],
+    roadmapTask: 'ALERT-001',
+  },
+  {
     id: 'ml-lab',
     path: '/laboratorio-ml',
     label: 'Laboratorio ML',
