@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 
 from ..dependencies import active_snapshot, operational_filters, require_official, territorial_filters
+from ..core.identity import require_permission
 from ..repositories.snapshot import Snapshot
 from ..schemas.ml_lab import MLReport
 from ..schemas.twin import DynamicResult, DynamicSimulation, LegacyResult, LegacySimulation, OptimizeRequest, StrategyResolution, TwinCatalogResult
@@ -39,12 +40,12 @@ def public_zones(data: Data, filters: Territorial):
     return territory.zones(data, filters, public=True)
 
 
-@operations.get("/zonas", response_class=GeoJSONResponse)
+@operations.get("/zonas", response_class=GeoJSONResponse, dependencies=[Depends(require_permission('territory:read'))])
 def zones(data: Data, filters: Operational):
     return territory.zones(data, filters, public=False)
 
 
-@operations.get("/indicadores")
+@operations.get("/indicadores", dependencies=[Depends(require_permission('territory:read'))])
 def indicators(data: Data, filters: Operational, pagina: Page = 1, limite: Limit = 25,
                incluir_resumen: bool = False):
     ranked = territory.ranking(data, filters)
@@ -54,13 +55,13 @@ def indicators(data: Data, filters: Operational, pagina: Page = 1, limite: Limit
     return result
 
 
-@operations.get("/riesgos")
+@operations.get("/riesgos", dependencies=[Depends(require_permission('risk:read'))])
 def risks(data: Data, filters: Operational, nivel: Level | None = None, estado_evaluacion: State | None = None,
           pagina: Page = 1, limite: Limit = 25):
     return territory.page(territory.ranking(data, filters, nivel, estado_evaluacion), data, pagina, limite)
 
 
-@operations.get("/inmuebles")
+@operations.get("/inmuebles", dependencies=[Depends(require_permission('properties:read'))])
 def properties(data: Data, filters: Operational, pagina: Page = 1, limite: Limit = 25,
                incluir_evaluaciones: bool = False):
     ranked = territory.ranking(data, filters)
@@ -75,7 +76,7 @@ def properties(data: Data, filters: Operational, pagina: Page = 1, limite: Limit
     return result
 
 
-@operations.get("/inmuebles/{id}")
+@operations.get("/inmuebles/{id}", dependencies=[Depends(require_permission('properties:read'))])
 def property_detail(id: str, data: Data):
     if id not in data.provider.properties:
         raise HTTPException(404)
@@ -84,18 +85,18 @@ def property_detail(id: str, data: Data):
                 meta=data.meta)
 
 
-@operations.get("/plan")
+@operations.get("/plan", dependencies=[Depends(require_permission('plans:read'))])
 def plans(data: Data, filters: Territorial, pagina: Page = 1, limite: Limit = 25,
           incluir_detalle: bool = False):
     return territory.plans(data, filters, pagina, limite, details=incluir_detalle)
 
 
-@operations.get("/simular/catalogo", response_model=TwinCatalogResult)
+@operations.get("/simular/catalogo", response_model=TwinCatalogResult, dependencies=[Depends(require_permission('plans:read'))])
 def simulation_catalog(data: Data):
     return twin.catalog(data, territory.zones(data, Filters(), public=True))
 
 
-@operations.post("/simular/previsualizar", response_model=StrategyResolution)
+@operations.post("/simular/previsualizar", response_model=StrategyResolution, dependencies=[Depends(require_permission('simulation:execute'))])
 def preview_simulation(body: DynamicSimulation, data: Data):
     try:
         return twin.simulate(data, body, preview_only=True)
@@ -103,7 +104,7 @@ def preview_simulation(body: DynamicSimulation, data: Data):
         raise HTTPException(422, str(error)) from None
 
 
-@operations.post("/simular", response_model=DynamicResult | LegacyResult)
+@operations.post("/simular", response_model=DynamicResult | LegacyResult, dependencies=[Depends(require_permission('simulation:execute'))])
 def simulate(body: DynamicSimulation | LegacySimulation, data: Data):
     if not simulation_slots.acquire(blocking=False):
         raise HTTPException(429, headers={"Retry-After": "1"})
@@ -125,7 +126,7 @@ def replay_data(request: Request) -> replay.ReplayData:
 Replay = Annotated[replay.ReplayData, Depends(replay_data)]
 
 
-@operations.get("/historico")
+@operations.get("/historico", dependencies=[Depends(require_permission('history:read'))])
 def history(data: Data, source: Replay, filters: Operational, desde: date | None = None,
             hasta: date | None = None, pagina: Page = 1, limite: Limit = 25):
     if desde and hasta and desde > hasta:
@@ -133,7 +134,7 @@ def history(data: Data, source: Replay, filters: Operational, desde: date | None
     return replay.history(data, source, filters, desde, hasta, pagina, limite)
 
 
-@operations.get("/monitoreo")
+@operations.get("/monitoreo", dependencies=[Depends(require_permission('monitoring:read'))])
 def monitoring(data: Data, source: Replay, id_estacion: str | None = None,
                id_zona: str | None = None, desde: date | None = None, hasta: date | None = None,
                pagina: Page = 1, limite: Limit = 25, incluir_replay: bool = False,
@@ -149,7 +150,7 @@ def monitoring(data: Data, source: Replay, id_estacion: str | None = None,
         raise HTTPException(404) from None
 
 
-@operations.post("/optimizar")
+@operations.post("/optimizar", dependencies=[Depends(require_permission('optimization:execute'))])
 def optimize(body: OptimizeRequest, data: Data, incluir_detalle: bool = False):
     if not optimizer_slot.acquire(blocking=False):
         raise HTTPException(429, headers={"Retry-After": "1"})
@@ -164,7 +165,7 @@ def optimize(body: OptimizeRequest, data: Data, incluir_detalle: bool = False):
         optimizer_slot.release()
 
 
-@operations.get("/laboratorio-ml", response_model=MLReport)
+@operations.get("/laboratorio-ml", response_model=MLReport, dependencies=[Depends(require_permission('ml_lab:read'))])
 def ml_lab_report(request: Request):
     try:
         return ml_lab.load(request.app.state.settings)
@@ -172,7 +173,7 @@ def ml_lab_report(request: Request):
         raise HTTPException(503, "El informe experimental ML-001 no está disponible.") from None
 
 
-@operations.get("/laboratorio-ml/graficas/{plot_id}", response_class=FileResponse)
+@operations.get("/laboratorio-ml/graficas/{plot_id}", response_class=FileResponse, dependencies=[Depends(require_permission('ml_lab:read'))])
 def ml_lab_plot(plot_id: str, request: Request):
     try:
         path = ml_lab.plot_path(request.app.state.settings, plot_id)

@@ -10,11 +10,37 @@ from openapi_spec_validator import validate
 
 from backend.app.core.config import Settings
 from backend.app.main import create_app
+from backend.app.core.identity import User, Role, ph
+from sqlalchemy import select
+from unittest.mock import patch
+from backend.app.api.auth import _attempts
 
 TOKEN = "integration-test-credential-not-for-deployment"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 PREFIX = "/api/v1"
 CONTRACT = json.loads(Path("contracts/schemas/v1/catalogo.schema.json").read_text())
+
+def official_client(app):
+    _attempts.clear()
+    client = TestClient(app, base_url="http://127.0.0.1")
+    client.__enter__()
+    db = client.app.state.db()
+    email = f"fixture-{id(client)}@example.test"
+    role = db.scalar(select(Role).where(Role.name == "official_manager"))
+    db.add(User(email=email, password_hash=ph.hash("fixture-password-123"), roles=[role]))
+    db.commit(); db.close()
+    with patch.dict(os.environ, {"BAQ_COOKIE_SECURE":"false"}):
+        response = client.post("/api/v1/auth/login", json={"email": email, "password": "fixture-password-123"})
+    assert response.status_code == 200, response.text
+    client.fixture_login=(email,"fixture-password-123")
+    post=client.post
+    def csrf_post(url,*args,**kwargs):
+        if client.cookies:
+            token=client.get('/api/v1/auth/csrf').json()['csrf_token']
+            headers=dict(kwargs.pop('headers',{}) or {}); headers['X-CSRF-Token']=token; kwargs['headers']=headers
+        return post(url,*args,**kwargs)
+    client.post=csrf_post
+    return client
 
 
 def validate_dto(name, data):
@@ -28,7 +54,7 @@ class UnavailableSnapshotTests(unittest.TestCase):
             for invalid in (False, True):
                 if invalid:
                     (path / "manifiesto.json").write_text("{}")
-                with TestClient(create_app(Settings(path, path, path, TOKEN))) as client:
+                with official_client(create_app(Settings(path, path, path, TOKEN))) as client:
                     self.assertEqual(client.get("/health").status_code, 200)
                     response = client.get("/ready")
                     self.assertEqual(response.status_code, 503)
@@ -43,7 +69,7 @@ class SnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         settings = Settings.from_env()
-        cls.client = cls.enterClassContext(TestClient(create_app(
+        cls.client = cls.enterClassContext(official_client(create_app(
             Settings(settings.data, settings.risk, settings.plan, TOKEN))))
         assert cls.client.get("/ready").status_code == 200
 
@@ -61,7 +87,10 @@ class SnapshotTests(unittest.TestCase):
             with self.subTest(path=path):
                 validate_dto(schema, self.get(path))
         for path in ("/inmuebles", "/inmuebles/any", "/simular/catalogo", "/plan"):
+            self.client.cookies.clear()
             self.assertEqual(self.client.get(PREFIX + path, headers={"X-Role": "funcionario"}).status_code, 401)
+            with patch.dict(os.environ,{"BAQ_COOKIE_SECURE":"false"}):
+                self.client.post("/api/v1/auth/login",json={"email":self.client.fixture_login[0],"password":self.client.fixture_login[1]})
         public = self.client.get(PREFIX + "/public/indicadores").json()
         self.assertTrue(all(row["estado"] == "suprimido" and row["personas"] is None
                             for row in public["items"]))
@@ -91,8 +120,11 @@ class SnapshotTests(unittest.TestCase):
 
     def test_monitor_frames_and_history_reference(self):
         path = PREFIX + "/monitoreo"
+        self.client.cookies.clear()
         unauthorized = self.client.get(path, params={"incluir_fotogramas": True})
         self.assertEqual(unauthorized.status_code, 401)
+        with patch.dict(os.environ,{"BAQ_COOKIE_SECURE":"false"}):
+            self.client.post("/api/v1/auth/login",json={"email":self.client.fixture_login[0],"password":self.client.fixture_login[1]})
         payload = self.get("/monitoreo", params={"incluir_fotogramas": True, "limite": 1})
         self.assertEqual(len(payload["items"]), 1)
         replay = payload["fotogramas"]

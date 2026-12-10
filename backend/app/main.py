@@ -15,6 +15,11 @@ from .core.config import Settings
 from .repositories.snapshot import Snapshot
 from .schemas.twin import Error
 from .services.replay import ReplayData
+from .core.identity import setup
+from .core.identity import Session as IdentitySession, digest
+from sqlalchemy import select
+import time
+from .api.auth import router as auth_router
 
 log = logging.getLogger("uvicorn.error")
 ERRORS = {
@@ -32,6 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = config
+        app.state.db = setup(__import__('os').environ.get('BAQ_DATABASE_URL', 'sqlite:///./baq_identity.db'))
         app.state.snapshot = None
         try:
             app.state.snapshot = Snapshot.load(config)
@@ -62,6 +68,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         started = perf_counter()
         request.state.request_id = uuid4().hex
         try:
+            if request.method in {'POST','PUT','PATCH','DELETE'} and request.url.path != '/api/v1/auth/login' and request.url.path != '/api/v1/auth/register':
+                raw=request.cookies.get('baq_session')
+                if raw:
+                    db=request.app.state.db()
+                    try:
+                        sess=db.scalar(select(IdentitySession).where(IdentitySession.token_hash==digest(raw),IdentitySession.revoked.is_(False),IdentitySession.expires>int(time.time())))
+                        csrf=request.headers.get('X-CSRF-Token')
+                        if not sess or not csrf or digest(csrf)!=sess.csrf_hash:
+                            return error_response(request,403)
+                    finally: db.close()
             response = await call_next(request)
         except Exception as error:
             log.error(json.dumps(dict(evento="error_solicitud", id_solicitud=request.state.request_id,
@@ -97,6 +113,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(public)
     app.include_router(operations)
+    app.include_router(auth_router)
     return app
 
 

@@ -7,6 +7,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from ..repositories.snapshot import Snapshot
 from ..schemas.twin import Threat
 from ..services.territory import Filters
+from ..core.identity import identity
+from ipaddress import ip_address
+from os import environ
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -14,10 +17,19 @@ bearer = HTTPBearer(auto_error=False)
 def require_official(request: Request, credentials: Annotated[
     HTTPAuthorizationCredentials | None, Depends(bearer)
 ]) -> None:
-    expected = request.app.state.settings.token
-    if (len(expected) < 32 or not credentials
-            or not compare_digest(expected.encode(), credentials.credentials.encode())):
-        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
+    legacy = environ.get('BAQ_LEGACY_TOKEN_DEV', '').lower() == 'true'
+    production = environ.get('BAQ_ENVIRONMENT', 'development').lower() == 'production'
+    peer = request.client.host if request.client else ''
+    try: loopback = bool(peer) and ip_address(peer).is_loopback
+    except ValueError: loopback = False
+    if legacy and not production and loopback:
+        expected = request.app.state.settings.token
+        if len(expected) >= 32 and credentials and compare_digest(expected.encode(), credentials.credentials.encode()):
+            request.state.legacy_dev = True
+            return
+    ident = identity(request)
+    if not set(ident['roles']).intersection({'official_viewer','official_analyst','official_manager','official_operator','admin'}):
+        raise HTTPException(403)
 
 
 def active_snapshot(request: Request) -> Snapshot:
