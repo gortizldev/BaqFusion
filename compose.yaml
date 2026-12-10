@@ -57,12 +57,6 @@ services:
         read_only: true
         bind:
           create_host_path: false
-      - type: bind
-        source: "${BAQ_ML_MODELS_DIR:-./ml/models}"
-        target: /mnt/models
-        read_only: true
-        bind:
-          create_host_path: false
       - runtime:/var/lib/baq-fusion
     stop_grace_period: 25s
     healthcheck:

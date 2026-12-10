@@ -4,7 +4,7 @@ Ejecuta los comandos desde la raíz del repositorio. Necesitas Docker Engine o D
 
 ## Preparar el snapshot y la configuración
 
-Si ya tienes un lote compatible, reutiliza las tres rutas de su `snapshot.env`. Para generar uno nuevo, coloca el sample sintético original distribuido por separado en `data/raw/`. El script reutiliza la preparación de Intelligence y escribe en un directorio nuevo.
+Si ya tienes un lote compatible, carga su `snapshot.env`. Para generar uno nuevo, usa el sample sintético original distribuido por separado. El script admite `--raw /ruta/sample` y escribe en un directorio nuevo. Para regenerar el informe y los gráficos experimentales, instala también `intelligence/requirements-qa.txt` y añade `--with-ml`.
 
 ```bash
 uv venv --python 3.12.16
@@ -14,7 +14,7 @@ mkdir -p "$HOME/.local/share/baq-fusion"
 bash backend/prepare_snapshot.sh "$HOME/.local/share/baq-fusion/compose-demo-v1"
 ```
 
-Crea `.env` una vez con `umask 077 && cp .env.example .env`. Copia a ese archivo las tres rutas absolutas de `snapshot.env`, omitiendo el prefijo `export`. Las rutas RISK-001 y PLAN-001 deben apuntar a los directorios versionados que contienen sus manifiestos. En Linux, configura `BAQ_UID` y `BAQ_GID` con los resultados de `id -u` e `id -g` del usuario con permiso de lectura sobre el lote. Docker Desktop debe tener acceso a los directorios que se montan.
+Crea `.env` una vez con `umask 077 && cp .env.example .env`. Carga `snapshot.env` con `source` en la terminal donde ejecutarás Compose. Las rutas RISK-001 y PLAN-001 deben apuntar a los directorios versionados que contienen sus manifiestos. En Linux, configura `BAQ_UID` y `BAQ_GID` con los resultados de `id -u` e `id -g` del usuario con permiso de lectura sobre el lote. Docker Desktop debe tener acceso a los directorios que se montan.
 
 Los módulos operativos usan sesiones de identidad del backend. Un administrador aprovisiona las cuentas de funcionario con sus roles (`admin`, `official_analyst`, `official_viewer`); los ciudadanos crean su propia cuenta desde `/acceso`. La cookie de sesión es `HttpOnly` y las escrituras requieren el token CSRF que emite `/api/v1/auth/csrf`. No se configura ningún Bearer compartido. `BAQ_COOKIE_SECURE` debe activarse cuando se sirva HTTPS; en la demostración local HTTP se deja en `false`. Mantén `.env` fuera de Git y usa `docker compose config --quiet` para validar la configuración sin imprimir secretos.
 
@@ -23,7 +23,7 @@ Los módulos operativos usan sesiones de identidad del backend. Un administrador
 | FastAPI | Python 3.12.16, dependencias directas en `backend/requirements.txt` y transitivas fijadas para Docker. Uvicorn en 8000 dentro de la red Compose, con un proceso y apagado por SIGTERM. |
 | React | Node 22, `npm ci` con `frontend/package-lock.json`. Vite compila con `VITE_API_BASE_URL=/api/v1` y `VITE_TWIN_DEMO=false`. Nginx corre como `nginx` en el puerto interno 8080, sirve las rutas de React y reenvía la API en el mismo origen. |
 | Intelligence | `BAQ_DATA_PATH`, `BAQ_RISK_PATH` y `BAQ_PLAN_PATH` seleccionan montajes de solo lectura. Compose traduce las rutas del host a rutas dentro del contenedor. |
-| ML-001 y Reports | FastAPI consume `BAQ_ML_REPORT_PATH` y `BAQ_ML_PLOTS_PATH`. Los defaults montan el JSON y los PNG versionados. `BAQ_ML_MODELS_DIR` monta opcionalmente artefactos experimentales de confianza en `/mnt/models`. La API actual consulta evidencias y no deserializa modelos. ReportLab genera PDF y la API transmite PDF y CSV con `Content-Disposition`. |
+| ML-001 y Reports | FastAPI consume `BAQ_ML_REPORT_PATH` y `BAQ_ML_PLOTS_PATH`. Los defaults montan el JSON y los PNG versionados. Los modelos entrenados se conservan fuera del contenedor para revisión experimental. ReportLab genera PDF y la API transmite PDF y CSV con `Content-Disposition`. |
 | Field | `BAQ_FIELD_DB_PATH` apunta a `/var/lib/baq-fusion/field_visits.sqlite3`. El volumen `runtime` conserva SQLite y sus archivos auxiliares al recrear el backend. Mantén el mismo proyecto Compose y el mismo UID/GID en reinicios y actualizaciones. |
 | Identidad y alertas | `BAQ_DATABASE_URL` apunta a `/var/lib/baq-fusion/identity.sqlite3` y `BAQ_ALERTS_DB_PATH` a `/var/lib/baq-fusion/alerts.sqlite3`. El volumen `runtime` conserva usuarios, roles, sesiones, preferencias y alertas al recrear el backend. `BAQ_ENVIRONMENT` selecciona el entorno y `BAQ_LEGACY_TOKEN_DEV=false` deshabilita el fallback Bearer de desarrollo. |
 
@@ -45,6 +45,8 @@ En un volumen nuevo, crea el administrador desde el contenedor. El asistente sol
 ```bash
 docker compose exec backend python -m backend.scripts.create_admin
 ```
+
+El operador del servidor puede restablecer la contraseña de una cuenta activa con `docker compose exec backend python -m backend.scripts.manage_identity reset-password`. Confirma la identidad del titular por el canal autorizado antes de ejecutar el comando. El cambio revoca todas sus sesiones y conserva sus roles.
 
 `stop` conserva los contenedores y `down` conserva el volumen nombrado. Vuelve a ejecutar `docker compose up -d` para arrancar con las imágenes existentes. Tras cambiar `.env`, usa `up -d` para aplicar la configuración al recrear los servicios. Evita `down -v` si necesitas conservar las visitas.
 

@@ -16,7 +16,7 @@ RUN test "${BAQ_UID}" -gt 0 && test "${BAQ_GID}" -gt 0 \
     && mkdir -p /var/lib/baq-fusion \
     && chown "${BAQ_UID}:${BAQ_GID}" /var/lib/baq-fusion
 COPY backend/app backend/app
-COPY backend/scripts/create_admin.py backend/scripts/create_admin.py
+COPY backend/scripts/create_admin.py backend/scripts/manage_identity.py backend/scripts/
 COPY intelligence intelligence
 
 ENV BAQ_FIELD_DB_PATH=/var/lib/baq-fusion/field_visits.sqlite3

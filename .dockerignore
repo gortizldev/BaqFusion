@@ -8,6 +8,7 @@
 !backend/app/**
 !backend/scripts/
 !backend/scripts/create_admin.py
+!backend/scripts/manage_identity.py
 !intelligence/
 !intelligence/**
 !frontend/
