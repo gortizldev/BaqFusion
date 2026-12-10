@@ -7,6 +7,7 @@ const governmentPermissions = [
   'optimization:execute', 'monitoring:read', 'history:read', 'ml_lab:read', 'copilot:use',
   'field_visits:read', 'field_visits:write', 'reports:read', 'reports:generate',
   'users:manage', 'roles:manage', 'audit:read',
+  'field_visits:review', 'alerts:read', 'alerts:create', 'alerts:send', 'alerts:manage',
 ];
 
 function identity(portal: MockPortal, email: string) {

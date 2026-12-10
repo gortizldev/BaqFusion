@@ -7,6 +7,7 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { LoadingState } from '@/components/feedback/LoadingState';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ReportLink } from '@/features/reports/ReportLink';
 import { isAuthRejectionError } from '@/types/session';
 import { Analysis, Metrics } from './Analysis';
 import { ComparisonMap } from './ComparisonMap';
@@ -116,6 +117,12 @@ export function SimulationWorkspace({
               <h2 className="font-semibold">{currentResult.metadata.nombre}</h2>
               <span className="text-muted-foreground">· Perfil {profileNames[currentResult.metadata.perfil].toLowerCase()} · Indicadores del snapshot completo</span>
             </div>
+            {catalog && <ReportLink label="Preparar informe del escenario" report={{
+              tipo: 'simulacion', snapshot: catalog.snapshot, id_zona: zone || undefined,
+              escenario: { snapshot: catalog.snapshot, id_zona: zone || null, amenazas: hazards,
+                ids_intervencion: configuration.measures, ids_estrategia: configuration.strategies ?? [],
+                perfil: configuration.profile, aceptar_validacion_condicionada: false },
+            }} />}
             <Metrics indicators={currentResult.indicators} />
             <Analysis result={currentResult} />
           </>}

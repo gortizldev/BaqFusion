@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ReportLink } from '@/features/reports/ReportLink';
 import { useTheme } from '@/app/providers/ThemeContext';
 import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
 import { Badge } from '@/components/ui/badge';
@@ -239,6 +240,9 @@ export function PropertyDetailDrawer({
               ) : null}
             </div>
 
+            <div className="flex flex-wrap justify-end gap-2">
+              {ficha && <ReportLink label="Preparar ficha PDF" report={{ tipo: 'inmueble',
+                id_inmueble: ficha.inmueble.id_inmueble, amenaza: preferredAmenaza ?? undefined }} />}
             <Button
               type="button"
               variant="outline"
@@ -250,6 +254,7 @@ export function PropertyDetailDrawer({
               <X className="h-4 w-4" aria-hidden="true" />
               Cerrar
             </Button>
+            </div>
           </div>
 
           {ficha && activeEvaluacion ? (
@@ -546,6 +551,12 @@ export function PropertyDetailDrawer({
                       >
                         <ClipboardList className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                         Abrir en BAQ Planner
+                      </Link>
+                      <Link
+                        to={`/visitas-campo?inmueble=${encodeURIComponent(ficha.inmueble.id_inmueble)}&accion=programar`}
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-secondary"
+                      >
+                        Programar inspección
                       </Link>
                       <Link
                         to={`/mapa-riesgos?focus=zona:${encodeURIComponent(ficha.inmueble.id_zona_declarada)}`}

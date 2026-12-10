@@ -1,0 +1,26 @@
+FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MPLCONFIGDIR=/tmp/matplotlib
+WORKDIR /app
+
+COPY backend/requirements.txt backend/constraints-docker.txt backend/
+COPY intelligence/requirements-operational.txt intelligence/
+RUN python -m pip install --no-cache-dir --only-binary=:all: \
+    -r backend/requirements.txt -c backend/constraints-docker.txt
+
+ARG BAQ_UID=1000
+ARG BAQ_GID=1000
+RUN test "${BAQ_UID}" -gt 0 && test "${BAQ_GID}" -gt 0 \
+    && mkdir -p /var/lib/baq-fusion \
+    && chown "${BAQ_UID}:${BAQ_GID}" /var/lib/baq-fusion
+COPY backend/app backend/app
+COPY intelligence intelligence
+
+ENV BAQ_FIELD_DB_PATH=/var/lib/baq-fusion/field_visits.sqlite3
+USER ${BAQ_UID}:${BAQ_GID}
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
+    CMD ["python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--timeout-graceful-shutdown", "15"]

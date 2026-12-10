@@ -223,6 +223,6 @@ describe('BAQ Intelligence Lab', () => {
       { status: 401 },
     )));
     renderPage('token-invalido');
-    expect(await screen.findByText(/sesión expiró|El módulo requiere acceso operativo de funcionario/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/sesión expiró|El módulo requiere acceso operativo de funcionario/i)).toBeTruthy());
   });
 });

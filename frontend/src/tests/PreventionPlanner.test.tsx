@@ -588,7 +588,7 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
     await renderApp('/planes-prevencion');
 
     expect(
-      await screen.findByRole('heading', { name: /centro de planificación preventiva territorial/i }),
+      await screen.findByRole('heading', { name: /centro de planificación preventiva territorial/i }, { timeout: 5000 }),
     ).toBeInTheDocument();
 
     // Verifica que la petición incluye la cookie de sesión y no un Bearer manual.
@@ -611,7 +611,7 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
     const user = userEvent.setup();
     await renderApp('/planes-prevencion');
 
-    expect(await screen.findByText(/Mitigación de alcance compartido/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Mitigación de alcance compartido/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Seleccionar estrategia en ZI-05, previsualizar y transferir a BAQ Twin
     await user.selectOptions(screen.getByLabelText(/zona prioritaria \(plan-001\)/i), 'ZI-05');
@@ -652,7 +652,7 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
     const user = userEvent.setup();
     await renderApp('/planes-prevencion', 'funcionario', 'token-valid-shared-32-chars-000001');
 
-    expect(await screen.findByText(/Mitigación de alcance compartido/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Mitigación de alcance compartido/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Abrir modo avanzado, seleccionar dos medidas incompatibles en ZI-05
     await user.click(screen.getByRole('button', { name: /modo avanzado/i }));

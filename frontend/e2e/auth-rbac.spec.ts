@@ -9,7 +9,7 @@ const accounts = JSON.parse(readFileSync(process.env.BAQ_E2E_CREDENTIALS_FILE!, 
 async function login(page: Page, account: Account) {
   await page.goto('/acceso');
   await page.getByLabel('Correo electrónico').fill(account.email);
-  await page.getByLabel('Contraseña').fill(account.password);
+  await page.getByLabel('Contraseña', { exact: true }).fill(account.password);
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await expect(page.getByRole('link', { name: 'Mi perfil' })).toContainText(account.email);
 }
@@ -21,7 +21,7 @@ test('administrador: login, Access Control, recuperación tras recarga y logout'
 
   await page.goto('/administracion');
   await expect(page.getByRole('heading', { name: 'BAQ Access Control' })).toBeVisible();
-  await expect(page.getByText(accounts.analyst.email)).toBeVisible();
+  await expect(page.getByText(accounts.analyst.email, { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Registro de acciones' })).toBeVisible();
 
   await page.reload();
@@ -92,7 +92,7 @@ test('registro ciudadano: identidad ciudadana, acceso público agregado y bloque
   await page.getByRole('button', { name: /¿Eres ciudadano\? Crear cuenta/ }).click();
   await expect(page.getByRole('heading', { name: 'Crear cuenta ciudadana' })).toBeVisible();
   await page.getByLabel('Correo electrónico').fill(email);
-  await page.getByLabel('Contraseña').fill(password);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Crear cuenta ciudadana' }).click();
   await expect(page).toHaveURL(/\/panorama$/);
   await expect(page.getByRole('link', { name: 'Mi perfil' })).toContainText(email);

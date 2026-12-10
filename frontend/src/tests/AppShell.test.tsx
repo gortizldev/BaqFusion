@@ -12,8 +12,9 @@ function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
-async function renderAtRoute(initialEntry = '/panorama', portal: 'government' | 'citizen' = 'government') {
-  mockServerSession(undefined, { portal });
+async function renderAtRoute(initialEntry = '/panorama', portal: 'government' | 'citizen' = 'government',
+  route?: typeof fetch) {
+  mockServerSession(route, { portal });
   const view = render(
     <ThemeProvider defaultTheme="light">
       <AppProvider>
@@ -78,17 +79,24 @@ describe('AppShell y navegación principal', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('marca claramente los módulos pendientes al navegar hacia ellos', async () => {
+  it('abre la administración de acceso al navegar desde la barra lateral', async () => {
     const user = userEvent.setup();
-    await renderAtRoute('/panorama');
+    const route = (async (input: RequestInfo | URL) => {
+      const path = new URL(String(input), 'http://127.0.0.1:8002').pathname;
+      if (path.endsWith('/admin/users')) {
+        return Response.json({ items: [], total: 0, page: 1, limit: 20, roles: [] });
+      }
+      if (path.endsWith('/admin/audit')) return Response.json({ items: [], total: 0 });
+      return Response.json({});
+    }) as typeof fetch;
+    await renderAtRoute('/panorama', 'government', route);
 
     const nav = screen.getByRole('navigation', { name: /navegación principal/i });
     await user.click(
-      within(nav).getByRole('link', { name: /^visitas de campo$/i }),
+      within(nav).getByRole('link', { name: /^administración$/i }),
     );
 
-    expect(screen.getByText(/pendiente de implementación/i)).toBeInTheDocument();
-    expect(screen.getByText(/tarea ui-004/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'BAQ Access Control' })).toBeInTheDocument();
   });
 
   it('deniega al ciudadano la ruta directa de inmuebles', async () => {

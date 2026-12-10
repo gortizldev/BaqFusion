@@ -26,6 +26,20 @@ El contexto fija lote, fecha de corte, versión de estrategia y configuración. 
 
 ## Datos y evolución
 
-Validar hashes del manifiesto, cardinalidad y claves antes de activar un lote completo. El MVP usa archivos procesados y repositorios locales. SQLite puede incorporarse cuando haga falta persistencia operativa. Desplegar localmente con mapa GeoJSON y alternativa sin teselas externas.
+Validar hashes del manifiesto, cardinalidad y claves antes de activar un lote completo. El MVP usa archivos procesados y repositorios locales. SQLite se utiliza de manera independiente para persistencia operativa en BAQ Field (`BAQ_FIELD_DB_PATH`, por defecto `data/runtime/field_visits.sqlite3`, con tablas `field_visits`, `field_observations` y `field_visit_events`), sin modificar nunca `data/raw/`, los archivos del snapshot oficial ni el puntaje calculado por RISK-001. Desplegar localmente con mapa GeoJSON y alternativa sin teselas externas.
+
+Los endpoints operativos `/api/v1/visitas*` exigen sesión Bearer autenticada y verificación explícita de permisos (`field_visits:read`, `field_visits:write` y `field_visits:review` para aprobación técnica posterior), derivando el `actor_id` exclusivamente en el backend (ver [contrato BAQ Field](../contracts/FIELD_VISITS.md)).
 
 Migrar a PostgreSQL/PostGIS cuando concurrencia, índices espaciales o datos institucionales lo requieran. Para múltiples municipios, incorporar identidad municipal a claves, configuración, catálogos, autorización y CRS métricos. Procesamiento distribuido y teselas vectoriales quedan para volúmenes que los justifiquen. Las CNN futuras se consumen como proveedores de características versionadas.
+
+## BAQ Reports
+
+`/api/v1/reports` reutiliza el snapshot activado por FastAPI y sus servicios de riesgo, prevención, Twin, optimización y evidencia ML. El adaptador de Reports valida sesión, permisos de origen, ámbito e identidad del snapshot. Los servicios seleccionan campos permitidos, construyen secciones y exportan en memoria. ReportLab dibuja tablas y gráficos vectoriales en PDF A4. El cliente consume adjuntos autorizados y transfiere parámetros de navegación entre módulos. Los cálculos de riesgo y los escenarios siguen a cargo de Intelligence.
+
+`backend/app/services/reports/access.py` concentra el punto de integración con SEC-002. La credencial operativa de desarrollo conserva su alcance global actual. La política de Reports distingue la capacidad de generar, los permisos de origen y el ámbito territorial. El despliegue institucional requiere conectar el adaptador a los permisos y zonas de la sesión comprobada en servidor. [Documentación de Reports](REPORTS.md)
+
+## Despliegue con Compose
+
+Nginx sirve el build React y reenvía `/api/` a FastAPI en la red privada del proyecto Compose. Solo se publica el puerto HTTP de Nginx, en loopback por defecto. El backend conserva salida HTTPS para QVAC. El snapshot y la evidencia ML se montan en solo lectura y SQLite de BAQ Field reside en un volumen nombrado. La activación del snapshot determina el estado de disponibilidad inicial del backend.
+
+El proxy admite streaming SSE sin buffering. La autenticación de streams y el almacenamiento de identidad, sesiones y alertas se validarán con SEC-002/003 y Citizen/Alerts una vez integrados. [Guía de despliegue](DEPLOYMENT.md)

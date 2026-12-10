@@ -52,6 +52,7 @@ El registro público crea únicamente ciudadanos. Las cuentas de funcionario se 
 | --- | --- |
 | `/` | GET `health`, `ready`, `docs`, `openapi.json` |
 | `/api/v1` | GET `indicadores`, `zonas`, `inmuebles`, `inmuebles/{id}`, `riesgos`, `plan`, `simular/catalogo`. GET `historico`, `monitoreo`. POST `simular`, `optimizar`. |
+| `/api/v1/reports` | GET `catalogo` y POST `generar` (PDF), `exportar` (CSV). Consulta [BAQ Reports](../docs/REPORTS.md). |
 | `/api/v1/public` | GET `indicadores`, `zonas`. |
 
 Se suprimen todos los conteos públicos por zona mientras se acuerdan umbrales y supresión complementaria. Se publican solo polígonos, atributos permitidos y metadatos sin linaje interno. El frontend de consulta pública y los módulos territoriales previos aún tienen fixtures sintéticos. El bundle de demostración conserva esos artefactos y el replay de Twin. Los datos operativos futuros deben mantenerse fuera de los recursos estáticos y el bundle de producción.

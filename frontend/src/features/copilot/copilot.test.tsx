@@ -114,10 +114,10 @@ describe('BAQ Copilot', () => {
     vi.stubGlobal('fetch', fetch);
     const page = open();
     await waitFor(() => expect(fetch.mock.calls.some(([url]) => String(url).endsWith('/copilot/status'))).toBe(true));
-    expect(await screen.findByText(/inicia sesión con una cuenta que tenga el permiso copilot:use/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeTruthy());
     page.unmount();
     open('publico');
-    expect(screen.getByText('BAQ Copilot requiere acceso de funcionario.')).toBeInTheDocument();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

@@ -26,8 +26,8 @@ class Invitation(Base):
  __tablename__='invitations'
  id:Mapped[int]=mapped_column(primary_key=True); token_hash:Mapped[str]=mapped_column(String(64),unique=True); role_id:Mapped[int]=mapped_column(ForeignKey('roles.id')); expires:Mapped[int]=mapped_column(Integer); used:Mapped[bool]=mapped_column(Boolean,default=False)
 
-ph=PasswordHasher(); PERMS=['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','field_visits:read','field_visits:write','reports:read','reports:generate','users:manage','roles:manage','audit:read']
-ROLE_MAP={'citizen':['territory:read'],'official_viewer':['territory:read','properties:read','risk:read','plans:read','monitoring:read','history:read','reports:read'],'official_analyst':['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','reports:read','reports:generate'],'official_manager':PERMS[:],'official_operator':PERMS[:],'admin':PERMS[:]}
+ph=PasswordHasher(); PERMS=['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','field_visits:read','field_visits:write','field_visits:review','alerts:read','alerts:create','alerts:send','alerts:manage','reports:read','reports:generate','users:manage','roles:manage','audit:read']
+ROLE_MAP={'citizen':['territory:read'],'official_viewer':['territory:read','properties:read','risk:read','plans:read','monitoring:read','history:read','alerts:read','reports:read'],'official_analyst':['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','field_visits:read','alerts:read','reports:read','reports:generate'],'official_manager':PERMS[:],'official_operator':PERMS[:],'admin':PERMS[:]}
 def digest(x): return hashlib.sha256(x.encode()).hexdigest()
 def setup(url):
  kw={'check_same_thread':False} if url.startswith('sqlite') else {}
@@ -51,6 +51,12 @@ def current(request, db):
  if not raw:return None
  s=db.scalar(select(Session).where(Session.token_hash==digest(raw),Session.revoked.is_(False),Session.expires>int(time.time())))
  return db.get(User,s.user_id) if s else None
+def session_active(request):
+ db=request.app.state.db()
+ try:
+  return current(request,db) is not None
+ finally:
+  db.close()
 def identity(request):
  db=request.app.state.db()
  try:

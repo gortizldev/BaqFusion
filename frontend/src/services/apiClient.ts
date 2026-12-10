@@ -121,6 +121,49 @@ async function doRequest<T>(path: string, init: RequestInit | undefined, headers
   return (await response.json()) as T;
 }
 
+
+/** Authorized fetch for non-JSON responses (reports/files). Keeps cookies and CSRF handling. */
+export async function fetchResponse(path: string, init?: RequestInit): Promise<Response> {
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const endpoint = path.split('?')[0];
+  const headers = new Headers(init?.headers);
+  headers.delete('Authorization');
+  if (MUTATING.has(method)) {
+    const run = mutationQueue.then(async () => {
+      if (init?.signal?.aborted) throw new DOMException('La solicitud fue cancelada.', 'AbortError');
+      const csrf = csrfTokenMemory || await refreshCsrfToken(init?.signal ?? undefined);
+      csrfTokenMemory = '';
+      headers.set('X-CSRF-Token', csrf);
+      return fetch(`${getApiBaseUrl()}${path}`, {
+        ...init,
+        method,
+        headers,
+        credentials: 'include',
+      });
+    });
+    mutationQueue = run.then(() => undefined, () => undefined);
+    const response = await run;
+    if (!response.ok) throw await parseError(response, endpoint);
+    return response;
+  }
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
+    ...init,
+    method,
+    headers,
+    credentials: 'include',
+  }).catch((error: unknown) => {
+    if (error instanceof TypeError) {
+      throw new Error('No se pudo conectar con BAQ Fusion API.', { cause: error });
+    }
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      throw new Error('La API territorial tardó demasiado en responder.', { cause: error });
+    }
+    throw error;
+  });
+  if (!response.ok) throw await parseError(response, endpoint);
+  return response;
+}
+
 export function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   return request<T>(path, init);
 }

@@ -1,5 +1,4 @@
 import { defineConfig } from '@playwright/test';
-import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -12,10 +11,9 @@ for (const line of readFileSync(snapshotPath, 'utf8').split(/\r?\n/)) {
   if (!process.env[match[1]]) process.env[match[1]] = value;
 }
 
-const runId = `${process.pid}-${randomBytes(5).toString('hex')}`;
-const dbPath = path.join(tmpdir(), `baq-fusion-sec-e2e-${runId}.sqlite`);
+const dbPath = path.join(tmpdir(), 'baq-fusion-sec-e2e.sqlite');
 process.env.BAQ_E2E_DB_PATH = dbPath;
-process.env.BAQ_E2E_CREDENTIALS_FILE = path.join(tmpdir(), `baq-fusion-sec-e2e-${runId}.json`);
+process.env.BAQ_E2E_CREDENTIALS_FILE = path.join(tmpdir(), 'baq-fusion-sec-e2e.json');
 process.env.BAQ_DATABASE_URL = `sqlite:///${dbPath}`;
 process.env.BAQ_COOKIE_SECURE = 'false';
 process.env.BAQ_CORS_ORIGINS = 'http://127.0.0.1:5175';

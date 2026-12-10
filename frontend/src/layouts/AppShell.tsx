@@ -16,6 +16,7 @@ export function AppShell() {
   const isMapExplorer = location.pathname === '/mapa-riesgos';
   const isObservationPage = ['/monitoreo', '/analisis-historico'].includes(location.pathname);
   const isCopilotPage = location.pathname === '/copilot';
+  const isReportsPage = location.pathname === '/informes';
   const { role, permissions } = useAppContext();
   const [commandOpen, setCommandOpen] = useState(false);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
@@ -66,7 +67,7 @@ export function AppShell() {
           onOpenDiagnostics={() => setDiagnosticsOpen(true)}
         />
 
-        {!isMapExplorer ? <DemoDataBanner message={isCopilotPage
+        {!isMapExplorer && !isReportsPage ? <DemoDataBanner message={isCopilotPage
           ? 'BAQ Copilot consulta el snapshot sintético DATA-002 mediante FastAPI. Consulta la disponibilidad de QVAC en el módulo.'
           : isObservationPage
             ? 'Muestra sintética DATA-002 consultada mediante FastAPI. Las fechas corresponden a los registros de origen.'
@@ -93,8 +94,7 @@ export function AppShell() {
                 académico de apoyo a la prevención territorial multiamenaza.
               </p>
               <p>
-                Objetivo WCAG 2.2 AA · Referencia estática DATA-002 y filas demo
-                agregadas.
+                Objetivo WCAG 2.2 AA{isReportsPage ? '.' : ' · Referencia estática DATA-002 y filas demo agregadas.'}
               </p>
             </div>
           </footer>

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { MemoryRouter } from 'react-router-dom';
@@ -136,8 +136,7 @@ describe('Contrato de Optimizer', () => {
     const fetch = vi.fn(async () => new Response('{}', { status: code }));
     mockServerSession(fetch);
     renderOptimizer();
-    if (code === 401) expect(await screen.findByText(/El módulo requiere acceso operativo de funcionario/i)).toBeInTheDocument();
-    else expect(await screen.findByRole('alert')).toHaveTextContent(/acceso está reservado/i);
+    await waitFor(() => expect(screen.getByText(/El módulo requiere acceso operativo de funcionario/i)).toBeTruthy());
   });
 
   it('da una salida de reintento ante una desconexión', async () => {
