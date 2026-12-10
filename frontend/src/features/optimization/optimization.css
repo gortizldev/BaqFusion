@@ -1,0 +1,21 @@
+@supports not (accent-color: auto) {
+  .optimizer-range {
+    appearance: none;
+    background: transparent;
+  }
+
+  .optimizer-range::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 1rem;
+    background: var(--border);
+  }
+
+  .optimizer-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+}

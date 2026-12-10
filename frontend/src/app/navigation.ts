@@ -99,7 +99,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Distribución eficiente de recursos bajo restricciones de presupuesto y compatibilidad.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Wallet',
     allowedRoles: ['funcionario'],
     roadmapTask: 'UI-004',

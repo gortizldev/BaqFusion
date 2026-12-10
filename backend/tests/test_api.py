@@ -112,13 +112,25 @@ class SnapshotTests(unittest.TestCase):
         validate_dto("Optimizacion", data)
         self.assertEqual(data["costo_total_cop"], 0)
         self.assertIn("estado_solver", data["detalle_solver"]["milp"]["indicadores"])
-        funded = self.client.post(PREFIX + "/optimizar", headers=AUTH, json=dict(
+        self.assertEqual(data["detalle_solver"]["milp"]["cartera"], [])
+        self.assertEqual(data["detalle_solver"]["milp"]["evaluaciones_mejoran"], 0)
+        funded = self.client.post(PREFIX + "/optimizar", headers=AUTH, params={"incluir_detalle": True}, json=dict(
             id_plan=plan, presupuesto_cop=1_000_000_000, version_configuracion="1.0.0",
             objetivo="maximizar_inmuebles_bajan_nivel",
         ))
         self.assertEqual(funded.status_code, 200, funded.text[:300])
         self.assertTrue(funded.json()["ids_intervencion"])
         self.assertLessEqual(funded.json()["costo_total_cop"], 1_000_000_000)
+        result = funded.json()
+        details = result["detalle_solver"]["milp"]
+        self.assertEqual({row["id_intervencion"] for row in details["cartera"]},
+                         set(result["ids_intervencion"]))
+        by_cost = {row["clave_costo"]: row["costo"]["costo_estimado_cop"] for row in details["cartera"]}
+        self.assertEqual(sum(by_cost.values()), result["costo_total_cop"])
+        self.assertTrue(details["cambios"])
+        for row in details["cambios"]:
+            self.assertTrue(set(row["intervenciones"]).issubset(result["ids_intervencion"]))
+            self.assertNotIn("hogares", row)
 
     def test_strategy_preview_confirmation_deduplication_and_conflicts(self):
         catalog = self.get("/simular/catalogo")
