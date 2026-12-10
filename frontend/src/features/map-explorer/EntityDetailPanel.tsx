@@ -39,6 +39,8 @@ interface EntityDetailPanelProps {
   role: UserRole;
   selectedEntity: SelectedMapEntity;
   fichaInmueble: FichaInmuebleDTO | null;
+  fichaLoading?: boolean;
+  fichaError?: string;
   selectedZone: ZonaPublicaProperties | ZonaOperativaProperties | null;
   zonePublicIndicator: IndicadorPublicoItemDTO | null;
   zoneOperationalIndicator: IndicadorOperativoItemDTO | null;
@@ -56,6 +58,8 @@ export function EntityDetailPanel({
   role,
   selectedEntity,
   fichaInmueble,
+  fichaLoading = false,
+  fichaError = '',
   selectedZone,
   zonePublicIndicator,
   zoneOperationalIndicator,
@@ -79,7 +83,30 @@ export function EntityDetailPanel({
   }
 
   const renderPropertyContent = () => {
-    if (role !== 'funcionario' || !fichaInmueble) {
+    if (role !== 'funcionario') {
+      return null;
+    }
+
+    if (fichaLoading && !fichaInmueble) {
+      return (
+        <p role="status" className="py-6 text-xs text-muted-foreground">
+          Cargando ficha territorial desde FastAPI…
+        </p>
+      );
+    }
+
+    if (fichaError && !fichaInmueble) {
+      return (
+        <p
+          role="alert"
+          className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-foreground"
+        >
+          {fichaError}
+        </p>
+      );
+    }
+
+    if (!fichaInmueble) {
       return null;
     }
 
@@ -148,7 +175,7 @@ export function EntityDetailPanel({
 
           <div className="rounded-lg border border-border bg-secondary/40 p-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-              Riesgo ({evaluacion.estado_evaluacion === 'evaluable' ? 'fixture' : evaluacion.estado_evaluacion})
+              Riesgo ({evaluacion.estado_evaluacion === 'evaluable' ? 'RISK-001' : evaluacion.estado_evaluacion})
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               <span
@@ -161,7 +188,7 @@ export function EntityDetailPanel({
                 {riskMeta.label}
               </span>
               <span className="tabular-nums text-xs font-bold text-foreground">
-                {evaluacion.puntaje != null ? `${evaluacion.puntaje}/100` : 'Pendiente'}
+                {evaluacion.puntaje != null ? `${evaluacion.puntaje.toFixed(2)}/100` : 'Pendiente'}
               </span>
             </div>
           </div>
@@ -395,35 +422,58 @@ export function EntityDetailPanel({
           </span>
         </div>
 
-        {/* Intervenciones sugeridas (pendiente PLAN-001) */}
+        {/* Intervenciones sugeridas (PLAN-001 cuando está conectado) */}
         <div className="space-y-1.5 rounded-lg border border-dashed border-border p-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-semibold text-foreground">
               Intervenciones sugeridas
             </h3>
-            <Badge variant="pending" className="text-[10px]">
+            <Badge
+              variant={
+                fichaInmueble.intervenciones_sugeridas &&
+                fichaInmueble.intervenciones_sugeridas.length > 0
+                  ? 'petrol'
+                  : 'pending'
+              }
+              className="text-[10px]"
+            >
               <Clock className="h-3 w-3" aria-hidden="true" />
-              Pendiente PLAN-001
+              {fichaInmueble.intervenciones_sugeridas &&
+              fichaInmueble.intervenciones_sugeridas.length > 0
+                ? 'PLAN-001'
+                : 'Sin asignación directa'}
             </Badge>
           </div>
+          {fichaInmueble.intervenciones_sugeridas &&
+          fichaInmueble.intervenciones_sugeridas.length > 0 ? (
+            <ul className="space-y-1 text-[11px] text-foreground">
+              {fichaInmueble.intervenciones_sugeridas.map((item) => (
+                <li key={item} className="rounded bg-secondary/50 px-2 py-1">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             {nota_intervenciones}
           </p>
         </div>
 
-        {/* Accesos a ficha completa y simulador */}
+        {/* Accesos a ficha completa, BAQ Planner y simulador */}
         <div className="grid grid-cols-2 gap-2 pt-1">
-          <Link to="/inmuebles">
+          <Link to={`/inmuebles/${encodeURIComponent(inmueble.id_inmueble)}`}>
             <Button variant="secondary" size="sm" className="w-full justify-between text-xs">
               <span>Ficha completa</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </Link>
-          <Link to="/simulador">
+          <Link
+            to={`/planes-prevencion?zona=${encodeURIComponent(inmueble.id_zona_declarada)}&inmueble=${encodeURIComponent(inmueble.id_inmueble)}`}
+          >
             <Button variant="primary" size="sm" className="w-full justify-between text-xs">
               <span className="inline-flex items-center gap-1">
                 <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
-                Simulador
+                BAQ Planner
               </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>

@@ -1,3 +1,4 @@
+from threading import BoundedSemaphore
 from time import perf_counter
 from uuid import uuid4
 
@@ -9,6 +10,8 @@ from ..repositories.snapshot import Snapshot
 from ..schemas.twin import DynamicSimulation, LegacySimulation
 from . import strategies
 
+
+simulation_slots = BoundedSemaphore(2)
 
 MEASURE_FIELDS = (
     "id_intervencion", "id_medida", "id_zona", "tipo_amenaza", "alcance", "estado",

@@ -76,6 +76,16 @@ export const NAV_MODULES: NavModuleItem[] = [
     ],
   },
   {
+    id: 'copilot',
+    path: '/copilot',
+    label: 'BAQ Copilot',
+    shortDescription: 'Consultas conversacionales con evidencia de los motores territoriales.',
+    group: 'decisiones',
+    status: 'implemented',
+    iconName: 'ClipboardList',
+    allowedRoles: ['funcionario'],
+  },
+  {
     id: 'simulator',
     path: '/simulador',
     label: 'Simulador',

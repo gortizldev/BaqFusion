@@ -92,7 +92,7 @@ describe('AppShell y navegación principal', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: /consulta de inmuebles y explicación de riesgo/i,
+        name: /property intelligence · inmuebles y baq explain/i,
       }),
     ).toBeInTheDocument();
 

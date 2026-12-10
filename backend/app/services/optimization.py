@@ -1,3 +1,4 @@
+from threading import BoundedSemaphore
 from dataclasses import asdict
 from uuid import uuid4
 
@@ -10,6 +11,8 @@ from intelligence.optimizer.solver import greedy, solve
 
 from ..repositories.snapshot import Snapshot
 from ..schemas.twin import OptimizeRequest
+
+optimizer_slot = BoundedSemaphore(1)
 
 SOLVER_LIMIT_SECONDS = 3.0
 

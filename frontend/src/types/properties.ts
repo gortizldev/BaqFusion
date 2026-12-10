@@ -1,12 +1,16 @@
 import type {
   AmenazaCodigo,
+  CauceFeatureProperties,
   EstadoEvaluacionDTO,
   EvaluacionRiesgoDTO,
   FichaInmuebleDTO,
+  GeoJsonFeatureCollection,
+  GeoJsonLineString,
   InmuebleDTO,
   MetaContratoDTO,
   NivelRiesgoDTO,
   PrioridadNivel,
+  ZonasOperativasGeoJSON,
 } from '@/types/contracts';
 import type { PaginacionDTO } from '@/types/dashboard';
 
@@ -83,10 +87,27 @@ export interface PropertyCatalogResponse {
     barrios: string[];
     zonas: string[];
   };
+  mapContext?: {
+    zonesGeoJSON: ZonasOperativasGeoJSON;
+    caucesGeoJSON: GeoJsonFeatureCollection<GeoJsonLineString, CauceFeatureProperties>;
+  };
+}
+
+export interface PropertyAssociatedMeasure {
+  id_intervencion: string;
+  nombre: string;
+  categoria: string;
+  alcance: string;
+  tipo_amenaza: AmenazaCodigo;
+  costo_estimado_cop: number | null;
+  estado: string;
+  elegible: boolean;
+  directoEnInmueble: boolean;
 }
 
 export interface PropertyDetailResult {
   ficha: FichaInmuebleDTO;
   connectionStatus: 'connected' | 'contract_fixture' | 'degraded';
   connectionLabel: string;
+  associatedMeasures?: PropertyAssociatedMeasure[];
 }

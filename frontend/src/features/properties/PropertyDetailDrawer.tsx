@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Building2,
   ClipboardCheck,
+  ClipboardList,
   Compass,
   MapPin,
   ShieldAlert,
@@ -16,23 +17,24 @@ import { RiskLevelBadge } from '@/components/indicators/RiskLevelBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatCOP } from '@/features/optimization/model';
 import { createInitialLayerVisibility } from '@/features/map-explorer/layersConfig';
 import { MapCanvas } from '@/features/map-explorer/MapCanvas';
 import { BaqExplainPanel } from '@/features/properties/BaqExplainPanel';
 import { PropertyInspectionQualityPanel } from '@/features/properties/PropertyInspectionQualityPanel';
 import type { PropertyDrawerTab } from '@/hooks/usePropertyIntelligence';
-import {
-  getCaucesGeoJSON,
-  getEstacionesLluviaGeoJSON,
-  getOperationalZonesGeoJSON,
-} from '@/services/mapService';
+import type { OperationalPropertyPointProperties } from '@/services/mapService';
 import type {
   AmenazaCodigo,
+  CauceFeatureProperties,
+  EstacionLluviaFeatureProperties,
   FichaInmuebleDTO,
   GeoJsonFeatureCollection,
+  GeoJsonLineString,
   GeoJsonPoint,
+  ZonasOperativasGeoJSON,
 } from '@/types/contracts';
-import type { OperationalPropertyPointProperties } from '@/services/mapService';
+import type { PropertyAssociatedMeasure } from '@/types/properties';
 import {
   AMENAZA_CONTRACT_META,
   DISPLAY_RISK_META,
@@ -45,13 +47,42 @@ import { formatNumber } from '@/utils/format';
 interface PropertyDetailDrawerProps {
   ficha: FichaInmuebleDTO | null;
   loading: boolean;
+  error?: string | null;
   connectionLabel: string;
+  associatedMeasures?: PropertyAssociatedMeasure[];
+  mapContext?: {
+    zonesGeoJSON: ZonasOperativasGeoJSON;
+    caucesGeoJSON: GeoJsonFeatureCollection<GeoJsonLineString, CauceFeatureProperties>;
+  };
   activeTab: PropertyDrawerTab;
   onTabChange: (tab: PropertyDrawerTab) => void;
   preferredAmenaza: AmenazaCodigo | null;
   onSelectAmenaza: (amenaza: AmenazaCodigo) => void;
   onClose: () => void;
 }
+
+const EMPTY_ZONES: ZonasOperativasGeoJSON = {
+  type: 'FeatureCollection',
+  features: [],
+  meta: {
+    version_contrato: '1.0.0',
+    datos_sinteticos: true,
+    fecha_corte: '—',
+  },
+};
+
+const EMPTY_CAUCES: GeoJsonFeatureCollection<GeoJsonLineString, CauceFeatureProperties> = {
+  type: 'FeatureCollection',
+  features: [],
+};
+
+const EMPTY_STATIONS: GeoJsonFeatureCollection<
+  GeoJsonPoint,
+  EstacionLluviaFeatureProperties
+> = {
+  type: 'FeatureCollection',
+  features: [],
+};
 
 function unknownText(value: string | number | null | undefined, suffix = ''): string {
   if (value === null || value === undefined || value === '') return 'Desconocido';
@@ -66,7 +97,10 @@ function boolLabel(value: boolean | null): string {
 export function PropertyDetailDrawer({
   ficha,
   loading,
+  error = null,
   connectionLabel,
+  associatedMeasures = [],
+  mapContext,
   activeTab,
   onTabChange,
   preferredAmenaza,
@@ -106,9 +140,9 @@ export function PropertyDetailDrawer({
     [ficha, activeAmenaza],
   );
 
-  // Preparar GeoJSON compacto para reutilizar MapCanvas con este inmueble y su zona
+  // Preparar GeoJSON compacto desde la respuesta real de FastAPI para reutilizar MapCanvas
   const compactZones = useMemo(() => {
-    const all = getOperationalZonesGeoJSON({ hazard: 'all' });
+    const all = mapContext?.zonesGeoJSON ?? EMPTY_ZONES;
     if (!ficha) return all;
     const filtered = all.features.filter(
       (f) => f.properties.id_zona === ficha.inmueble.id_zona_declarada,
@@ -117,7 +151,7 @@ export function PropertyDetailDrawer({
       ...all,
       features: filtered.length > 0 ? filtered : all.features,
     };
-  }, [ficha]);
+  }, [ficha, mapContext]);
 
   const compactPointGeoJSON = useMemo<GeoJsonFeatureCollection<
     GeoJsonPoint,
@@ -157,10 +191,10 @@ export function PropertyDetailDrawer({
   }, [ficha, activeEvaluacion]);
 
   const layers = useMemo(() => createInitialLayerVisibility(), []);
-  const cauces = useMemo(() => getCaucesGeoJSON(), []);
-  const estaciones = useMemo(() => getEstacionesLluviaGeoJSON(), []);
+  const cauces = mapContext?.caucesGeoJSON ?? EMPTY_CAUCES;
+  const estaciones = EMPTY_STATIONS;
 
-  if (!ficha && !loading) return null;
+  if (!ficha && !loading && !error) return null;
 
   return (
     <div
@@ -321,7 +355,14 @@ export function PropertyDetailDrawer({
 
         {/* Contenido desplazable */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
-          {loading || !ficha ? (
+          {error ? (
+            <p
+              role="alert"
+              className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-foreground"
+            >
+              {error}
+            </p>
+          ) : loading || !ficha ? (
             <p className="text-sm text-muted-foreground">Cargando detalle...</p>
           ) : activeTab === 'explain' ? (
             <BaqExplainPanel
@@ -500,6 +541,13 @@ export function PropertyDetailDrawer({
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                       <Link
+                        to={`/planes-prevencion?zona=${encodeURIComponent(ficha.inmueble.id_zona_declarada)}&inmueble=${encodeURIComponent(ficha.inmueble.id_inmueble)}`}
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-petrol-300 bg-accent/50 px-2.5 text-xs font-medium text-foreground hover:bg-accent"
+                      >
+                        <ClipboardList className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                        Abrir en BAQ Planner
+                      </Link>
+                      <Link
                         to={`/mapa-riesgos?focus=zona:${encodeURIComponent(ficha.inmueble.id_zona_declarada)}`}
                         className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-secondary"
                       >
@@ -588,6 +636,62 @@ export function PropertyDetailDrawer({
                       onMapReadyChange={setMapReady}
                     />
                   </div>
+                </CardContent>
+              </Card>
+
+              {/* Medidas preventivas asociadas en PLAN-001 */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
+                      Medidas preventivas asociadas (PLAN-001)
+                    </CardTitle>
+                    <Link
+                      to={`/planes-prevencion?zona=${encodeURIComponent(ficha.inmueble.id_zona_declarada)}&inmueble=${encodeURIComponent(ficha.inmueble.id_inmueble)}`}
+                      className="inline-flex h-8 items-center gap-1 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:brightness-110"
+                    >
+                      Planificar en BAQ Planner
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <CardDescription>{ficha.nota_intervenciones}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2 text-xs">
+                  {associatedMeasures.length === 0 ? (
+                    <p className="text-muted-foreground">
+                      No se encontraron medidas candidatas específicas para este inmueble o
+                      su zona en este alcance.
+                    </p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {associatedMeasures.slice(0, 8).map((m) => (
+                        <li
+                          key={m.id_intervencion}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card p-2.5"
+                        >
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="font-semibold text-foreground">{m.nombre}</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              <code className="font-mono">{m.id_intervencion}</code> ·{' '}
+                              {m.directoEnInmueble
+                                ? 'Asignada a este inmueble'
+                                : `Alcance ${m.alcance}`}{' '}
+                              · {AMENAZA_CONTRACT_META[m.tipo_amenaza].shortLabel}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant={m.elegible ? 'petrol' : 'pending'}>
+                              {m.estado.replaceAll('_', ' ')}
+                            </Badge>
+                            <span className="tabular-nums font-medium text-foreground">
+                              {formatCOP(m.costo_estimado_cop)}
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </CardContent>
               </Card>
             </div>

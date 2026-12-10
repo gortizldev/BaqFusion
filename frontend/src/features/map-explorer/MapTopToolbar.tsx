@@ -13,6 +13,15 @@ interface MapTopToolbarProps {
   onHazardChange: (hazard: HazardType) => void;
   riskFilter: RiskFilterLevel;
   onRiskFilterChange: (risk: RiskFilterLevel) => void;
+  localidad?: string;
+  onLocalidadChange?: (loc: string) => void;
+  availableLocalidades?: string[];
+  barrio?: string;
+  onBarrioChange?: (barrio: string) => void;
+  availableBarrios?: string[];
+  zoneId?: string;
+  onZoneIdChange?: (zoneId: string) => void;
+  availableZones?: Array<{ id_zona: string; nombre_zona: string }>;
   searchQuery: string;
   onSearchQueryChange: (q: string) => void;
   searchResults: MapSearchResult[];
@@ -20,6 +29,7 @@ interface MapTopToolbarProps {
   visibleZonesCount: number;
   visiblePropertiesCount: number | null;
   pendingCount: number | null;
+  loading?: boolean;
 }
 
 export function MapTopToolbar({
@@ -28,6 +38,15 @@ export function MapTopToolbar({
   onHazardChange,
   riskFilter,
   onRiskFilterChange,
+  localidad = '',
+  onLocalidadChange,
+  availableLocalidades = [],
+  barrio = '',
+  onBarrioChange,
+  availableBarrios = [],
+  zoneId = '',
+  onZoneIdChange,
+  availableZones = [],
   searchQuery,
   onSearchQueryChange,
   searchResults,
@@ -35,6 +54,7 @@ export function MapTopToolbar({
   visibleZonesCount,
   visiblePropertiesCount,
   pendingCount,
+  loading = false,
 }: MapTopToolbarProps) {
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -145,6 +165,57 @@ export function MapTopToolbar({
             <option value="wildfire">Incendio cobertura vegetal</option>
           </select>
 
+          {/* Filtro por localidad */}
+          {onLocalidadChange && availableLocalidades.length > 0 ? (
+            <select
+              aria-label="Filtrar por localidad"
+              value={localidad}
+              onChange={(e) => onLocalidadChange(e.target.value)}
+              className="h-9 max-w-[165px] rounded-md border border-input bg-background px-2.5 text-xs text-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="">Todas las localidades</option>
+              {availableLocalidades.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
+          ) : null}
+
+          {/* Filtro por zona */}
+          {onZoneIdChange && availableZones.length > 0 ? (
+            <select
+              aria-label="Filtrar por zona"
+              value={zoneId}
+              onChange={(e) => onZoneIdChange(e.target.value)}
+              className="h-9 max-w-[175px] rounded-md border border-input bg-background px-2.5 text-xs text-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="">Todas las zonas</option>
+              {availableZones.map((z) => (
+                <option key={z.id_zona} value={z.id_zona}>
+                  {z.id_zona} · {z.nombre_zona}
+                </option>
+              ))}
+            </select>
+          ) : null}
+
+          {/* Filtro por barrio (solo vista operativa) */}
+          {role === 'funcionario' && onBarrioChange && availableBarrios.length > 0 ? (
+            <select
+              aria-label="Filtrar por barrio"
+              value={barrio}
+              onChange={(e) => onBarrioChange(e.target.value)}
+              className="h-9 max-w-[165px] rounded-md border border-input bg-background px-2.5 text-xs text-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="">Todos los barrios</option>
+              {availableBarrios.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+          ) : null}
+
           {/* Filtro por nivel de riesgo (solo en vista operativa) */}
           {role === 'funcionario' ? (
             <select
@@ -166,6 +237,12 @@ export function MapTopToolbar({
 
         {/* Indicadores compactos */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          {loading ? (
+            <Badge variant="outline" className="tabular-nums">
+              Actualizando FastAPI…
+            </Badge>
+          ) : null}
+
           <Badge variant="petrol" className="tabular-nums">
             {visibleZonesCount} zonas
           </Badge>
@@ -185,8 +262,8 @@ export function MapTopToolbar({
             <Badge variant="info">Vista pública agregada · sin puntos</Badge>
           )}
 
-          <Badge variant="pending" className="inline-flex">
-            Muestra sintética · Ubicaciones ilustrativas · Pendiente API-001
+          <Badge variant="info" className="inline-flex">
+            FastAPI en vivo · Muestra sintética
           </Badge>
           <span className="sr-only">
             Las ubicaciones sintéticas no representan inmuebles ni amenazas reales de Barranquilla.

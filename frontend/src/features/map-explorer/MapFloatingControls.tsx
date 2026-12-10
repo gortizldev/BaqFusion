@@ -454,8 +454,11 @@ export function MapFloatingControls({
             <p className="mt-2 flex items-start gap-1 text-[10px] leading-snug text-muted-foreground">
               <Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
               <span>
-                Amenaza ≠ riesgo. El puntaje prioriza prevención; no es probabilidad de
-                desastre.
+                Amenaza ≠ riesgo. El puntaje (0–100) prioriza prevención; no es probabilidad
+                de desastre.
+                {dimension === '3d'
+                  ? ' En 3D las columnas representan el puntaje de riesgo analítico, nunca altura real de edificios.'
+                  : ''}
               </span>
             </p>
           </div>

@@ -1,6 +1,10 @@
 import type {
   AmenazaCodigo,
+  CauceFeatureProperties,
   EvaluacionRiesgoDTO,
+  GeoJsonFeatureCollection,
+  GeoJsonLineString,
+  GeoJsonPoint,
   IndicadorOperativoItemDTO,
   IndicadorPublicoItemDTO,
   MetaContratoDTO,
@@ -8,6 +12,7 @@ import type {
   ZonasPublicasGeoJSON,
 } from '@/types/contracts';
 import type { HazardType, UserRole } from '@/types/domain';
+import type { OperationalPropertyPointProperties } from '@/services/mapService';
 
 export type DashboardConnectionStatus = 'connected' | 'demo_snapshot' | 'degraded';
 
@@ -139,6 +144,14 @@ export interface DashboardSnapshotResponse {
   inspectionPriority: InspectionPrioritySummary;
   dataQuality: DataQualitySummary;
   scopeNote: string | null;
+  mapData: {
+    zonesGeoJSON: ZonasOperativasGeoJSON | ZonasPublicasGeoJSON;
+    caucesGeoJSON: GeoJsonFeatureCollection<GeoJsonLineString, CauceFeatureProperties>;
+    propertiesGeoJSON: GeoJsonFeatureCollection<
+      GeoJsonPoint,
+      OperationalPropertyPointProperties
+    > | null;
+  };
 }
 
 export interface PaginacionDTO {
@@ -147,8 +160,31 @@ export interface PaginacionDTO {
   total: number;
 }
 
+export interface TerritorialSummaryApiDTO {
+  inmuebles_unicos: number;
+  personas: number | null;
+  personas_conocidas: number;
+  inmuebles_poblacion_desconocida: number;
+  evaluaciones: number;
+  evaluaciones_calculadas: number;
+  evaluaciones_no_evaluables: number;
+  evaluaciones_por_nivel: {
+    bajo: number;
+    moderado: number;
+    alto: number;
+    critico: number;
+  };
+  prioridades_inspeccion: {
+    urgente: number;
+    alta: number;
+    media: number;
+    baja: number;
+  };
+}
+
 export interface IndicadoresOperativosResponseDTO {
   items: IndicadorOperativoItemDTO[];
+  resumen?: TerritorialSummaryApiDTO;
   paginacion: PaginacionDTO;
   meta: MetaContratoDTO;
 }

@@ -1,6 +1,11 @@
+import { useCallback, useState } from 'react';
 import { Lock, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
+import {
+  OfficialSessionGate,
+  OfficialSessionStatusBar,
+} from '@/components/auth/OfficialSessionGate';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { LoadingState } from '@/components/feedback/LoadingState';
@@ -13,18 +18,37 @@ import {
   usePropertyIntelligence,
   type PropertyDrawerTab,
 } from '@/hooks/usePropertyIntelligence';
-import {
-  PROPERTY_FIXTURE_CUTOFF,
-  PROPERTY_MODEL_VERSION,
-  REQUIRED_INTELLIGENCE_ARTIFACTS,
-} from '@/mocks/propertyIntelligenceFixture';
+import { clearPropertiesCache } from '@/services/propertiesService';
 import type { AmenazaCodigo } from '@/types/contracts';
 
 export function PropertiesPage() {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
-  const { role, uiPreviewState, setUiPreviewState } = useAppContext();
+  const {
+    role,
+    uiPreviewState,
+    setUiPreviewState,
+    officialToken,
+    setOfficialToken,
+    clearOfficialToken,
+  } = useAppContext();
   const isFuncionario = role === 'funcionario';
+  const [authError, setAuthError] = useState('');
+
+  const handleUnauthorized = useCallback(
+    (message: string) => {
+      setAuthError(message);
+      clearPropertiesCache();
+      clearOfficialToken();
+    },
+    [clearOfficialToken],
+  );
+
+  const handleLogout = useCallback(() => {
+    setAuthError('');
+    clearPropertiesCache();
+    clearOfficialToken();
+  }, [clearOfficialToken]);
 
   const {
     filters,
@@ -44,12 +68,15 @@ export function PropertiesPage() {
     setPreferredAmenaza,
     detailResult,
     detailLoading,
+    detailError,
     openProperty,
     closeProperty,
   } = usePropertyIntelligence({
     initialPropertyId: id ?? null,
+    token: officialToken,
     uiPreviewState,
     enabled: isFuncionario,
+    onUnauthorized: handleUnauthorized,
   });
 
   if (!isFuncionario) {
@@ -78,7 +105,7 @@ export function PropertiesPage() {
                 <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 <span>
                   El selector visual de rol en el encabezado es demostrativo; la
-                  autorización efectiva deberá aplicarse en FastAPI (API-001).
+                  autorización efectiva la aplica FastAPI en cada solicitud.
                 </span>
               </p>
             </div>
@@ -103,6 +130,32 @@ export function PropertiesPage() {
     );
   }
 
+  if (!officialToken) {
+    return (
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Property Intelligence · Inmuebles y BAQ Explain
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Requiere credencial operativa de funcionario en memoria para consultar el
+            ranking real, fichas individuales, explicación de factores y medidas PLAN-001.
+          </p>
+        </div>
+        <OfficialSessionGate
+          moduleName="Property Intelligence"
+          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con Panorama, Mapa, BAQ Planner, BAQ Twin y BAQ Optimizer."
+          loading={false}
+          error={authError}
+          onConnect={(token) => {
+            setAuthError('');
+            setOfficialToken(token);
+          }}
+        />
+      </div>
+    );
+  }
+
   const handleOpenProperty = (
     idInmueble: string,
     tab: PropertyDrawerTab,
@@ -120,14 +173,24 @@ export function PropertiesPage() {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <OfficialSessionStatusBar onLogout={handleLogout} />
+      </div>
+
       <PropertyIntelligenceHeader
-        connectionStatus={catalog?.connectionStatus ?? 'contract_fixture'}
+        connectionStatus={
+          status === 'error'
+            ? 'degraded'
+            : catalog?.connectionStatus ?? 'connected'
+        }
         connectionLabel={
-          catalog?.connectionLabel ?? 'Ejemplos contractuales verificables · API-001 pendiente'
+          status === 'error'
+            ? 'Error de conexión con FastAPI'
+            : catalog?.connectionLabel ?? 'Conectando con FastAPI…'
         }
         isSynthetic={catalog?.isSynthetic ?? true}
-        fechaCorte={catalog?.fechaCorte ?? PROPERTY_FIXTURE_CUTOFF}
-        versionModelo={catalog?.versionModelo ?? PROPERTY_MODEL_VERSION}
+        fechaCorte={catalog?.fechaCorte ?? '—'}
+        versionModelo={catalog?.versionModelo ?? '1.0.0'}
         kpis={
           catalog?.kpis ?? {
             inmueblesUnicos: 0,
@@ -139,7 +202,14 @@ export function PropertiesPage() {
             inspeccionesUrgentes: 0,
           }
         }
-        requiredArtifacts={catalog?.requiredArtifacts ?? REQUIRED_INTELLIGENCE_ARTIFACTS}
+        requiredArtifacts={
+          catalog?.requiredArtifacts ?? [
+            'GET /api/v1/inmuebles',
+            'GET /api/v1/riesgos',
+            'GET /api/v1/inmuebles/{id}',
+            'GET /api/v1/plan',
+          ]
+        }
         uiPreviewState={uiPreviewState}
         onUiPreviewStateChange={setUiPreviewState}
       />
@@ -163,11 +233,12 @@ export function PropertiesPage() {
 
       {status === 'loading' ? (
         <LoadingState
-          title="Cargando inmuebles y evaluaciones RISK-001..."
+          title="Cargando inmuebles y evaluaciones RISK-001 desde FastAPI..."
           description="Consultando el ranking contractual y las explicaciones de factores."
         />
       ) : status === 'error' ? (
         <ErrorState
+          title="No fue posible cargar Property Intelligence"
           detail={errorMessage ?? undefined}
           onRetry={() => {
             setUiPreviewState('ready');
@@ -198,9 +269,12 @@ export function PropertiesPage() {
         <PropertyDetailDrawer
           ficha={detailResult?.ficha ?? null}
           loading={detailLoading}
+          error={detailError}
           connectionLabel={
-            detailResult?.connectionLabel ?? 'Ficha contractual verificable'
+            detailResult?.connectionLabel ?? 'FastAPI · Ficha individual'
           }
+          associatedMeasures={detailResult?.associatedMeasures ?? []}
+          mapContext={catalog?.mapContext}
           activeTab={drawerTab}
           onTabChange={setDrawerTab}
           preferredAmenaza={preferredAmenaza}

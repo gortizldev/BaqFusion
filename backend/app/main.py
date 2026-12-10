@@ -4,6 +4,8 @@ from contextlib import asynccontextmanager
 from time import perf_counter
 from uuid import uuid4
 
+import httpx
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from .api.routes import operations, public
+from .copilot.api import Runtime as CopilotRuntime, router as copilot_router
 from .core.config import Settings
 from .repositories.snapshot import Snapshot
 from .schemas.twin import Error
@@ -20,11 +23,15 @@ from .core.identity import Session as IdentitySession, digest
 from sqlalchemy import select
 import time
 from .api.auth import router as auth_router
+from .api.admin import router as admin_router
 
 log = logging.getLogger("uvicorn.error")
 ERRORS = {
     401: ("no_autenticado", "Se requiere una credencial válida de funcionario."),
+    403: ("no_autorizado", "No tienes permiso para realizar esta consulta."),
     404: ("no_encontrado", "El recurso solicitado no existe."),
+    409: ("conflicto", "La acción no puede aplicarse al estado actual de la cuenta."),
+    413: ("solicitud_demasiado_grande", "La solicitud excede el tamaño permitido."),
     422: ("solicitud_invalida", "Revisa los parámetros y la configuración solicitada."),
     429: ("datos_no_disponibles", "Hay simulaciones en curso. Intenta nuevamente."),
     503: ("datos_no_disponibles", "El snapshot territorial no está disponible."),
@@ -49,14 +56,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 app.state.replay = ReplayData.load(config.data, app.state.snapshot)
             except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
                 log.error(json.dumps(dict(evento="replay_rechazado", tipo=type(error).__name__)))
-        yield
+        async with httpx.AsyncClient(verify=True, trust_env=False, follow_redirects=False) as http:
+            app.state.copilot = CopilotRuntime(http)
+            yield
         app.state.replay = None
         app.state.snapshot = None
 
     app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
                   responses={status: {"model": Error} for status in ERRORS})
-    app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST"],
-                       allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID"])
+    app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_credentials=True,
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"],
+                       allow_headers=["Authorization", "Content-Type", "X-CSRF-Token"],
+                       expose_headers=["X-Request-ID"])
 
     def error_response(request: Request, status: int, detail=None, headers=None):
         code, message = ERRORS.get(status, ("error_interno", "No se pudo completar la solicitud."))
@@ -75,7 +86,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     try:
                         sess=db.scalar(select(IdentitySession).where(IdentitySession.token_hash==digest(raw),IdentitySession.revoked.is_(False),IdentitySession.expires>int(time.time())))
                         csrf=request.headers.get('X-CSRF-Token')
-                        if not sess or not csrf or digest(csrf)!=sess.csrf_hash:
+                        if not sess:
+                            return error_response(request,401)
+                        if not csrf or digest(csrf)!=sess.csrf_hash:
                             return error_response(request,403)
                     finally: db.close()
             response = await call_next(request)
@@ -97,7 +110,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, error: HTTPException):
-        detail = error.detail if error.status_code in (422, 503) and error.detail not in ("Unprocessable Entity", "Service Unavailable") else None
+        detail = error.detail if error.status_code in (409, 422, 503) and error.detail not in ("Unprocessable Entity", "Service Unavailable") else None
         return error_response(request, error.status_code, detail, error.headers)
 
     @app.get("/health")
@@ -114,6 +127,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(public)
     app.include_router(operations)
     app.include_router(auth_router)
+    app.include_router(admin_router)
+    app.include_router(copilot_router)
     return app
 
 

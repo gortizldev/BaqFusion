@@ -19,41 +19,43 @@ import {
 } from '@/components/ui/card';
 import { createInitialLayerVisibility } from '@/features/map-explorer/layersConfig';
 import { MapCanvas, type MapCanvasHandle } from '@/features/map-explorer/MapCanvas';
-import {
-  getCaucesGeoJSON,
-  getEstacionesLluviaGeoJSON,
-  getOperationalPropertiesGeoJSON,
-  getOperationalPropertyRecords,
-  getOperationalZonesGeoJSON,
-  getPublicZonesGeoJSON,
-  getZoneFeatureById,
-} from '@/services/mapService';
 import type {
+  EstacionLluviaFeatureProperties,
+  GeoJsonFeatureCollection,
+  GeoJsonPoint,
   MapViewDimension,
   SelectedMapEntity,
 } from '@/types/contracts';
-import type { HazardType, UserRole } from '@/types/domain';
+import type { DashboardSnapshotResponse } from '@/types/dashboard';
+import type { UserRole } from '@/types/domain';
 import {
   AMENAZA_CONTRACT_META,
   DISPLAY_RISK_META,
   NIVEL_AMENAZA_META,
-  resolveDisplayRiskState,
 } from '@/utils/contractMeta';
 import { cn } from '@/utils/cn';
 import { getPolygonCentroid } from '@/utils/mapGeometry';
 
 interface DashboardTerritorialMapProps {
-  hazard: HazardType;
   role: UserRole;
   selectedPlanZoneId: string | null;
+  mapData: DashboardSnapshotResponse['mapData'];
 }
 
 const COMPACT_LEGEND = ['critico', 'alto', 'moderado', 'bajo', 'no_evaluable'] as const;
 
+const EMPTY_STATIONS: GeoJsonFeatureCollection<
+  GeoJsonPoint,
+  EstacionLluviaFeatureProperties
+> = {
+  type: 'FeatureCollection',
+  features: [],
+};
+
 export function DashboardTerritorialMap({
-  hazard,
   role,
   selectedPlanZoneId,
+  mapData,
 }: DashboardTerritorialMapProps) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
@@ -64,47 +66,31 @@ export function DashboardTerritorialMap({
   const [selectedEntity, setSelectedEntity] = useState<SelectedMapEntity>(null);
   const layers = useMemo(() => createInitialLayerVisibility(), []);
 
-  const zonesGeoJSON = useMemo(
-    () =>
-      role === 'publico'
-        ? getPublicZonesGeoJSON({ hazard })
-        : getOperationalZonesGeoJSON({ hazard }),
-    [role, hazard],
-  );
-
-  const propertiesGeoJSON = useMemo(() => {
-    if (role !== 'funcionario') return null;
-    const records = getOperationalPropertyRecords({ hazard, riskFilter: 'all' });
-    return getOperationalPropertiesGeoJSON(records, (record) => {
-      const displayState = resolveDisplayRiskState(
-        record.evaluacion.estado_evaluacion,
-        record.evaluacion.nivel,
-      );
-      return DISPLAY_RISK_META[displayState].colorHex;
-    });
-  }, [role, hazard]);
-
-  const caucesGeoJSON = useMemo(() => getCaucesGeoJSON(), []);
-  const estacionesGeoJSON = useMemo(() => getEstacionesLluviaGeoJSON(), []);
+  const { zonesGeoJSON, caucesGeoJSON, propertiesGeoJSON } = mapData;
 
   const handleSelectEntity = useCallback(
     (entity: SelectedMapEntity) => {
       setSelectedEntity(entity);
       if (entity?.kind === 'zona') {
-        const feature = getZoneFeatureById(entity.id);
+        const feature = zonesGeoJSON.features.find(
+          (f) => f.properties.id_zona === entity.id,
+        );
         if (feature) {
           const [lon, lat] = getPolygonCentroid(feature.geometry.coordinates);
           mapRef.current?.flyTo(lon, lat, 13.3, dimension === '3d' ? 42 : 0);
         }
       }
     },
-    [dimension],
+    [dimension, zonesGeoJSON.features],
   );
 
   const selectedZoneDetails = useMemo(() => {
     if (selectedEntity?.kind !== 'zona') return null;
-    return getZoneFeatureById(selectedEntity.id) ?? null;
-  }, [selectedEntity]);
+    return (
+      zonesGeoJSON.features.find((f) => f.properties.id_zona === selectedEntity.id) ??
+      null
+    );
+  }, [selectedEntity, zonesGeoJSON.features]);
 
   return (
     <Card className="flex h-full flex-col overflow-hidden">
@@ -119,8 +105,8 @@ export function DashboardTerritorialMap({
               <CardTitle>Mapa territorial operativo (MapLibre 2D/3D)</CardTitle>
               <Badge variant="petrol">
                 {role === 'publico'
-                  ? 'Solo polígonos de zona'
-                  : 'Zonas + inmuebles demo UI-002'}
+                  ? 'Solo polígonos públicos'
+                  : 'FastAPI · Zonas + inmuebles'}
               </Badge>
             </div>
             <CardDescription>
@@ -229,7 +215,7 @@ export function DashboardTerritorialMap({
             zones={zonesGeoJSON}
             propertiesGeoJSON={propertiesGeoJSON}
             cauces={caucesGeoJSON}
-            estaciones={estacionesGeoJSON}
+            estaciones={EMPTY_STATIONS}
             selectedEntity={selectedEntity}
             onSelectEntity={handleSelectEntity}
             onMapReadyChange={setMapReady}
@@ -296,8 +282,9 @@ export function DashboardTerritorialMap({
             <strong className="font-semibold text-foreground">
               Referencia cartográfica vs. datos sintéticos:
             </strong>{' '}
-            el lienzo base y la envolvente de Barranquilla son referencia espacial, mientras
-            que polígonos, cauces y puntos pertenecen al lote sintético de demostración.
+            la envolvente cartográfica es referencia espacial; polígonos, cauces y puntos
+            provienen en vivo de FastAPI sobre el lote sintético. En modo 3D las columnas
+            representan el puntaje de riesgo (0–100), nunca altura física de edificios.
             {role === 'publico'
               ? ' En consulta pública nunca se cargan puntos individuales de inmuebles.'
               : ''}
