@@ -3,8 +3,8 @@ import { configurationKey, initialConfiguration } from './configuration';
 import { replaySimulation, type SimulationService } from './service';
 import type { Configuration, LocalResult } from './types';
 
-export function useSimulation(service: SimulationService = replaySimulation) {
-  const [configuration, configure] = useState<Configuration>(initialConfiguration);
+export function useSimulation(service: SimulationService = replaySimulation, initial: Configuration = initialConfiguration) {
+  const [configuration, configure] = useState<Configuration>(initial);
   const [result, setResult] = useState<LocalResult | null>(null);
   const [stale, setStale] = useState(false);
   const [state, setState] = useState<{ kind: 'idle' | 'loading' | 'error' | 'unsupported'; message?: string }>({ kind: 'idle' });
@@ -12,7 +12,7 @@ export function useSimulation(service: SimulationService = replaySimulation) {
 
   function reset() {
     request.current += 1;
-    configure(initialConfiguration);
+    configure(initial);
     setResult(null);
     setStale(false);
     setState({ kind: 'idle' });
@@ -28,6 +28,7 @@ export function useSimulation(service: SimulationService = replaySimulation) {
 
   async function run() {
     const runId = ++request.current;
+    setResult(null);
     setState({ kind: 'loading' });
     try {
       const outcome = await service(configuration);

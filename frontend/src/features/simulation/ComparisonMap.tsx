@@ -11,7 +11,6 @@ import { AMENAZA_CONTRACT_META, DISPLAY_RISK_META } from '@/utils/contractMeta';
 import { BARRANQUILLA_DEFAULT_VIEW } from '@/utils/mapGeometry';
 import { pairKey } from './adapters';
 import { measureNames } from './configuration';
-import { fixture } from './fixtures';
 import { display } from './formatting';
 import { selectClass } from './ScenarioForm';
 import { exploreTerritory, filterComparisons, type TerritoryBounds } from './territory';
@@ -24,11 +23,11 @@ const emptyFeatures = { type: 'FeatureCollection' as const, features: [] };
 const phaseLabel = { antes: 'Estado inicial', despues: 'Escenario simulado' };
 const compactQuery = '(max-width: 1023px)';
 
-function points(rows: Comparison[], phase: Phase): GeoJsonFeatureCollection<GeoJsonPoint, OperationalPropertyPointProperties> {
+function points(rows: Comparison[], phase: Phase, coordinates: ComparisonMapProps['territory']['coordinates']): GeoJsonFeatureCollection<GeoJsonPoint, OperationalPropertyPointProperties> {
   return {
     type: 'FeatureCollection',
     features: rows.flatMap((row) => {
-      const coords = fixture.coordinates[row.id_inmueble];
+      const coords = coordinates[row.id_inmueble];
       if (!coords) return [];
       const state = row[`nivel_${phase}`] ?? 'no_evaluable';
       return [{
@@ -102,7 +101,7 @@ export function ComparisonMap({ scope, territory, result }: ComparisonMapProps) 
   const [showZones, setShowZones] = useState(true);
   const [showProperties, setShowProperties] = useState(true);
   const { zone, hazards } = scope;
-  const { bounds, zones } = territory;
+  const { bounds, zones, coordinates } = territory;
   const primaryMap = useRef<MapCanvasHandle>(null);
   const [view, setView] = useState(() => initialFrame(bounds));
   const fitTerritory = useCallback(() => {
@@ -138,8 +137,8 @@ export function ComparisonMap({ scope, territory, result }: ComparisonMapProps) 
     if (selected && !detail) setSelected('');
   }, [selected, detail]);
 
-  const initial = useMemo(() => points(result ? simulatedRows : territory.rows, 'antes'), [result, simulatedRows, territory.rows]);
-  const simulated = useMemo(() => points(simulatedRows, 'despues'), [simulatedRows]);
+  const initial = useMemo(() => points(result ? simulatedRows : territory.rows, 'antes', coordinates), [result, simulatedRows, territory.rows, coordinates]);
+  const simulated = useMemo(() => points(simulatedRows, 'despues', coordinates), [simulatedRows, coordinates]);
   const activePhase = result ? phase : 'antes';
   const layers = useMemo(() => ({
     ...createInitialLayerVisibility(), zonas_amenaza: showZones, inmuebles: showProperties, cauces: false,
@@ -212,7 +211,7 @@ export function ComparisonMap({ scope, territory, result }: ComparisonMapProps) 
           Consultar un inmueble
           <select className={selectClass} value={detail ? selected : ''} onChange={(event) => {
             const row = rows.find((item) => pairKey(item) === event.target.value);
-            const coordinate = row && fixture.coordinates[row.id_inmueble];
+            const coordinate = row && coordinates[row.id_inmueble];
             setSelected(event.target.value);
             if (coordinate) setView({ ...view, longitude: coordinate[0], latitude: coordinate[1], zoom: 15 });
           }}>

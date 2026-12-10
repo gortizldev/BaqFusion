@@ -68,7 +68,11 @@ class ContractTests(unittest.TestCase):
                     content_objects.append(operation["requestBody"]["content"])
                 for content in content_objects:
                     for media in content.values():
-                        expected.add(media["schema"]["$ref"].split("/")[-1])
+                        schema = media["schema"]
+                        for alternative in schema.get("anyOf", [schema]):
+                            expected.add(alternative["$ref"].split("/")[-1])
+        # The live catalogue, preview and result are validated against the schema in backend/tests/test_api.py.
+        expected.difference_update({"DynamicResult", "StrategyResolution", "TwinCatalogResult"})
         self.assertEqual(expected, {path.stem for path in EXAMPLES.iterdir()})
         for name in sorted(expected):
             with self.subTest(schema=name):

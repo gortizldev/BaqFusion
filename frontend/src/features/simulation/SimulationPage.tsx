@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, Database, FlaskConical } from 'lucide-react';
 import { useAppContext } from '@/app/providers/AppContext';
 import { EmptyState } from '@/components/feedback/EmptyState';
@@ -7,18 +7,26 @@ import { LoadingState } from '@/components/feedback/LoadingState';
 import { Badge } from '@/components/ui/badge';
 import { Analysis, Metrics } from './Analysis';
 import { ComparisonMap } from './ComparisonMap';
-import { profileNames } from './configuration';
+import { hazards as allHazards, profileNames } from './configuration';
 import { display } from './formatting';
 import { exploreTerritory } from './territory';
 import { fixture } from './fixtures';
 import { ScenarioForm } from './ScenarioForm';
 import { useSimulation } from './useSimulation';
-import type { SimulationService } from './service';
+import { connectedSimulation, loadTwinCatalog, previewSimulation, type SimulationService } from './service';
+import type { Configuration, StrategyPreview, TwinCatalog } from './types';
 
-export function SimulationWorkspace({ service }: { service?: SimulationService }) {
-  const { configuration, update, reset, run, state, result, stale } = useSimulation(service);
+const liveInitial: Configuration = { zone: '', hazards: allHazards, measures: [], profile: 'intermedio' };
+
+export function SimulationWorkspace({ service, catalog, previewScenario }: {
+  service?: SimulationService;
+  catalog?: TwinCatalog;
+  previewScenario?: (config: Configuration, signal: AbortSignal) => Promise<StrategyPreview>;
+}) {
+  const { configuration, update, reset, run, state, result, stale } = useSimulation(service, catalog ? liveInitial : undefined);
   const { zone, hazards } = configuration;
-  const territory = useMemo(() => exploreTerritory({ zone, hazards }), [zone, hazards]);
+  const territory = useMemo(() => exploreTerritory({ zone, hazards }, catalog), [zone, hazards, catalog]);
+  const source = catalog ?? fixture;
   const currentResult = stale ? null : result;
   return (
     <div className="min-w-0 space-y-5 motion-reduce:[&_.animate-spin]:animate-none motion-reduce:[&_.animate-pulse]:animate-none">
@@ -32,18 +40,18 @@ export function SimulationWorkspace({ service }: { service?: SimulationService }
           </div>
           <div className="flex flex-wrap gap-2">
             <Badge variant="outline">Datos sintéticos</Badge>
-            <Badge variant="petrol"><Database aria-hidden="true" /> Reproducción local · API sin conectar</Badge>
+            <Badge variant="petrol"><Database aria-hidden="true" /> {catalog ? 'FastAPI · Digital Twin Engine' : 'Demostración · Reproducción local'}</Badge>
           </div>
         </div>
         <details className="mt-3 text-xs text-muted-foreground">
           <summary className="w-fit cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
-            Snapshot <span className="font-mono">{fixture.snapshot.slice(0, 25)}…</span> · Corte {fixture.cutoff} · SIM-001
+            Snapshot <span className="font-mono">{source.snapshot.slice(0, 25)}…</span> · Corte {source.cutoff} · SIM-001
           </summary>
-          <p className="mt-2 font-mono break-all">{fixture.snapshot}</p>
+          <p className="mt-2 font-mono break-all">{source.snapshot}</p>
         </details>
       </header>
       <div className="grid min-w-0 gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
-        <ScenarioForm config={configuration} onChange={update} onRun={run} onReset={reset} loading={state.kind === 'loading'} />
+        <ScenarioForm previewScenario={previewScenario} catalog={catalog} config={configuration} onChange={update} onRun={run} onReset={reset} loading={state.kind === 'loading'} />
         <section aria-label="Resultados del escenario" className="min-w-0 space-y-3">
           {state.kind === 'loading' && <LoadingState title="Cargando escenario…" description="Recuperando comparaciones verificadas." />}
           {state.kind === 'error' && <ErrorState title="No se pudo cargar el escenario" description={state.message} onRetry={run} />}
@@ -84,5 +92,50 @@ export function SimulationPage() {
   const { role } = useAppContext();
   if (role !== 'funcionario') return <EmptyState title="BAQ Twin requiere acceso de funcionario"
     description="La simulación territorial incluye evaluaciones operativas por inmueble." />;
-  return <SimulationWorkspace />;
+  if (import.meta.env.VITE_TWIN_DEMO === 'true') return <SimulationWorkspace />;
+  return <ConnectedTwin />;
+}
+
+function ConnectedTwin() {
+  const [input, setInput] = useState('');
+  const [token, setToken] = useState('');
+  const [catalog, setCatalog] = useState<TwinCatalog>();
+  const [error, setError] = useState('');
+  const [attempt, retry] = useState(0);
+
+  useEffect(() => {
+    if (!token) return;
+    const controller = new AbortController();
+    loadTwinCatalog(token, controller.signal).then((loaded) => {
+      if (!controller.signal.aborted) setCatalog(loaded);
+    }).catch((failure: Error) => {
+      if (!controller.signal.aborted) setError(failure.message);
+    });
+    return () => controller.abort();
+  }, [token, attempt]);
+
+  const preview = useCallback((config: Configuration, signal: AbortSignal) => {
+    if (!catalog) throw new Error('Catálogo no disponible.');
+    return previewSimulation(catalog, token, config, signal);
+  }, [catalog, token]);
+
+  if (catalog) return <SimulationWorkspace catalog={catalog} previewScenario={preview} service={connectedSimulation(catalog, token)} />;
+  return <section className="space-y-4">
+    <h1 className="text-2xl font-semibold">BAQ Twin</h1>
+    <form className="flex flex-wrap items-end gap-3" onSubmit={(event) => {
+      event.preventDefault();
+      setError('');
+      setToken(input.trim());
+      setInput('');
+      retry((value) => value + 1);
+    }}>
+      <label className="grid gap-1 text-sm">Credencial de funcionario
+        <input className="rounded border border-input bg-background p-2" type="password" required
+          autoComplete="off" value={input} onChange={(event) => setInput(event.target.value)} />
+      </label>
+      <button className="rounded bg-petrol-800 px-4 py-2 text-white" type="submit">Conectar BAQ Twin</button>
+    </form>
+    {token && !error && <LoadingState title="Cargando territorio…" />}
+    {error && <ErrorState title="No se pudo conectar BAQ Twin" description={error} />}
+  </section>;
 }

@@ -6,6 +6,8 @@ DATA-001 y DATA-002 se integraron en `develop` mediante el PR #2. El lote sinté
 
 ## Desarrollo local
 
+- [FastAPI y BAQ Twin conectado](backend/README.md).
+
 - Inteligencia con Python 3.12.16, [guía de preparación e integración](docs/INTELLIGENCE_INTEGRATION.md) y [comandos reproducibles de DATA-002](intelligence/data_processing/README.md). El sample se distribuye aparte y se lee desde `data/raw/`.
 - BAQ Monitor con [replay de precipitación sintética](intelligence/rainfall_monitor/README.md) e [informe de resultados](data/reports/RAIN-001.md).
 - QA integral desde la raíz con el entorno QA instalado. Ejecuta `python -m intelligence.prepare_integration --output /tmp/baq-intelligence-validacion --with-ml` con un directorio de salida nuevo.

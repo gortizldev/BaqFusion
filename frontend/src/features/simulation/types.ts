@@ -9,6 +9,8 @@ export interface Configuration {
   zone: string;
   hazards: AmenazaCodigo[];
   measures: string[];
+  strategies?: string[];
+  acceptConditions?: boolean;
   profile: Profile;
 }
 
@@ -131,4 +133,48 @@ export interface LocalResult {
   indicators: Indicators;
   comparisons: Comparison[];
   sensitivity: Sensitivity;
+}
+
+export interface TwinCatalog {
+  snapshot: string;
+  cutoff: string;
+  baseline: Comparison[];
+  estrategias: Strategy[];
+  candidates: (Measure & { id_plan: string })[];
+  coordinates: TwinFixture['coordinates'];
+  zones: ZonasPublicasGeoJSON;
+}
+
+interface StrategySummary {
+  cobertura: { inmuebles: number; personas: number | null };
+  costos: { subtotal_conocido_cop: number; lineas_pendientes: number; lineas_conocidas: number };
+}
+
+export interface Strategy extends StrategySummary {
+  id_estrategia: string;
+  id_zona: string;
+  tipo_amenaza: AmenazaCodigo;
+  categoria: string;
+  alcance: string;
+  nombre: string;
+  tipos: { id_medida: string; nombre: string; descripcion: string; componente: string | null }[];
+  candidatas: number;
+  elegibles: number;
+  requieren_validacion: number;
+  restricciones: string[];
+  validaciones: string[];
+}
+
+export interface StrategyPreview extends StrategySummary {
+  medidas: {
+    id_intervencion: string;
+    nombre: string;
+    objetivo: string;
+    requiere_validacion: boolean;
+    dependencias: string[];
+    validaciones: string[];
+    restricciones: string[];
+  }[];
+  bloqueos: string[];
+  requiere_confirmacion: boolean;
 }

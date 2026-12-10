@@ -35,12 +35,21 @@ export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T>
       'Content-Type': 'application/json',
       ...init?.headers,
     },
+  }).catch((error: unknown) => {
+    if (error instanceof TypeError) {
+      throw new Error('No se pudo conectar con la API territorial.', { cause: error });
+    }
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      throw new Error('La API territorial tardó demasiado en responder.', { cause: error });
+    }
+    throw error;
   });
 
   if (!response.ok) {
+    const error: { mensaje?: unknown } | null = await response.json().catch(() => null);
     throw new ApiError(
       response.status,
-      `No fue posible completar la consulta territorial (código ${response.status}).`,
+      typeof error?.mensaje === 'string' ? error.mensaje : `No fue posible completar la consulta territorial (código ${response.status}).`,
     );
   }
 
