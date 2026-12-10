@@ -85,11 +85,24 @@ def paged(result, items=None):
 
 
 def indicators(source: Sources, args: ZoneArgs, public: bool):
-    rows = territory.indicators(source.snapshot, args.filters(), public=public)
-    if not public:
-        rows = [select(row, "id_zona", "tipo_amenaza", "inmuebles", "personas",
-                       "inmuebles_por_estado") for row in rows]
-    return paged(territory.page(rows, source.snapshot, args.pagina, LIMIT, public=public))
+    snapshot = source.snapshot
+    filters = args.filters()
+    if public:
+        rows = territory.indicators(snapshot, filters, public=True)
+        return paged(territory.page(rows, snapshot, args.pagina, LIMIT, public=True))
+
+    ranked = territory.ranking(snapshot, filters)
+    rows = territory.indicators(snapshot, filters, public=False, ranked=ranked)
+    items = [select(row, "id_zona", "tipo_amenaza", "inmuebles", "personas",
+                    "inmuebles_por_estado") for row in rows]
+    result = paged(territory.page(items, snapshot, args.pagina, LIMIT))
+    summary = territory.summary(snapshot, ranked)
+    result["resumen"] = dict(
+        **select(summary, "inmuebles_unicos", "evaluaciones", "evaluaciones_no_evaluables",
+                 "evaluaciones_por_nivel"),
+        inmuebles_unicos_por_prioridad_inspeccion=summary["prioridades_inspeccion"],
+    )
+    return result
 
 
 def zones(source: Sources, args: ZoneArgs, public: bool):
@@ -221,7 +234,9 @@ class Tool:
 
 
 REGISTRY = {
-    "consultar_indicadores": Tool("Riesgo", "Distribución agregada por nivel de riesgo, zona y amenaza.", ZoneArgs,
+    "consultar_indicadores": Tool("Riesgo", "Filas de riesgo por zona y amenaza. Para funcionarios, el resumen del "
+                                  "alcance filtrado distingue evaluaciones de inmuebles únicos y prioridad de inspección.",
+                                  ZoneArgs,
                                   indicators, "territory:read", public=True),
     "consultar_zonas": Tool("Mapa de riesgos", "Zonas y niveles de amenaza. Una zona específica incluye una muestra de las evaluaciones de mayor puntaje.", ZoneArgs,
                             zones, "territory:read", public=True),

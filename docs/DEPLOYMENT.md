@@ -21,7 +21,7 @@ Los módulos operativos usan sesiones de identidad del backend. Un administrador
 | Componente | Configuración comprobada en código |
 | --- | --- |
 | FastAPI | Python 3.12.16, dependencias directas en `backend/requirements.txt` y transitivas fijadas para Docker. Uvicorn en 8000 dentro de la red Compose, con un proceso y apagado por SIGTERM. |
-| React | Node 22, `npm ci` con `frontend/package-lock.json`. Vite compila con `VITE_API_BASE_URL=/api/v1` y `VITE_TWIN_DEMO=false`. Nginx sirve las rutas de React y reenvía la API en el mismo origen. |
+| React | Node 22, `npm ci` con `frontend/package-lock.json`. Vite compila con `VITE_API_BASE_URL=/api/v1` y `VITE_TWIN_DEMO=false`. Nginx corre como `nginx` en el puerto interno 8080, sirve las rutas de React y reenvía la API en el mismo origen. |
 | Intelligence | `BAQ_DATA_PATH`, `BAQ_RISK_PATH` y `BAQ_PLAN_PATH` seleccionan montajes de solo lectura. Compose traduce las rutas del host a rutas dentro del contenedor. |
 | ML-001 y Reports | FastAPI consume `BAQ_ML_REPORT_PATH` y `BAQ_ML_PLOTS_PATH`. Los defaults montan el JSON y los PNG versionados. `BAQ_ML_MODELS_DIR` monta opcionalmente artefactos experimentales de confianza en `/mnt/models`. La API actual consulta evidencias y no deserializa modelos. ReportLab genera PDF y la API transmite PDF y CSV con `Content-Disposition`. |
 | Field | `BAQ_FIELD_DB_PATH` apunta a `/var/lib/baq-fusion/field_visits.sqlite3`. El volumen `runtime` conserva SQLite y sus archivos auxiliares al recrear el backend. Mantén el mismo proyecto Compose y el mismo UID/GID en reinicios y actualizaciones. |
@@ -31,13 +31,19 @@ Los módulos operativos usan sesiones de identidad del backend. Un administrador
 
 ```bash
 docker compose config --quiet
-docker compose up --build -d
+docker compose up --build -d --wait
 docker compose ps
 docker compose logs --tail=100 backend frontend
 docker compose logs -f backend frontend
 docker compose restart backend frontend
 docker compose stop
 docker compose down
+```
+
+En un volumen nuevo, crea el administrador desde el contenedor. El asistente solicita correo, contraseña de al menos 12 caracteres y confirmación. Ingresa luego por `/acceso`. Para asignar una cuenta de demostración a un funcionario, registra primero esa cuenta sintética desde `/acceso` y, en otra sesión, reemplaza su rol `citizen` por el rol oficial en `/administracion`. El cambio revoca su sesión y la cuenta debe iniciar sesión de nuevo.
+
+```bash
+docker compose exec backend python -m backend.scripts.create_admin
 ```
 
 `stop` conserva los contenedores y `down` conserva el volumen nombrado. Vuelve a ejecutar `docker compose up -d` para arrancar con las imágenes existentes. Tras cambiar `.env`, usa `up -d` para aplicar la configuración al recrear los servicios. Evita `down -v` si necesitas conservar las visitas.
@@ -63,18 +69,10 @@ Configura `QVAC_ENABLED=true`, `QVAC_BASE_URL` con la URL HTTPS autorizada, `QVA
 3. Permite TCP entrante al puerto configurado desde los dispositivos autorizados. Revisa el aislamiento de clientes Wi-Fi si los dispositivos no se alcanzan. Mantén cerrado el reenvío de puertos del router hacia Internet.
 4. En los celulares abre `http://192.168.1.42:8080`. Para comprobar la API desde el navegador del celular abre también `http://192.168.1.42:8080/api/v1/public/indicadores` y confirma que devuelve JSON. `127.0.0.1` apunta siempre al dispositivo que abre la URL.
 5. En los dispositivos que deban consultar datos operativos, inicia sesión en `/acceso` con una cuenta de funcionario y navega entre páginas desde el menú del panel. Comprueba el Dashboard (`/panorama`), mapa (`/mapa-riesgos`), ficha (`/inmuebles`), Planner (`/planes-prevencion`), Twin (`/simulador`), Optimizer (`/optimizacion`), Monitor (`/monitoreo`) y TimeLens (`/analisis-historico`). En `/informes`, descarga un PDF y un CSV. Programa una visita en `/visitas-campo`, guarda su ID, ejecuta `docker compose restart backend` y confirma desde otro dispositivo que la visita sigue disponible. Verifica que al cerrar sesión la cookie se invalida y que `/administracion` vuelve a `/acceso`.
-6. Al terminar, detén los servicios con `docker compose stop` y devuelve `BAQ_BIND_IP` a `127.0.0.1`. Si quieres retirar el permiso de la demo, elimina o rota el token y aplica el cambio con `docker compose up -d`.
+6. Al terminar, revoca las sesiones de demostración desde Administración cuando corresponda. Detén los servicios de la demostración con `docker compose stop` y devuelve `BAQ_BIND_IP` a `127.0.0.1`.
 
-## Segunda validación con Security y Citizen
+## Alcance de despliegue y evidencia de validación
 
 - Usar HTTPS con un certificado de confianza para producción. Acordar dónde termina TLS y cómo se transmite el esquema HTTPS a FastAPI desde un proxy de confianza. La configuración incluida sirve HTTP para la demostración.
-- Verificar con Security las cookies de sesión, sus atributos `HttpOnly` y `SameSite`, los orígenes permitidos y la protección CSRF en operaciones de escritura. Mantener la API bajo el mismo origen y conservar las protecciones de producción. Los directorios de identidad, sesiones y alertas viven en el volumen `runtime`; probar inicio, expiración, revocación y persistencia tras recrear el contenedor.
-- Confirmar la ruta SSE de Citizen/Alerts bajo `/api/`. Nginx reenvía sin buffering, caché ni compresión. El servidor SSE debe emitir heartbeats por debajo del timeout del proxy. Un intervalo de 15–30 segundos deja margen. Comprobar entrega incremental y reconexión en dos móviles con cuentas ciudadanas reales del entorno y el mismo almacenamiento de alertas.
-
-## Validación de DEPLOY-001
-
-En Linux x86-64 se ejecutaron `docker compose config --quiet`, `build`, `up -d` y `ps` sobre un proyecto con el snapshot sintético. Backend y frontend quedaron saludables. Se comprobaron `/health`, `/ready`, el UID 1000 y los montajes de solo lectura. A través de Nginx se validaron indicadores públicos, registro ciudadano, inicio de sesión, sesión, CSRF, preferencias y alertas ciudadanas. Tras `docker compose restart backend`, la identidad y las alertas persistieron en `/var/lib/baq-fusion`.
-
-La suite de backend ejecutó 43 pruebas con el snapshot sintético y SQLite temporal. Los contratos ejecutaron 7 pruebas. El frontend ejecutó 81 pruebas Vitest en 21 archivos y `tsc --noEmit` terminó sin errores. Playwright ejecutó 4 pruebas E2E contra FastAPI y Vite reales: administrador, analista, visor y registro ciudadano; las cuatro pasaron e incluyeron CSRF en simulación y Copilot, restricciones por rol y bloqueo de datos individuales. La prueba de Copilot usó el proveedor QVAC simulado en `127.0.0.1:8010`, no un proveedor externo.
-
-Quedan pendientes la prueba con dispositivos físicos en la Wi-Fi de la demostración, la consulta a un proveedor QVAC externo real y la validación de sesiones y SSE entre múltiples dispositivos.
+- Nginx sirve la ruta ciudadana SSE con buffering, caché y compresión desactivados. El servidor emite heartbeats cada 15 segundos y el proxy permite 210 segundos de inactividad.
+- RELEASE-002 verificó el mismo origen, las cookies, CSRF, los adjuntos, SSE y la persistencia tras recrear ambos contenedores con el mismo volumen. La demostración en dispositivos físicos queda pendiente. [Informe de validación](RELEASE_VALIDATION.md)

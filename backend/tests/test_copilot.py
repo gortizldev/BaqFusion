@@ -312,6 +312,14 @@ class TestCopilotAPI(unittest.IsolatedAsyncioTestCase):
             "consultar_indicadores", "consultar_plan_prevencion", "consultar_zonas",
         ])
         self.assertEqual(body["evidencias"][0]["datos"]["items"][0]["id_zona"], "ZI-01")
+        summary = body["evidencias"][0]["datos"]["resumen"]
+        territory = (await api.get("/api/v1/indicadores?id_zona=ZI-01&incluir_resumen=true")).json()["resumen"]
+        self.assertEqual(summary, {
+            **{key: territory[key] for key in (
+                "inmuebles_unicos", "evaluaciones", "evaluaciones_no_evaluables", "evaluaciones_por_nivel",
+            )},
+            "inmuebles_unicos_por_prioridad_inspeccion": territory["prioridades_inspeccion"],
+        })
         self.assertEqual(body["evidencias"][0]["snapshot"], app.state.snapshot.provider.snapshot)
         for secret in ("coordinates", "inmuebles_objetivo", "num_hogares", "fuentes", QVAC_TOKEN, OFFICIAL):
             self.assertNotIn(secret, response.text)
@@ -322,6 +330,7 @@ class TestCopilotAPI(unittest.IsolatedAsyncioTestCase):
         public = tools.execute("consultar_indicadores", '{"id_zona":"ZI-01"}', citizen, sources)
         self.assertEqual(public["items"][0]["estado"], "suprimido")
         self.assertIsNone(public["items"][0]["personas"])
+        self.assertNotIn("resumen", public)
         with self.assertRaisesRegex(tools.ToolError, "no autorizada"):
             tools.execute("consultar_riesgo_inmueble", "{}", citizen, sources)
         limited = tools.Principal("funcionario", frozenset({"territory:read"}))

@@ -93,9 +93,7 @@ export function AppShell() {
                 <strong className="text-foreground">BAQ Fusion 3.0</strong> · Prototipo
                 académico de apoyo a la prevención territorial multiamenaza.
               </p>
-              <p>
-                Objetivo WCAG 2.2 AA{isReportsPage ? '.' : ' · Referencia estática DATA-002 y filas demo agregadas.'}
-              </p>
+              <p>Objetivo WCAG 2.2 AA.</p>
             </div>
           </footer>
         ) : null}

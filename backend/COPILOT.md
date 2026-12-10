@@ -69,7 +69,7 @@ La instancia autorizada devolvió HTTP 503 con «The server is busy, try again l
 
 | Herramienta | Fuente |
 | --- | --- |
-| `consultar_indicadores`, `consultar_zonas`, `consultar_riesgo_inmueble` | Servicios territoriales y evaluaciones RISK-001. La muestra de evaluaciones por zona está ordenada por riesgo. |
+| `consultar_indicadores`, `consultar_zonas`, `consultar_riesgo_inmueble` | Servicios territoriales y evaluaciones RISK-001. El resumen operativo cubre todo el alcance filtrado e incluye inmuebles únicos por prioridad de inspección y evaluaciones por nivel. Las filas por zona y amenaza siguen paginadas. |
 | `consultar_plan_prevencion` | PLAN-001 con página de planes y una muestra de intervenciones por plan. |
 | `consultar_simulacion` | BAQ Twin, con plan e intervenciones concretas del catálogo. |
 | `consultar_optimizacion` | BAQ Optimizer, con plan, presupuesto COP y objetivo soportado por el contrato vigente. |
@@ -84,3 +84,5 @@ Las herramientas autorizan y validan cada propuesta, y entregan campos seleccion
 **Fullstack.** La interfaz usa `router.tsx` y `navigation.ts` para registrar Copilot. `AppShell.tsx` muestra en esa ruta un aviso específico del snapshot sintético consultado mediante FastAPI. El proveedor de memoria rodea el AppShell y reutiliza la sesión de `AppContext`. En backend, `main.py` registra las rutas y gestiona el cliente HTTP. Twin y Optimizer alojan semáforos que comparten Copilot y los endpoints existentes. Los DTO del módulo se publican en el OpenAPI de FastAPI para revisar antes de incorporarlos a `contracts/`.
 
 El filtrado de texto libre cubre credenciales configuradas y patrones reconocibles. El límite de privacidad del piloto es el snapshot sintético. El texto generativo puede interpretar incorrectamente una evidencia, que se entrega por separado para contraste. Una instancia remota debe tener una política de retención compatible con el piloto.
+
+RELEASE-002 verificó `qwen4-mtp` con una sesión de analista a través de Nginx. La evidencia de inferencia real, los casos controlados con transporte simulado y el recorrido alternativo durante saturación se documentan en el [informe de validación](../docs/RELEASE_VALIDATION.md).
