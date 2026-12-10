@@ -51,7 +51,7 @@ export function PriorityZonesTable({
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="petrol">Orden oficial PLAN-001</Badge>
-            <Badge variant="outline">Localidad: pendiente API-001</Badge>
+            <Badge variant="outline">Localidades desde FastAPI</Badge>
           </div>
         </div>
       </CardHeader>

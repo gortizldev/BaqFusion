@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ApiError } from '@/services/apiClient';
 import {
+  clearPropertiesCache,
   DEFAULT_PROPERTY_FILTERS,
   loadPropertiesCatalog,
   loadPropertyDetail,
@@ -11,20 +13,38 @@ import type {
   PropertyDetailResult,
   PropertyFilters,
 } from '@/types/properties';
+import { isAuthRejectionError } from '@/types/session';
 
 export type PropertyDataStatus = 'loading' | 'ready' | 'error' | 'empty';
 export type PropertyDrawerTab = 'explain' | 'ficha' | 'calidad';
 
 interface UsePropertyIntelligenceOptions {
   initialPropertyId?: string | null;
+  token: string;
   uiPreviewState?: UiPreviewState;
   enabled?: boolean;
+  onUnauthorized?: (message: string) => void;
+}
+
+function formatPropertiesError(err: unknown): string {
+  if (err instanceof ApiError) {
+    if (err.status === 401) return 'La credencial operativa es inválida o expiró. Vuelve a conectarte.';
+    if (err.status === 403) return 'Acceso denegado para consultar inmuebles individuales.';
+    if (err.status === 404) return 'No se encontró el inmueble solicitado en el snapshot actual.';
+    if (err.status === 503) return 'El snapshot territorial no está disponible en FastAPI (HTTP 503).';
+    return err.detail || `Error de API territorial (HTTP ${err.status}).`;
+  }
+  return err instanceof Error
+    ? err.message
+    : 'No fue posible consultar el listado de inmuebles desde FastAPI.';
 }
 
 export function usePropertyIntelligence({
   initialPropertyId = null,
+  token,
   uiPreviewState = 'ready',
   enabled = true,
+  onUnauthorized,
 }: UsePropertyIntelligenceOptions) {
   const [filters, setFilters] = useState<PropertyFilters>(DEFAULT_PROPERTY_FILTERS);
   const [searchInput, setSearchInput] = useState('');
@@ -42,6 +62,19 @@ export function usePropertyIntelligence({
   );
   const [detailResult, setDetailResult] = useState<PropertyDetailResult | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
+
+  // Limpiar datos operativos al perder sesión o salir de modo funcionario
+  useEffect(() => {
+    if (!enabled || !token) {
+      clearPropertiesCache();
+      setCatalog(null);
+      setDetailResult(null);
+      setErrorMessage(null);
+      setDetailError(null);
+      setStatus('loading');
+    }
+  }, [enabled, token]);
 
   // Sincronizar parámetro de ruta si cambia externamente
   useEffect(() => {
@@ -61,8 +94,8 @@ export function usePropertyIntelligence({
   }, [searchInput]);
 
   useEffect(() => {
-    if (!enabled) return;
-    let active = true;
+    if (!enabled || !token) return;
+    const controller = new AbortController();
 
     async function run() {
       if (uiPreviewState === 'loading') {
@@ -81,53 +114,75 @@ export function usePropertyIntelligence({
         return;
       }
 
-      if (!catalog) {
-        setStatus('loading');
-      }
+      setStatus('loading');
       setErrorMessage(null);
 
       try {
-        const result = await loadPropertiesCatalog(filters);
-        if (!active) return;
+        const result = await loadPropertiesCatalog(filters, token, controller.signal);
+        if (controller.signal.aborted) return;
         setCatalog(result);
         setStatus(result.totalRows === 0 ? 'empty' : 'ready');
       } catch (err) {
-        if (!active) return;
+        if (controller.signal.aborted) return;
+        const msg = formatPropertiesError(err);
+        if (isAuthRejectionError(err)) {
+          clearPropertiesCache();
+          setCatalog(null);
+          setDetailResult(null);
+          onUnauthorized?.(msg);
+          return;
+        }
         setStatus('error');
-        setErrorMessage(
-          err instanceof Error
-            ? err.message
-            : 'No fue posible consultar el listado de inmuebles.',
-        );
+        setErrorMessage(msg);
       }
     }
 
     void run();
 
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, [enabled, filters, uiPreviewState, reloadNonce]);
+  }, [enabled, token, filters, uiPreviewState, reloadNonce, onUnauthorized]);
 
   useEffect(() => {
-    if (!enabled || !selectedPropertyId) {
+    if (!enabled || !token || !selectedPropertyId) {
       setDetailResult(null);
+      setDetailError(null);
       return;
     }
 
-    let active = true;
+    const controller = new AbortController();
     setDetailLoading(true);
+    setDetailError(null);
 
-    void loadPropertyDetail(selectedPropertyId).then((res) => {
-      if (!active) return;
-      setDetailResult(res);
-      setDetailLoading(false);
-    });
+    void loadPropertyDetail(selectedPropertyId, token, controller.signal)
+      .then((res) => {
+        if (controller.signal.aborted) return;
+        setDetailResult(res);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        const msg = formatPropertiesError(err);
+        if (isAuthRejectionError(err)) {
+          clearPropertiesCache();
+          setCatalog(null);
+          setDetailResult(null);
+          onUnauthorized?.(msg);
+          return;
+        }
+        setDetailError(msg);
+        setDetailResult(null);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setDetailLoading(false);
+        }
+      });
 
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, [enabled, selectedPropertyId]);
+  }, [enabled, token, selectedPropertyId, onUnauthorized]);
 
   const updateFilter = useCallback(
     <K extends keyof PropertyFilters>(key: K, value: PropertyFilters[K]) => {
@@ -161,6 +216,7 @@ export function usePropertyIntelligence({
   const closeProperty = useCallback(() => {
     setSelectedPropertyId(null);
     setPreferredAmenaza(null);
+    setDetailError(null);
   }, []);
 
   const reload = useCallback(() => {
@@ -197,6 +253,7 @@ export function usePropertyIntelligence({
     setPreferredAmenaza,
     detailResult,
     detailLoading,
+    detailError,
     openProperty,
     closeProperty,
   };

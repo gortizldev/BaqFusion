@@ -41,6 +41,7 @@ import type { UserRole } from '@/types/domain';
 import { AMENAZA_CONTRACT_META, NIVEL_AMENAZA_META } from '@/utils/contractMeta';
 import {
   BARRANQUILLA_DEFAULT_VIEW,
+  buildAnalyticalPrismsGeoJSON,
   buildGraticuleGeoJSON,
   isWebGLSupported,
 } from '@/utils/mapGeometry';
@@ -121,8 +122,10 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     ref,
   ) {
     const mapRef = useRef<MapRef>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const [webglError, setWebglError] = useState<string | null>(null);
     const [mapLoaded, setMapLoaded] = useState(false);
+    const [styleReadyNonce, setStyleReadyNonce] = useState(0);
     const [hoverPopup, setHoverPopup] = useState<HoverPopupState | null>(null);
 
     const webglSupported = useMemo(() => isWebGLSupported(), []);
@@ -217,23 +220,74 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       [animDuration, dimension],
     );
 
-    // Apply dimension after MapLibre is ready. A button click during map startup
-    // must not be lost because the map ref is not available yet.
+    // BUG-UI-001: sincroniza dimensiones del lienzo WebGL mediante ResizeObserver y ante
+    // cambios de estilo o pérdida de contexto, evitando depender del cambio de tema claro/oscuro.
+    useEffect(() => {
+      if (useFallback2D) return;
+      const el = containerRef.current;
+      if (!el || typeof ResizeObserver === 'undefined') return;
+
+      const resizeMap = () => {
+        const map = mapRef.current?.getMap();
+        if (!map) return;
+        map.resize();
+        map.triggerRepaint();
+      };
+
+      const observer = new ResizeObserver(() => {
+        window.requestAnimationFrame(resizeMap);
+      });
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, [useFallback2D, mapLoaded]);
+
+    useEffect(() => {
+      if (!mapLoaded || useFallback2D) return;
+      const map = mapRef.current?.getMap();
+      if (!map) return;
+      const canvas = map.getCanvas?.();
+      if (!canvas) return;
+
+      const handleContextLost = (event: Event) => {
+        event.preventDefault();
+        setWebglError('Se perdió el contexto WebGL. Respaldo 2D activado.');
+      };
+      canvas.addEventListener('webglcontextlost', handleContextLost);
+      return () => {
+        canvas.removeEventListener('webglcontextlost', handleContextLost);
+      };
+    }, [mapLoaded, useFallback2D]);
+
+    // Apply dimension after MapLibre is ready and style is loaded (handles initial 3D & rapid toggles).
     useEffect(() => {
       if (!mapLoaded || useFallback2D || comparisonCamera) return;
       const map = mapRef.current?.getMap();
       if (!map) return;
-      map.easeTo({
-        pitch: dimension === '3d' ? 58 : 0,
-        bearing: dimension === '3d' ? -18 : 0,
-        ...(dimension === '3d' ? { zoom: Math.max(14.5, map.getZoom()) } : {}),
-        duration: animDuration(450),
-      });
-    }, [dimension, mapLoaded, useFallback2D, animDuration, comparisonCamera]);
+
+      const applyCamera = () => {
+        map.resize();
+        map.easeTo({
+          pitch: dimension === '3d' ? 58 : 0,
+          bearing: dimension === '3d' ? -18 : 0,
+          ...(dimension === '3d' ? { zoom: Math.max(14.2, map.getZoom()) } : {}),
+          duration: animDuration(450),
+        });
+        map.triggerRepaint();
+      };
+
+      if (map.isStyleLoaded()) {
+        applyCamera();
+        return;
+      }
+
+      map.once('styledata', applyCamera);
+      return () => {
+        map.off('styledata', applyCamera);
+      };
+    }, [dimension, mapLoaded, useFallback2D, animDuration, comparisonCamera, styleReadyNonce]);
 
     // OpenFreeMap exposes OpenMapTiles' real building footprints through the
-    // `building` vector layer. These are independent map features: they are
-    // intentionally not joined to the synthetic DATA-002 demonstration points.
+    // `building` vector layer when using osm_carto. Independent of synthetic DATA-002 columns.
     useEffect(() => {
       if (!mapLoaded || useFallback2D) return;
       const map = mapRef.current?.getMap();
@@ -241,7 +295,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
 
       const syncBuildings = () => {
         const style = map.getStyle();
-        if (style.sources.openmaptiles?.type !== 'vector') return;
+        if (!style || style.sources?.openmaptiles?.type !== 'vector') return;
         const existing = map.getLayer('baq-buildings-3d');
         if (existing) {
           map.setLayoutProperty(
@@ -249,6 +303,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             'visibility',
             dimension === '3d' ? 'visible' : 'none',
           );
+          map.triggerRepaint();
           return;
         }
 
@@ -272,12 +327,25 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           },
           beforeId,
         );
+        map.triggerRepaint();
       };
 
-      map.on('style.load', syncBuildings);
+      const handleStyleLoad = () => {
+        setStyleReadyNonce((n) => n + 1);
+        syncBuildings();
+      };
+      const handleStyleData = () => {
+        if (map.isStyleLoaded()) {
+          syncBuildings();
+        }
+      };
+
+      map.on('style.load', handleStyleLoad);
+      map.on('styledata', handleStyleData);
       if (map.isStyleLoaded()) syncBuildings();
       return () => {
-        map.off('style.load', syncBuildings);
+        map.off('style.load', handleStyleLoad);
+        map.off('styledata', handleStyleData);
       };
     }, [mapLoaded, useFallback2D, basemap, dimension, isDark]);
 
@@ -326,6 +394,13 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     }, [vizMode, filteredZones, filteredPropertiesGeoJSON]);
 
     const graticuleGeoJSON = useMemo(() => buildGraticuleGeoJSON(), []);
+    const analyticalPrismsGeoJSON = useMemo(
+      () =>
+        dimension === '3d' && role === 'funcionario' && filteredPropertiesGeoJSON
+          ? buildAnalyticalPrismsGeoJSON(filteredPropertiesGeoJSON)
+          : null,
+      [dimension, role, filteredPropertiesGeoJSON],
+    );
     const mapStyle = useMemo(() => getMapStyle(basemap, isDark), [basemap, isDark]);
 
     const interactiveLayerIds = useMemo(() => {
@@ -584,6 +659,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         )}
       >
         <div
+          ref={containerRef}
           data-testid="maplibre-webgl-container"
           className="absolute inset-0 h-full w-full"
         >
@@ -625,7 +701,13 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               failIfMajorPerformanceCaveat: false,
             }}
             interactiveLayerIds={interactiveLayerIds}
-            onLoad={() => setMapLoaded(true)}
+            onLoad={() => {
+              setMapLoaded(true);
+              setStyleReadyNonce((n) => n + 1);
+              window.requestAnimationFrame(() => {
+                mapRef.current?.getMap()?.resize();
+              });
+            }}
             onClick={handleMapClick}
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setHoverPopup(null)}
@@ -723,32 +805,27 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
                       }}
                     />
                   </Source>
-                ) : dimension === '3d' ? (
+                ) : dimension === '3d' && analyticalPrismsGeoJSON ? (
                   <Source
                     key="properties-3d-source"
                     id="properties-3d-source"
                     type="geojson"
-                    data={filteredPropertiesGeoJSON}
+                    data={analyticalPrismsGeoJSON}
                   >
                     <Layer
                       id="properties-3d-extrusion"
-                      type="circle"
+                      type="fill-extrusion"
                       paint={{
-                        'circle-radius': [
+                        'fill-extrusion-color': [
                           'case',
                           ['==', ['get', 'id_inmueble'], selectedPropertyId],
-                          8,
-                          5,
-                        ],
-                        'circle-color': [
-                          'case',
-                          ['==', ['get', 'id_inmueble'], selectedPropertyId],
-                          '#fb7185',
+                          '#0891b2',
                           ['get', 'color_hex'],
                         ],
-                        'circle-stroke-color': '#f8fafc',
-                        'circle-stroke-width': 1.25,
-                        'circle-opacity': 0.95,
+                        'fill-extrusion-height': ['get', 'prism_height_m'],
+                        'fill-extrusion-base': 0,
+                        'fill-extrusion-opacity': 0.9,
+                        'fill-extrusion-vertical-gradient': true,
                       }}
                     />
                   </Source>

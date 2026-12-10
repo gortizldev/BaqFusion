@@ -221,9 +221,9 @@ export function Fallback2DMap({
 
             {/* Cauces */}
             {layers.cauces
-              ? cauces.features.map((cauce) => (
+              ? cauces.features.map((cauce, idx) => (
                   <polyline
-                    key={cauce.properties.id_cauce}
+                    key={`${cauce.properties.id_cauce}-${idx}`}
                     points={lineToSvgPoints(cauce.geometry.coordinates)}
                     fill="none"
                     stroke="#0284c7"

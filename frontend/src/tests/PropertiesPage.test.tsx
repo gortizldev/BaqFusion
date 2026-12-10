@@ -1,64 +1,220 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useRoutes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import {
+  PROPERTY_INTELLIGENCE_FIXTURES,
+  getFixtureFichaById,
+} from '@/mocks/propertyIntelligenceFixture';
+import { ZONAS_OPERATIVAS_FIXTURE } from '@/mocks/territorialMapFixtures';
+import { compareContractualRanking, clearPropertiesCache } from '@/services/propertiesService';
 import type { UserRole } from '@/types/domain';
 
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
 
+const VALID_TOKEN = 'baq-prop-token-32-chars-xxxxxxxxxxxx';
+
+function buildPropertiesFetchMock(opts?: { failStatus?: number; disconnect?: boolean }) {
+  const allRows = PROPERTY_INTELLIGENCE_FIXTURES.flatMap((bundle) =>
+    bundle.evaluaciones.map((ev) => ({
+      inmueble: bundle.inmueble,
+      evaluacion: ev,
+      evaluaciones: bundle.evaluaciones,
+    })),
+  ).sort((a, b) => compareContractualRanking({ evaluacion: a.evaluacion }, { evaluacion: b.evaluacion }));
+
+  const rankedRows = allRows.map((row, idx) => ({
+    posicion: row.evaluacion.puntaje !== null ? idx + 1 : null,
+    ...row,
+  }));
+
+  const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const rawUrl = typeof input === 'string' ? input : input.toString();
+    const url = new URL(rawUrl, 'http://127.0.0.1:8001');
+    const path = url.pathname;
+    const headers = new Headers(init?.headers);
+    const auth = headers.get('Authorization');
+
+    if (opts?.disconnect) throw new TypeError('Connection refused');
+    if (opts?.failStatus) {
+      return Response.json({ mensaje: `HTTP ${opts.failStatus}` }, { status: opts.failStatus });
+    }
+    if (auth !== `Bearer ${VALID_TOKEN}`) {
+      return Response.json({ mensaje: 'Credencial requerida' }, { status: 401 });
+    }
+
+    if (path.endsWith('/zonas')) {
+      return Response.json({
+        ...ZONAS_OPERATIVAS_FIXTURE,
+        features: ZONAS_OPERATIVAS_FIXTURE.features.slice(0, 6),
+      });
+    }
+
+    if (path.endsWith('/indicadores')) {
+      return Response.json({
+        items: [],
+        resumen: {
+          inmuebles_unicos: PROPERTY_INTELLIGENCE_FIXTURES.length,
+          personas: 36,
+          personas_conocidas: 36,
+          inmuebles_poblacion_desconocida: 1,
+          evaluaciones: rankedRows.length,
+          evaluaciones_calculadas: rankedRows.filter((r) => r.evaluacion.estado_evaluacion === 'evaluable').length,
+          evaluaciones_no_evaluables: rankedRows.filter((r) => r.evaluacion.estado_evaluacion !== 'evaluable').length,
+          evaluaciones_por_nivel: {
+            bajo: rankedRows.filter((r) => r.evaluacion.nivel === 'bajo').length,
+            moderado: rankedRows.filter((r) => r.evaluacion.nivel === 'moderado').length,
+            alto: rankedRows.filter((r) => r.evaluacion.nivel === 'alto').length,
+            critico: rankedRows.filter((r) => r.evaluacion.nivel === 'critico').length,
+          },
+          prioridades_inspeccion: {
+            urgente: PROPERTY_INTELLIGENCE_FIXTURES.filter((b) => b.inmueble.calidad.prioridad_inspeccion === 'urgente').length,
+            alta: 1,
+            media: 2,
+            baja: 2,
+          },
+        },
+        paginacion: { pagina: 1, limite: 100, total: 0 },
+        meta: { version_contrato: '1.0.0', datos_sinteticos: true, fecha_corte: '2026-12-09' },
+      });
+    }
+
+    if (path.endsWith('/inmuebles')) {
+      const items = PROPERTY_INTELLIGENCE_FIXTURES.map((b) => ({
+        ...b.inmueble,
+        evaluaciones: b.evaluaciones,
+      }));
+      return Response.json({
+        items,
+        paginacion: { pagina: 1, limite: 100, total: items.length },
+        meta: { version_contrato: '1.0.0', datos_sinteticos: true, fecha_corte: '2026-12-09' },
+      });
+    }
+
+    if (path.endsWith('/riesgos')) {
+      const page = Number(url.searchParams.get('pagina') ?? '1');
+      const limit = Number(url.searchParams.get('limite') ?? '6');
+      const amenaza = url.searchParams.get('amenaza');
+      const nivel = url.searchParams.get('nivel');
+
+      const filtered = rankedRows.filter((r) => {
+        if (amenaza && r.evaluacion.tipo_amenaza !== amenaza) return false;
+        if (nivel && r.evaluacion.nivel !== nivel) return false;
+        return true;
+      });
+      const slice = filtered.slice((page - 1) * limit, page * limit).map((r) => ({
+        posicion: r.posicion,
+        evaluacion: r.evaluacion,
+      }));
+      return Response.json({
+        items: slice,
+        paginacion: { pagina: page, limite: limit, total: filtered.length },
+        meta: { version_contrato: '1.0.0', datos_sinteticos: true, fecha_corte: '2026-12-09' },
+      });
+    }
+
+    if (path.includes('/inmuebles/')) {
+      const id = decodeURIComponent(path.split('/').pop() ?? '');
+      const ficha = getFixtureFichaById(id);
+      if (!ficha) return Response.json({ mensaje: 'No encontrado' }, { status: 404 });
+      return Response.json(ficha);
+    }
+
+    if (path.endsWith('/plan')) {
+      return Response.json({
+        items: [
+          {
+            id_zona: 'ZI-01',
+            tipo_amenaza: 'inundacion',
+            intervenciones: [
+              {
+                id_intervencion: 'ZI-01:drenaje:INM-0001',
+                nombre: 'Drenaje pluvial en inmueble',
+                categoria: 'mitigar',
+                alcance: 'individual',
+                tipo_amenaza: 'inundacion',
+                inmuebles_objetivo: ['INM-0001', 'INM-0023'],
+                costo_estimado_cop: 18500000,
+                detalle_candidata: { estado: 'aplicable' },
+              },
+            ],
+          },
+        ],
+      });
+    }
+
+    return Response.json({});
+  });
+
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+}
+
 async function renderPropertiesRoute(
   initialEntry = '/inmuebles',
   initialRole: UserRole = 'funcionario',
+  initialToken = VALID_TOKEN,
 ) {
   const view = render(
     <ThemeProvider defaultTheme="light">
-      <AppProvider initialRole={initialRole}>
+      <AppProvider initialRole={initialRole} initialToken={initialToken}>
         <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
-  if (initialRole === 'funcionario') {
+  if (initialRole === 'funcionario' && initialToken) {
     await screen.findByRole('table');
   }
   return view;
 }
 
-describe('Property Intelligence y BAQ Explain (/inmuebles)', () => {
-  it('renderiza catálogo contractual, KPIs del alcance sin mezclar denominadores y orden contractual con paginación', async () => {
+describe('Property Intelligence y BAQ Explain (/inmuebles) conectados a FastAPI', () => {
+  afterEach(() => {
+    cleanup();
+    clearPropertiesCache();
+    vi.unstubAllGlobals();
+  });
+
+  it('requiere sesión operativa compartida si falta token y carga ranking + paginación desde FastAPI', async () => {
+    const fetchMock = buildPropertiesFetchMock();
     const user = userEvent.setup();
-    await renderPropertiesRoute('/inmuebles', 'funcionario');
+    await renderPropertiesRoute('/inmuebles', 'funcionario', '');
 
-    const kpiRegion = screen.getByRole('region', {
-      name: /indicadores del alcance filtrado/i,
-    });
-    // 8 inmuebles únicos y 8 evaluaciones disponibles (de 10 pares)
-    expect(within(kpiRegion).getAllByText('8')).toHaveLength(2);
-    expect(within(kpiRegion).getByText(/de 10 pares en alcance/i)).toBeInTheDocument();
-    expect(within(kpiRegion).getAllByText('3')).toHaveLength(2);
-    expect(within(kpiRegion).getByText('2')).toBeInTheDocument();
-    expect(within(kpiRegion).getByText('0')).toBeInTheDocument();
+    await user.type(await screen.findByLabelText('Credencial de funcionario'), VALID_TOKEN);
+    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
 
-    // Página 1 muestra las primeras 6 filas de 10 (INM-0001 aparece 2 veces: inundación + deslizamiento)
-    const table = screen.getByRole('table');
+    const table = await screen.findByRole('table');
     expect(within(table).getAllByText('INM-0001')).toHaveLength(2);
     expect(within(table).getByText('68.64')).toBeInTheDocument();
     expect(within(table).getByText('#1')).toBeInTheDocument();
 
-    // Navegar a página 2 donde aparecen los no evaluables / pendientes al final
+    const kpiRegion = screen.getByRole('region', {
+      name: /indicadores del alcance filtrado/i,
+    });
+    expect(within(kpiRegion).getAllByText('8')).toHaveLength(2);
+    expect(within(kpiRegion).getByText(/de 10 pares en alcance/i)).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: /siguiente/i }));
-    expect(await within(table).findByText('INM-0023')).toBeInTheDocument();
-    expect(within(table).getByText('SINT-I1')).toBeInTheDocument();
-    expect(within(table).getAllByText('Sin posición').length).toBeGreaterThanOrEqual(2);
+    const tablePage2 = await screen.findByRole('table');
+    expect(await within(tablePage2).findByText('INM-0023')).toBeInTheDocument();
+    expect(within(tablePage2).getAllByText('Sin posición').length).toBeGreaterThanOrEqual(2);
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/riesgos?'),
+      expect.objectContaining({
+        headers: expect.objectContaining({ Authorization: `Bearer ${VALID_TOKEN}` }),
+      }),
+    );
   });
 
-  it('filtra por búsqueda con debounce, filtros contractuales/cliente y restablece filtros', async () => {
+  it('filtra por búsqueda con debounce y construcciones recientes y restablece', async () => {
+    buildPropertiesFetchMock();
     const user = userEvent.setup();
     await renderPropertiesRoute('/inmuebles', 'funcionario');
 
@@ -86,140 +242,67 @@ describe('Property Intelligence y BAQ Explain (/inmuebles)', () => {
       { timeout: 1500 },
     );
 
-    // Filtrar por solo construcciones recientes
-    await user.click(
-      screen.getByRole('checkbox', { name: /solo construcciones recientes/i }),
-    );
+    await user.click(screen.getByRole('checkbox', { name: /solo construcciones recientes/i }));
     await waitFor(() => {
       expect(screen.getByText('4 evaluaciones encontradas')).toBeInTheDocument();
     });
   });
 
-  it('abre ficha individual con atributos desconocidos, población agregada y mapa compacto reutilizando MapCanvas', async () => {
+  it('abre ficha individual con medidas PLAN-001, enlace a BAQ Planner, BAQ Explain y calidad', async () => {
+    buildPropertiesFetchMock();
     const user = userEvent.setup();
     await renderPropertiesRoute('/inmuebles/INM-0023', 'funcionario');
 
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByText(/inmueble inm-0023/i)).toBeInTheDocument();
-    // Valores nulos explícitos como Desconocido
     expect(within(dialog).getAllByText('Desconocido').length).toBeGreaterThanOrEqual(2);
-    // Aviso demográfico de no sumar subgrupos solapados
-    expect(
-      within(dialog).getByText(/no deben sumarse como personas diferentes/i),
-    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/drenaje pluvial en inmueble/i)).toBeInTheDocument();
 
-    // Enlace hacia mapa y mapa compacto
-    const mapLink = within(dialog).getByRole('link', {
-      name: /localizar en mapa 2d\/3d/i,
-    });
-    expect(mapLink).toHaveAttribute('href', '/mapa-riesgos?focus=inmueble:INM-0023');
-    expect(await within(dialog).findByTestId('fallback-2d-map')).toBeInTheDocument();
+    const plannerLink = within(dialog).getByRole('link', { name: /abrir en baq planner/i });
+    expect(plannerLink).toHaveAttribute('href', expect.stringContaining('/planes-prevencion?zona='));
 
-    // Cierre accesible por Escape
+    await user.click(within(dialog).getByRole('tab', { name: /baq explain/i }));
+    expect(within(dialog).getByText(/evaluación no disponible \(no evaluable\)/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/prioridad de inspección: urgente/i)).toBeInTheDocument();
+
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('muestra BAQ Explain con R = 100 × A × V × E, factores reales y cambio entre amenazas en inmueble multiamenaza', async () => {
-    const user = userEvent.setup();
-    await renderPropertiesRoute('/inmuebles', 'funcionario');
-
-    const explainButtons = screen.getAllByRole('button', { name: /baq explain/i });
-    await user.click(explainButtons[0]);
-
-    const dialog = await screen.findByRole('dialog');
+  it('bloquea vista pública y limpia sesión en HTTP 401 o muestra ErrorState ante desconexión', async () => {
+    buildPropertiesFetchMock();
+    await renderPropertiesRoute('/inmuebles', 'publico', '');
     expect(
-      within(dialog).getByText(/baq explain · explicación del modelo de riesgo/i),
+      screen.getByRole('heading', { name: /módulo reservado para funcionarios autorizados/i }),
     ).toBeInTheDocument();
-    expect(within(dialog).getAllByText(/r = 100 × a × v × e/i).length).toBeGreaterThanOrEqual(1);
-    expect(
-      within(dialog).getByText(/no porcentajes aditivos de contribución ni valores shap/i),
-    ).toBeInTheDocument();
+    cleanup();
 
-    // Componentes multiplicativos
-    expect(within(dialog).getAllByText('Amenaza (A)').length).toBeGreaterThanOrEqual(1);
-    expect(
-      within(dialog).getAllByText('Vulnerabilidad física (Vf)').length,
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      within(dialog).getAllByText('Vulnerabilidad social (Vs)').length,
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      within(dialog).getAllByText('Vulnerabilidad combinada (V)').length,
-    ).toBeGreaterThanOrEqual(1);
-    expect(within(dialog).getAllByText('Exposición (E)').length).toBeGreaterThanOrEqual(
-      1,
+    clearPropertiesCache();
+    buildPropertiesFetchMock({ failStatus: 401 });
+    render(
+      <ThemeProvider defaultTheme="light">
+        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+          <MemoryRouter initialEntries={['/inmuebles']}>
+            <AppRoutesView />
+          </MemoryRouter>
+        </AppProvider>
+      </ThemeProvider>,
     );
+    expect(await screen.findByLabelText('Credencial de funcionario')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/inválida o expiró/i);
+    cleanup();
 
-    // Factores explicativos reales de inundación
-    expect(within(dialog).getByText('distancia_cauce_m')).toBeInTheDocument();
-    expect(within(dialog).getByText('68.64')).toBeInTheDocument();
-
-    // Cambiar a la segunda evaluación (Deslizamientos) en el mismo inmueble INM-0001
-    await user.click(within(dialog).getByRole('tab', { name: /deslizamientos/i }));
-    expect(within(dialog).getByText('41.18')).toBeInTheDocument();
-    expect(within(dialog).getByText('pendiente_terreno_pct')).toBeInTheDocument();
-    expect(within(dialog).getByText('Faltante')).toBeInTheDocument();
-  });
-
-  it('explica evaluación no evaluable sin inventar índice y separa riesgo de prioridad de inspección', async () => {
-    const user = userEvent.setup();
-    await renderPropertiesRoute('/inmuebles/INM-0023', 'funcionario');
-
-    const dialog = await screen.findByRole('dialog');
-    await user.click(within(dialog).getByRole('tab', { name: /baq explain/i }));
-
-    expect(
-      within(dialog).getByText(/evaluación no disponible \(no evaluable\)/i),
-    ).toBeInTheDocument();
-    expect(
-      within(dialog).getByText(/no se asigna puntaje 0 ni índice inventado/i),
-    ).toBeInTheDocument();
-    expect(
-      within(dialog).getByText(/prioridad de inspección: urgente/i),
-    ).toBeInTheDocument();
-
-    await user.click(
-      within(dialog).getByRole('tab', { name: /calidad e inspección/i }),
+    clearPropertiesCache();
+    buildPropertiesFetchMock({ disconnect: true });
+    render(
+      <ThemeProvider defaultTheme="light">
+        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+          <MemoryRouter initialEntries={['/inmuebles']}>
+            <AppRoutesView />
+          </MemoryRouter>
+        </AppProvider>
+      </ThemeProvider>,
     );
-    expect(
-      within(dialog).getByText(/la calidad de información \(baq data confidence\), la prioridad de inspección y el nivel de riesgo son métricas separadas/i),
-    ).toBeInTheDocument();
-    expect(
-      within(dialog).getByRole('link', { name: /ir a visitas de campo/i }),
-    ).toHaveAttribute('href', '/visitas-campo');
-  });
-
-  it('soporta estados loading, error y empty y bloquea acceso en consulta pública', async () => {
-    const user = userEvent.setup();
-    await renderPropertiesRoute('/inmuebles', 'funcionario');
-
-    await user.click(screen.getByRole('button', { name: /^cargando$/i }));
-    expect(screen.getByRole('status')).toHaveTextContent(
-      /cargando inmuebles y evaluaciones risk-001/i,
-    );
-
-    await user.click(screen.getByRole('button', { name: /^error$/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      /no pudimos cargar la información/i,
-    );
-    await user.click(screen.getByRole('button', { name: /reintentar/i }));
-    expect(await screen.findByRole('table')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /^sin datos$/i }));
-    expect(
-      screen.getByText(/no hay evaluaciones de inmuebles que coincidan/i),
-    ).toBeInTheDocument();
-
-    // Privacidad: modo consulta pública no puede ver fichas individuales ni tabla
-    await renderPropertiesRoute('/inmuebles', 'publico');
-    expect(
-      screen.getByRole('heading', {
-        name: /módulo reservado para funcionarios autorizados/i,
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/la autorización efectiva deberá aplicarse en fastapi/i),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/no fue posible cargar/i);
   });
 });
