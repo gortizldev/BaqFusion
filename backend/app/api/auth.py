@@ -4,7 +4,7 @@ from threading import Lock
 from fastapi import APIRouter, Request, Response, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
-from ..core.identity import User, Role, Session, current, digest, ph
+from ..core.identity import User, Role, Session, current, digest, ph, revoke_user_sessions
 
 router=APIRouter(prefix='/api/v1/auth',tags=['identity'])
 _attempts=defaultdict(deque); _lock=Lock()
@@ -34,6 +34,13 @@ def login(body:Credentials,request:Request,response:Response):
   if old_raw:
    old=db.scalar(select(Session).where(Session.token_hash==digest(old_raw),Session.revoked.is_(False)))
    if old: old.revoked=True
+  citizen_id = f"user:{user.id}"
+  store = request.app.state.alerts_store
+  if any(role.name == "citizen" for role in user.roles) and store.is_session_revoked(citizen_id):
+   # Older runtime databases may only have the subscription revocation flag.
+   revoke_user_sessions(db, user.id)
+   db.commit()
+   store.set_session_revoked(citizen_id, False)
   csrf=new_session(db,user,response); return {'csrf_token':csrf}
  finally: db.close()
 @router.get('/session')

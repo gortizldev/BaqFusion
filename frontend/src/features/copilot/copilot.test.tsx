@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
@@ -116,8 +116,10 @@ describe('BAQ Copilot', () => {
     await waitFor(() => expect(fetch.mock.calls.some(([url]) => String(url).endsWith('/copilot/status'))).toBe(true));
     await waitFor(() => expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeTruthy());
     page.unmount();
-    open('publico');
+    fetch.mockClear();
+    vi.stubGlobal('fetch', fetch);
+    await act(async () => { open('publico'); });
     expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

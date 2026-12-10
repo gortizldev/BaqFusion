@@ -132,11 +132,17 @@ describe('Contrato de Optimizer', () => {
     expect(calls[0].signal?.aborted).toBe(true);
   });
 
-  it.each([401, 403])('muestra el rechazo HTTP %s y permite volver a autenticar', async (code) => {
+  it.each([401, 403])('distingue sesión expirada de permiso denegado: HTTP %s', async (code) => {
     const fetch = vi.fn(async () => new Response('{}', { status: code }));
-    mockServerSession(fetch);
+    const api = mockServerSession(fetch);
     renderOptimizer();
-    await waitFor(() => expect(screen.getByText(/El módulo requiere acceso operativo de funcionario/i)).toBeTruthy());
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    if (code === 401) {
+      expect(await screen.findByText(/El módulo requiere acceso operativo de funcionario/i)).toBeInTheDocument();
+    } else {
+      expect(await screen.findByRole('alert')).toHaveTextContent(/acceso está reservado/i);
+      expect(api.mock.calls.some(([url]) => String(url).endsWith('/auth/logout'))).toBe(false);
+    }
   });
 
   it('da una salida de reintento ante una desconexión', async () => {

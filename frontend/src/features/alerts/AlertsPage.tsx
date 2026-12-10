@@ -129,8 +129,8 @@ export function AlertsPage() {
         }
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
-          setAuthError('Sesión operativa inválida o sin permiso alerts:read.');
+        if (err instanceof ApiError && err.status === 401) {
+          setAuthError('La sesión operativa ha expirado.');
           clearSession();
           return;
         }
@@ -249,7 +249,7 @@ export function AlertsPage() {
               <Radio className="h-3.5 w-3.5" aria-hidden="true" />
               BAQ Alerts · Comunicación SSE en tiempo real
             </span>
-            <Badge variant="pending">{MANDATORY_DRILL_LABEL}</Badge>
+            <Badge variant="pending" className="max-w-full whitespace-normal">{MANDATORY_DRILL_LABEL}</Badge>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Centro operativo de simulacros territoriales
@@ -433,7 +433,7 @@ export function AlertsPage() {
               </span>
               {recipients.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  No hay dispositivos ciudadanos configurados en <code>BAQ_CITIZEN_TOKENS</code>.
+                  Aún no hay suscripciones. Los ciudadanos pueden iniciar sesión en su portal y activar los simulacros desde Perfil.
                 </p>
               ) : (
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -466,16 +466,16 @@ export function AlertsPage() {
                           </div>
                         </label>
 
-                        {!rec.session_revoked ? (
+                        {!rec.session_revoked && permissions.has('alerts:manage') ? (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
                             title="Revocar sesión ciudadana"
                             onClick={() =>
-                              void revokeCitizenDeviceSession(rec.citizen_id).then(() =>
-                                refreshData(),
-                              )
+                              void revokeCitizenDeviceSession(rec.citizen_id)
+                                .then(() => refreshData())
+                                .catch(() => setError('No se pudo revocar la sesión ciudadana.'))
                             }
                           >
                             <UserX className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
@@ -492,7 +492,7 @@ export function AlertsPage() {
               <Button
                 type="button"
                 variant="primary"
-                disabled={title.trim().length < 4 || message.trim().length < 10}
+                disabled={!permissions.has('alerts:create') || !permissions.has('alerts:send') || title.trim().length < 4 || message.trim().length < 10}
                 onClick={() => setPreviewOpen(true)}
                 className="gap-1.5"
               >
@@ -505,7 +505,7 @@ export function AlertsPage() {
                   Confirmación previa de envío (no automático)
                 </p>
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
-                  <Badge variant="pending">{MANDATORY_DRILL_LABEL}</Badge>
+                  <Badge variant="pending" className="max-w-full whitespace-normal">{MANDATORY_DRILL_LABEL}</Badge>
                   <p className="text-sm font-bold text-foreground">{title}</p>
                   <p className="text-foreground">{message}</p>
                   <p className="text-muted-foreground">

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..core.identity import Base, PERMS, ROLE_MAP, Role, Session, User, require_permission
+from ..core.identity import Base, PERMS, ROLE_MAP, Role, Session, User, require_permission, revoke_user_sessions
 
 router = APIRouter(prefix="/api/v1/admin", tags=["administration"])
 _admin_change_lock = Lock()
@@ -146,10 +146,7 @@ def revoke_sessions(user_id: int, request: Request, db=Depends(database)):
     if db.get(User, user_id) is None:
         raise HTTPException(404)
     actor_id = request.state.identity["user"].id
-    sessions = db.scalars(select(Session).where(Session.user_id == user_id, Session.revoked.is_(False))).all()
-    count = len(sessions)
-    for session in sessions:
-        session.revoked = True
+    count = revoke_user_sessions(db, user_id)
     record(db, actor_id, "user.sessions_revoked", user_id, str(count))
     db.commit()
     return {"revoked": count}

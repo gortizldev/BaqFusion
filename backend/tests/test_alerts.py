@@ -91,6 +91,7 @@ class AlertsAndCitizenTests(unittest.TestCase):
             # Configurar preferencias: A y B en Suroriente con consentimiento; C en Riomar
             for index, locality in ((0, "Suroriente"), (1, "Suroriente"), (2, "Riomar")):
                 self._as_citizen(client, index)
+                self.assertFalse(client.get("/api/v1/ciudadano/perfil").json()["perfil"]["consent_enabled"])
                 response = client.patch(
                     "/api/v1/ciudadano/preferencias",
                     json={"locality": locality, "consent_enabled": True},
@@ -220,8 +221,24 @@ class AlertsAndCitizenTests(unittest.TestCase):
                 s2_first = await stream2.__anext__()
                 self.assertIn("event: connected", s2_first)
                 # Siguiente debería esperar/heartbeat en vez de duplicar
+                broker.heartbeat_seconds = 0.01
                 await broker.publish_to_citizen(self.citizen_ids[0], {"delivery_id": delivery_id, "alert": {"id": "dup"}})
+                self.assertIn(": heartbeat", await anext(stream2))
                 await stream2.aclose()
+
+                # Un evento encolado no debe salir si la sesión vence durante la espera.
+                revoked = False
+                stream3 = broker.stream_citizen(
+                    self.citizen_ids[0], pending_deliveries=[], is_revoked_fn=lambda: revoked,
+                )
+                self.assertIn("event: connected", await anext(stream3))
+                waiting = asyncio.create_task(anext(stream3))
+                await asyncio.sleep(0)
+                revoked = True
+                await broker.publish_to_citizen(self.citizen_ids[0], {"delivery_id": "nueva"})
+                self.assertIn("event: revoked", await waiting)
+                with self.assertRaises(StopAsyncIteration):
+                    await anext(stream3)
 
             asyncio.run(_run_sse_checks())
 
@@ -230,6 +247,11 @@ class AlertsAndCitizenTests(unittest.TestCase):
             self.assertEqual(rev.status_code, 200)
             self._as_citizen(client, 0)
             self.assertEqual(client.get("/api/v1/ciudadano/alertas").status_code, 401)
+            self.assertEqual(client.get("/api/v1/auth/session").status_code, 401)
+            login(client, CITIZENS[0])
+            self.assertEqual(client.get("/api/v1/ciudadano/perfil").status_code, 200)
+            self._as_citizen(client, 0)
+            self.assertEqual(client.get("/api/v1/auth/session").status_code, 401)
 
             # Límite de frecuencia de envío -> 429 al exceder alerts_rate_limit_per_min=5
             self._as_official(client)

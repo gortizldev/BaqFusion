@@ -1,7 +1,7 @@
 """Persistent identity, cookie sessions, CSRF, and role permission checks."""
 import hashlib, secrets, time
 from datetime import datetime, timedelta, timezone
-from sqlalchemy import (Boolean, ForeignKey, Integer, String, Table, Column, create_engine, select)
+from sqlalchemy import (Boolean, ForeignKey, Integer, String, Table, Column, create_engine, select, update)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
@@ -29,6 +29,11 @@ class Invitation(Base):
 ph=PasswordHasher(); PERMS=['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','field_visits:read','field_visits:write','field_visits:review','alerts:read','alerts:create','alerts:send','alerts:manage','reports:read','reports:generate','users:manage','roles:manage','audit:read']
 ROLE_MAP={'citizen':['territory:read'],'official_viewer':['territory:read','properties:read','risk:read','plans:read','monitoring:read','history:read','alerts:read','reports:read'],'official_analyst':['territory:read','properties:read','risk:read','plans:read','simulation:execute','optimization:execute','monitoring:read','history:read','ml_lab:read','copilot:use','field_visits:read','alerts:read','reports:read','reports:generate'],'official_manager':PERMS[:],'official_operator':PERMS[:],'admin':PERMS[:]}
 def digest(x): return hashlib.sha256(x.encode()).hexdigest()
+
+def revoke_user_sessions(db, user_id: int) -> int:
+ result = db.execute(update(Session).where(Session.user_id == user_id, Session.revoked.is_(False)).values(revoked=True))
+ return result.rowcount
+
 def setup(url):
  kw={'check_same_thread':False} if url.startswith('sqlite') else {}
  engine=create_engine(url,connect_args=kw)

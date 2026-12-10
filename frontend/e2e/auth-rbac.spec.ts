@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 
 type Account = { email: string; password: string };
 const accounts = JSON.parse(readFileSync(process.env.BAQ_E2E_CREDENTIALS_FILE!, 'utf8')) as {
@@ -87,18 +88,20 @@ test('funcionario visor: permisos limitados y ruta operativa denegada', async ({
 
 test('registro ciudadano: identidad ciudadana, acceso público agregado y bloqueo de datos individuales', async ({ page }) => {
   const email = `e2e-registered-${Date.now()}@example.test`;
-  const password = 'Synthetic-E2E-Registration-2026';
+  const password = randomBytes(24).toString('base64url');
   await page.goto('/acceso');
   await page.getByRole('button', { name: /¿Eres ciudadano\? Crear cuenta/ }).click();
   await expect(page.getByRole('heading', { name: 'Crear cuenta ciudadana' })).toBeVisible();
   await page.getByLabel('Correo electrónico').fill(email);
   await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Crear cuenta ciudadana' }).click();
-  await expect(page).toHaveURL(/\/panorama$/);
-  await expect(page.getByRole('link', { name: 'Mi perfil' })).toContainText(email);
+  await expect(page).toHaveURL(/\/ciudadano$/);
+  await expect(page.getByRole('heading', { name: 'Información preventiva para tu localidad' })).toBeVisible();
 
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Mi perfil' })).toContainText(email);
+  await expect(page.getByText('SSE en vivo')).toBeVisible();
+  const session = await page.request.get('http://127.0.0.1:8002/api/v1/auth/session');
+  expect(await session.json()).toMatchObject({ user: { email, portal: 'citizen' }, roles: ['citizen'] });
   const publicStatus = await page.evaluate(async () => {
     const response = await fetch('http://127.0.0.1:8002/api/v1/public/indicadores', { credentials: 'include' });
     return response.status;

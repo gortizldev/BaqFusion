@@ -391,6 +391,7 @@ export function searchTerritorialEntities(
     | MapQueryFilters
     | null,
   records: OperationalMapRecord[] = [],
+  sessionUserId?: string,
 ): MapSearchResult[] {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return [];
@@ -400,14 +401,11 @@ export function searchTerritorialEntities(
 
   if (isGeoJsonZoneCollection(zonesOrFilters)) {
     resolvedZones = zonesOrFilters;
-  } else {
-    // Permite búsquedas en CommandPalette reutilizando la última caché operativa cargada en memoria
-    const firstCached = operationalCache.values().next().value;
-    if (firstCached) {
-      resolvedZones = firstCached.zonesGeoJSON;
-      if (role === 'funcionario' && resolvedRecords.length === 0) {
-        resolvedRecords = firstCached.records;
-      }
+  } else if (role === 'funcionario' && sessionUserId) {
+    const cached = operationalCache.get(`${sessionUserId}::${buildMapQuery(zonesOrFilters ?? { hazard: 'all' })}`);
+    if (cached) {
+      resolvedZones = cached.zonesGeoJSON;
+      resolvedRecords = cached.records;
     }
   }
 

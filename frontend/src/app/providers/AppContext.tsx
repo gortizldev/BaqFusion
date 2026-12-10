@@ -8,6 +8,9 @@ import {
   type ReactNode,
 } from 'react';
 import { clearAuthClientState, fetchJson, setAuthSessionActive, setCsrfToken } from '@/services/apiClient';
+import { clearDashboardCache } from '@/services/dashboardService';
+import { clearMapServiceCache } from '@/services/mapService';
+import { clearPropertiesCache } from '@/services/propertiesService';
 import type { HazardType, UiPreviewState, UserRole } from '@/types/domain';
 import type { OptimizerHandoffPayload, TwinHandoffPayload } from '@/types/session';
 
@@ -54,6 +57,12 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 let recoveryRequest: Promise<ServerSession | null> | null = null;
 
+function clearPrivateCaches() {
+  clearDashboardCache();
+  clearMapServiceCache();
+  clearPropertiesCache();
+}
+
 async function recoverSession(): Promise<ServerSession | null> {
   if (!recoveryRequest) {
     recoveryRequest = (async () => {
@@ -94,6 +103,7 @@ export function AppProvider({ children, initialHazard = 'all' }: AppProviderProp
   const [optimizerHandoff, setOptimizerHandoff] = useState<OptimizerHandoffPayload | null>(null);
 
   const clearLocalSession = useCallback((expired = false) => {
+    clearPrivateCaches();
     clearAuthClientState();
     setSession(null);
     setTwinHandoff(null);
@@ -125,6 +135,7 @@ export function AppProvider({ children, initialHazard = 'all' }: AppProviderProp
       body: JSON.stringify({ email, password }),
     });
     setCsrfToken(result.csrf_token);
+    clearPrivateCaches();
     setAuthSessionActive(true);
     try {
       const result = await fetchJson<unknown>('/auth/session');

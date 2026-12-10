@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from ..core.config import Settings
-from ..core.identity import session_active
+from ..core.identity import User, revoke_user_sessions, session_active
 from ..dependencies import (
     CitizenActor,
     OfficialActor,
@@ -111,13 +111,22 @@ async def send_alert(
 
 
 @alerts_router.post("/sesiones/{citizen_id}/revocar")
-def revoke_citizen(
+async def revoke_citizen(
     citizen_id: str,
+    request: Request,
     store: Store,
     broker: Broker,
     _actor: ManageAlerts,
 ):
-    return service.revoke_citizen_session(store, broker, citizen_id)
+    result = service.revoke_citizen_session(store, broker, citizen_id)
+    prefix, _, user_id = citizen_id.partition(":")
+    if prefix == "user" and user_id.isdecimal():
+        with request.app.state.db() as db:
+            user = db.get(User, int(user_id))
+            if user and any(role.name == "citizen" for role in user.roles):
+                revoke_user_sessions(db, user.id)
+                db.commit()
+    return result
 
 
 @citizen_router.get("/perfil")

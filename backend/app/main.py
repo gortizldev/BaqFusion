@@ -106,7 +106,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                       tipo=type(error).__name__)))
             response = error_response(request, 500)
         response.headers["X-Request-ID"] = request.state.request_id
-        if request.headers.get("authorization"):
+        if (request.headers.get("authorization") or request.cookies.get("baq_session")
+                or request.url.path.startswith("/api/v1/auth/")):
             response.headers["Cache-Control"] = "no-store"
         log.info(json.dumps(dict(evento="solicitud", id_solicitud=request.state.request_id,
                                  metodo=request.method, estado=response.status_code,

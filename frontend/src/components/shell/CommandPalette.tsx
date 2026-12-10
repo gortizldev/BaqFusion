@@ -44,7 +44,7 @@ const HAZARD_COMMANDS: Array<{ id: HazardType; label: string; icon: typeof Waves
 ];
 
 export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPaletteProps) {
-  const { role, permissions, selectedHazard, setSelectedHazard } = useAppContext();
+  const { role, permissions, sessionUserId, selectedHazard, setSelectedHazard } = useAppContext();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const priorFocus = useRef<HTMLElement | null>(null);
@@ -134,7 +134,7 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
       ? base.filter((command) => command.searchText.toLocaleLowerCase('es').includes(normalized))
       : base.filter((command) => command.group === 'Módulos' || command.id === 'system:diagnostics');
     const entities: PaletteCommand[] = normalized
-      ? searchTerritorialEntities(normalized, role, { hazard: selectedHazard })
+      ? searchTerritorialEntities(normalized, role, { hazard: selectedHazard }, [], sessionUserId)
           .slice(0, 8)
           .map((result: MapSearchResult) => ({
             id: `entity:${result.kind}:${result.id}`,
@@ -150,7 +150,7 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
           }))
       : [];
     return [...entities, ...filtered].slice(0, 12);
-  }, [query, role, permissions, selectedHazard]);
+  }, [query, role, permissions, sessionUserId, selectedHazard]);
 
   useEffect(() => setActiveIndex(0), [query]);
 

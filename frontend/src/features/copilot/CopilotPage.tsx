@@ -17,7 +17,7 @@ const suggestions = [
 ];
 
 export function CopilotPage() {
-  const { sessionUserId, clearSession } = useAppContext();
+  const { sessionUserId, permissions, clearSession } = useAppContext();
 
   return (
     <div className="mx-auto grid max-w-5xl gap-6">
@@ -27,7 +27,7 @@ export function CopilotPage() {
           Consulta el riesgo territorial, los planes y los escenarios de BAQ Fusion con evidencia de sus motores.
         </p>
       </header>
-      {sessionUserId ? (
+      {sessionUserId && permissions.has('copilot:use') ? (
         <Conversation key={sessionUserId} token={sessionUserId} onUnauthorized={() => {
           clearSession();
         }} />

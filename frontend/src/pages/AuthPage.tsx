@@ -24,7 +24,7 @@ export function AuthPage() {
   const { authStatus, session, login, registerCitizen } = useAppContext();
   const navigate = useNavigate();
   const location = useLocation();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>(location.state?.mode === 'register' ? 'register' : 'login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -40,9 +40,10 @@ export function AuthPage() {
     const requestedModule = requested ? NAV_MODULES.find((module) =>
       requested === module.path || (module.path === '/inmuebles' && requested.startsWith('/inmuebles/'))) : undefined;
     const isPublicPath = requested === '/' || requested === '/consulta-publica';
-    const canOpenRequested = isPublicPath || Boolean(requestedModule?.requiredPermission
+    const citizenAlerts = requested === '/ciudadano/alertas' && session.user.portal === 'citizen';
+    const canOpenRequested = isPublicPath || citizenAlerts || Boolean(requestedModule?.requiredPermission
       && session.permissions.includes(requestedModule.requiredPermission));
-    const defaultPath = session.user.portal === 'citizen' ? '/panorama' :
+    const defaultPath = session.user.portal === 'citizen' ? '/ciudadano' :
       NAV_MODULES.find((module) => module.requiredPermission
         && module.allowedRoles.includes('funcionario')
         && session.permissions.includes(module.requiredPermission))?.path ?? '/acceso-denegado';

@@ -38,10 +38,10 @@ export function CitizenAlertsPage() {
           ) : null}
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="primary" className="min-h-11">
-              <Link to="/ingresar">Ingresar</Link>
+              <Link to="/acceso" state={{ from: { pathname: '/ciudadano/alertas' } }}>Ingresar</Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11">
-              <Link to="/registro">Crear cuenta ciudadana</Link>
+              <Link to="/acceso" state={{ mode: 'register', from: { pathname: '/ciudadano/alertas' } }}>Crear cuenta ciudadana</Link>
             </Button>
           </div>
         </CardContent>

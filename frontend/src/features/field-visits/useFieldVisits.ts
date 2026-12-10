@@ -89,13 +89,13 @@ export function useFieldVisits({ sessionUserId, enabled, onUnauthorized }: UseFi
 
   const handleApiError = useCallback(
     (err: unknown, fallbackMessage: string): string => {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
-        const msg =
-          err.status === 401
-            ? 'La sesión operativa expiró o la credencial no es válida.'
-            : 'No cuentas con permisos suficientes para gestionar visitas de campo.';
+      if (err instanceof ApiError && err.status === 401) {
+        const msg = 'La sesión operativa expiró o la credencial no es válida.';
         onUnauthorized(msg);
         return msg;
+      }
+      if (err instanceof ApiError && err.status === 403) {
+        return 'No cuentas con permisos suficientes para gestionar visitas de campo.';
       }
       if (err instanceof ApiError && err.status === 503) {
         return 'El snapshot territorial no está disponible en el servidor.';

@@ -47,7 +47,7 @@ export function CitizenProfilePage() {
           ) : (
             <p className="text-xs text-muted-foreground">
               Modo consulta pública sin dispositivo autenticado. La preferencia de localidad solo
-              aplica para esta navegación hasta conectar tu credencial en Centro de alertas.
+              aplica para esta navegación hasta iniciar sesión en el Centro de alertas.
             </p>
           )}
 
@@ -65,7 +65,7 @@ export function CitizenProfilePage() {
               onChange={(e) =>
                 void handleSave(
                   e.target.value as CitizenLocalityName,
-                  profile?.consent_enabled ?? true,
+                  profile?.consent_enabled ?? false,
                 )
               }
               className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"

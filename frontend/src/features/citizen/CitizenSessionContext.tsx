@@ -57,8 +57,13 @@ const CitizenSessionContext = createContext<CitizenSessionContextValue | undefin
 );
 
 export function CitizenSessionProvider({ children }: { children: ReactNode }) {
-  const { session, logout } = useAppContext();
+  const { session } = useAppContext();
   const citizenToken = session?.user.portal === 'citizen' ? `user:${session.user.id}` : '';
+  return <CitizenAccountSession key={citizenToken} citizenToken={citizenToken}>{children}</CitizenAccountSession>;
+}
+
+function CitizenAccountSession({ children, citizenToken }: { children: ReactNode; citizenToken: string }) {
+  const { clearSession } = useAppContext();
   const [selectedLocality, setSelectedLocality] =
     useState<CitizenLocalityName>('Riomar');
   const [profile, setProfile] = useState<CitizenProfileDTO | null>(null);
@@ -74,14 +79,14 @@ export function CitizenSessionProvider({ children }: { children: ReactNode }) {
   const seenDeliveryIdsRef = useRef<Set<string>>(new Set());
 
   const clearCitizenSession = useCallback(() => {
-    void logout();
+    clearSession();
     setProfile(null);
     setDeliveries([]);
     setLatestIncoming(null);
     setSseState('disconnected');
     lastEventIdRef.current = null;
     seenDeliveryIdsRef.current.clear();
-  }, [logout]);
+  }, [clearSession]);
 
   const mergeAndConfirmDelivery = useCallback(
     async (incoming: CitizenDeliveryItem, token: string) => {
