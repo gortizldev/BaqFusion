@@ -13,6 +13,11 @@ services:
       BAQ_ML_REPORT_PATH: /mnt/evidence/ML-001.json
       BAQ_ML_PLOTS_PATH: /mnt/evidence/plots
       BAQ_FIELD_DB_PATH: /var/lib/baq-fusion/field_visits.sqlite3
+      BAQ_ALERTS_DB_PATH: /var/lib/baq-fusion/alerts.sqlite3
+      BAQ_DATABASE_URL: sqlite:////var/lib/baq-fusion/identity.sqlite3
+      BAQ_COOKIE_SECURE: "${BAQ_COOKIE_SECURE:-false}"
+      BAQ_ENVIRONMENT: "${BAQ_ENVIRONMENT:-production}"
+      BAQ_LEGACY_TOKEN_DEV: "false"
       BAQ_CORS_ORIGINS: "${BAQ_CORS_ORIGINS:-}"
       BAQ_OFFICIAL_TOKEN: "${BAQ_OFFICIAL_TOKEN:-}"
       QVAC_ENABLED: "${QVAC_ENABLED:-false}"
@@ -60,6 +65,12 @@ services:
           create_host_path: false
       - runtime:/var/lib/baq-fusion
     stop_grace_period: 25s
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
 
   frontend:
     build:
@@ -69,9 +80,9 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "${BAQ_BIND_IP:-127.0.0.1}:${BAQ_HTTP_PORT:-8080}:80"
+      - "${BAQ_BIND_IP:-127.0.0.1}:${BAQ_HTTP_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/index.html"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
       interval: 10s
       timeout: 5s
       start_period: 10s

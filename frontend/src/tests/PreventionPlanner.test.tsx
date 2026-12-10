@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 import type { UserRole } from '@/types/domain';
 
 vi.mock('@/features/map-explorer/MapCanvas', () => ({
@@ -565,39 +566,36 @@ function buildApiMock(options?: {
   return fetchMock;
 }
 
-function renderApp(initialEntry = '/planes-prevencion', initialRole: UserRole = 'funcionario', initialToken = '') {
-  return render(
+async function renderApp(initialEntry = '/planes-prevencion', initialRole: UserRole = 'funcionario', _initialToken = '') {
+  mockServerSession(globalThis.fetch, { portal: initialRole === 'publico' ? 'citizen' : 'government' });
+  const view = render(
     <ThemeProvider defaultTheme="light">
-      <AppProvider initialRole={initialRole} initialToken={initialToken}>
+      <AppProvider>
         <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
+  if (initialRole === 'publico') await screen.findByRole('heading', { name: 'Acceso denegado' });
+  else await screen.findByRole('link', { name: 'Mi perfil' });
+  return view;
 }
 
 describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
-  it('conecta con credencial en memoria, consume endpoints reales y separa inmuebles de evaluaciones', async () => {
+  it('recupera sesión del servidor, consume endpoints y separa inmuebles de evaluaciones', async () => {
     const fetchMock = buildApiMock();
-    const user = userEvent.setup();
-    renderApp('/planes-prevencion');
-
-    const tokenInput = await screen.findByLabelText('Credencial de funcionario');
-    await user.type(tokenInput, 'token-dev-secreto-de-al-menos-32-caracteres');
-    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
+    await renderApp('/planes-prevencion');
 
     expect(
-      await screen.findByRole('heading', { name: /centro de planificación preventiva territorial/i }),
+      await screen.findByRole('heading', { name: /centro de planificación preventiva territorial/i }, { timeout: 5000 }),
     ).toBeInTheDocument();
 
-    // Verifica que todas las peticiones usaron Bearer header real
+    // Verifica que la petición incluye la cookie de sesión y no un Bearer manual.
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/plan?incluir_detalle=true'),
       expect.objectContaining({
-        headers: expect.objectContaining({
-          Authorization: 'Bearer token-dev-secreto-de-al-menos-32-caracteres',
-        }),
+        credentials: 'include',
       }),
     );
 
@@ -611,12 +609,9 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
   it('comparte la sesión operativa con BAQ Twin (/simulador) y permite cerrar sesión', async () => {
     buildApiMock();
     const user = userEvent.setup();
-    renderApp('/planes-prevencion');
+    await renderApp('/planes-prevencion');
 
-    await user.type(await screen.findByLabelText('Credencial de funcionario'), 'token-compartido-32-chars-xxxxxxxx');
-    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-
-    expect(await screen.findByText(/Mitigación de alcance compartido/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Mitigación de alcance compartido/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Seleccionar estrategia en ZI-05, previsualizar y transferir a BAQ Twin
     await user.selectOptions(screen.getByLabelText(/zona prioritaria \(plan-001\)/i), 'ZI-05');
@@ -637,22 +632,16 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
     expect(screen.queryByRole('region', { name: 'Indicadores comparativos' })).toBeNull();
 
     // Cerrar sesión operativa limpia la credencial compartida
-    await user.click(screen.getByRole('button', { name: /cerrar sesión/i }));
-    expect(await screen.findByLabelText('Credencial de funcionario')).toBeInTheDocument();
+    await user.click(screen.getAllByRole('button', { name: /cerrar sesión/i }).at(-1)!);
+    expect(await screen.findByRole('link', { name: /iniciar sesión/i })).toBeInTheDocument();
   });
 
-  it('maneja HTTP 401 y 403 limpiando credencial sin caer en fixtures silenciosos', async () => {
+  it('maneja HTTP 401 y 403 cerrando la sesión o denegando la ruta sin caer en fixtures silenciosos', async () => {
     for (const status of [401, 403]) {
       buildApiMock({ failStatus: status });
-      const user = userEvent.setup();
-      renderApp('/planes-prevencion');
-
-      await user.type(await screen.findByLabelText('Credencial de funcionario'), 'credencial-invalida');
-      await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-
-      expect(await screen.findByRole('alert')).toHaveTextContent(
-        status === 401 ? /inválida o expiró/i : /acceso denegado/i,
-      );
+      await renderApp('/planes-prevencion');
+      if (status === 401) expect(await screen.findByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument();
+      else expect(await screen.findByRole('heading', { name: 'Acceso denegado' })).toBeInTheDocument();
       expect(screen.queryByText(/Mitigación de alcance compartido/i)).toBeNull();
       cleanup();
     }
@@ -661,9 +650,9 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
   it('solicita confirmación al cambiar de zona con selecciones incompatibles y detecta conflictos en modo avanzado', async () => {
     buildApiMock();
     const user = userEvent.setup();
-    renderApp('/planes-prevencion', 'funcionario', 'token-valid-shared-32-chars-000001');
+    await renderApp('/planes-prevencion', 'funcionario', 'token-valid-shared-32-chars-000001');
 
-    expect(await screen.findByText(/Mitigación de alcance compartido/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Mitigación de alcance compartido/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Abrir modo avanzado, seleccionar dos medidas incompatibles en ZI-05
     await user.click(screen.getByRole('button', { name: /modo avanzado/i }));
@@ -689,7 +678,7 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
   it('selecciona inmueble en mapa para ver medidas y navegar a BAQ Explain y maneja desconexión', async () => {
     buildApiMock({ disconnectOnPreview: true });
     const user = userEvent.setup();
-    renderApp('/planes-prevencion', 'funcionario', 'token-valid-shared-32-chars-000002');
+    await renderApp('/planes-prevencion', 'funcionario', 'token-valid-shared-32-chars-000002');
 
     expect(await screen.findByTestId('mock-planner-map')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /simular clic inm-0001/i }));
@@ -707,13 +696,9 @@ describe('BAQ Planner conectado a FastAPI (/planes-prevencion)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/no se pudo conectar/i);
   });
 
-  it('bloquea el acceso a BAQ Planner en modo consulta pública', async () => {
+  it('deniega el acceso a BAQ Planner para la identidad ciudadana', async () => {
     buildApiMock();
-    renderApp('/planes-prevencion', 'publico');
-
-    expect(
-      await screen.findByRole('heading', { name: /módulo reservado para funcionarios autorizados/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/la autorización real la aplica fastapi/i)).toBeInTheDocument();
+    await renderApp('/planes-prevencion', 'publico');
+    expect(screen.getByText(/no tiene permiso para abrir este módulo/i)).toBeInTheDocument();
   });
 });

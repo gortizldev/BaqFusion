@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException
 
-from ...dependencies import require_official
+from ...dependencies import OfficialActor, require_official
 
 READ = "reports:read"
 GENERATE = "reports:generate"
@@ -12,9 +12,9 @@ DATA_PERMISSIONS = {
     "ranking": frozenset({"risk:read", "properties:read"}),
     "prevencion": frozenset({"plans:read"}),
     "inmueble": frozenset({"properties:read", "risk:read", "plans:read"}),
-    "simulacion": frozenset({"simulation:run", "risk:read", "plans:read", "properties:read"}),
-    "evidencia": frozenset({"ml:read"}),
-    "optimizacion": frozenset({"optimization:run", "risk:read", "plans:read"}),
+    "simulacion": frozenset({"simulation:execute", "risk:read", "plans:read", "properties:read"}),
+    "evidencia": frozenset({"ml_lab:read"}),
+    "optimizacion": frozenset({"optimization:execute", "risk:read", "plans:read"}),
 }
 
 
@@ -39,7 +39,5 @@ class ReportAccess:
             raise HTTPException(403)
 
 
-def current_access(_: Annotated[None, Depends(require_official)]) -> ReportAccess:
-    # El funcionario de desarrollo ya tiene acceso global a estas rutas operativas.
-    # SEC-002 debe sustituir esta dependencia por permisos y ámbito de la sesión real.
-    return ReportAccess(frozenset({READ, GENERATE}).union(*DATA_PERMISSIONS.values()))
+def current_access(actor: Annotated[OfficialActor, Depends(require_official)]) -> ReportAccess:
+    return ReportAccess(frozenset(actor.permissions))

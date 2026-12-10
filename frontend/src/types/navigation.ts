@@ -28,6 +28,7 @@ export interface NavModuleItem {
   status: ModuleStatus;
   iconName: ModuleIconName;
   allowedRoles: UserRole[];
+  requiredPermission?: string;
   roadmapTask?: string;
   plannedCapabilities?: string[];
   integrationNote?: string;

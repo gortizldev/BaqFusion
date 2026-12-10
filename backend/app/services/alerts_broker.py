@@ -76,6 +76,9 @@ class AlertBroker:
 
             # Recuperar entregas pendientes al conectar / reconectar deduplicando por delivery_id
             for item in pending_deliveries:
+                if is_revoked_fn():
+                    yield 'event: revoked\ndata: {"reason":"session_revoked"}\n\n'
+                    return
                 did = str(item.get("delivery_id") or "")
                 if did and did in client.sent_ids:
                     continue
@@ -103,7 +106,7 @@ class AlertBroker:
                     yield ": heartbeat\n\n"
                     continue
 
-                if item is None:
+                if item is None or is_revoked_fn():
                     yield 'event: revoked\ndata: {"reason":"session_revoked"}\n\n'
                     break
 

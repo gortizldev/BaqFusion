@@ -1,15 +1,30 @@
-import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { lazy, Suspense, type ReactNode } from 'react';
+import { createBrowserRouter, Navigate, useLocation, type RouteObject } from 'react-router-dom';
+import { useAppContext } from '@/app/providers/AppContext';
 import { NAV_MODULES } from '@/app/navigation';
 import { CopilotSessionProvider } from '@/features/copilot/CopilotSession';
 import { AppShell } from '@/layouts/AppShell';
 import { AuthPage } from '@/pages/AuthPage';
+import { AccessDeniedPage } from '@/pages/AccessDeniedPage';
 import { LandingPage } from '@/pages/LandingPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { PropertiesPage } from '@/pages/PropertiesPage';
 import { PublicLookupPage } from '@/pages/PublicLookupPage';
+import { UserProfilePage } from '@/pages/UserProfilePage';
+import { AdministrationPage } from '@/pages/AdministrationPage';
+
+function Protected({ permission, children }: { permission?: string; children: ReactNode }) {
+  const { authStatus, permissions } = useAppContext();
+  const location = useLocation();
+  if (authStatus === 'loading') return <div className="route-loading" role="status">Verificando la sesión…</div>;
+  if (authStatus !== 'authenticated') {
+    return <Navigate to="/acceso" replace state={{ from: location }} />;
+  }
+  if (permission && !permissions.has(permission)) return <Navigate to="/acceso-denegado" replace />;
+  return children;
+}
 
 const MapExplorerPage = lazy(() =>
   import('@/pages/MapExplorerPage').then((module) => ({ default: module.MapExplorerPage })),
@@ -95,8 +110,11 @@ const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
   path: item.path.replace(/^\//, ''),
-  element: <ModulePlaceholderPage module={item} />,
+  element: <Protected permission={item.requiredPermission}><ModulePlaceholderPage module={item} /></Protected>,
 }));
+
+const protectedElement = (permission: string, element: ReactNode) =>
+  <Protected permission={permission}>{element}</Protected>;
 
 export const appRoutes: RouteObject[] = [
   {
@@ -107,6 +125,10 @@ export const appRoutes: RouteObject[] = [
     path: '/acceso',
     element: <AuthPage />,
   },
+      {
+        path: '/acceso-denegado',
+        element: <AccessDeniedPage />,
+      },
   {
     path: '/ciudadano',
     element: (
@@ -128,87 +150,100 @@ export const appRoutes: RouteObject[] = [
     children: [
       {
         path: '/panorama',
-        element: <OverviewPage />,
+        element: protectedElement('territory:read', <OverviewPage />),
       },
       {
         path: '/mapa-riesgos',
         element: (
-          <Suspense fallback={<div className="route-loading" role="status">Cargando explorador territorial…</div>}>
+          <Protected permission="territory:read"><Suspense fallback={<div className="route-loading" role="status">Cargando explorador territorial…</div>}>
             <MapExplorerPage />
-          </Suspense>
+          </Suspense></Protected>
         ),
       },
       {
         path: '/inmuebles',
-        element: <PropertiesPage />,
+        element: protectedElement('properties:read', <PropertiesPage />),
       },
       {
         path: '/inmuebles/:id',
-        element: <PropertiesPage />,
+        element: protectedElement('properties:read', <PropertiesPage />),
       },
       {
         path: '/consulta-publica',
         element: <PublicLookupPage />,
       },
       {
+        path: '/perfil',
+        element: <Protected><UserProfilePage /></Protected>,
+      },
+      {
         path: '/planes-prevencion',
         element: (
-          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Planner…</div>}>
+          <Protected permission="plans:read"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Planner…</div>}>
             <PreventionPlannerPage />
-          </Suspense>
+          </Suspense></Protected>
         ),
       },
       {
         path: '/simulador',
         element: (
-          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Twin…</div>}>
+          <Protected permission="simulation:execute"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Twin…</div>}>
             <SimulationPage />
-          </Suspense>
+          </Suspense></Protected>
         ),
       },
       {
         path: '/optimizacion',
         element: (
-          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Optimizer…</div>}>
+          <Protected permission="optimization:execute"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Optimizer…</div>}>
             <OptimizationPage />
-          </Suspense>
+          </Suspense></Protected>
         ),
       },
       {
         path: '/monitoreo',
-        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Monitor…</div>}><MonitorPage /></Suspense>,
+        element: <Protected permission="monitoring:read"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Monitor…</div>}><MonitorPage /></Suspense></Protected>,
       },
       {
         path: '/analisis-historico',
-        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ TimeLens…</div>}><TimeLensPage /></Suspense>,
+        element: <Protected permission="history:read"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ TimeLens…</div>}><TimeLensPage /></Suspense></Protected>,
       },
       {
         path: '/laboratorio-ml',
-        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Intelligence Lab…</div>}><MlLabPage /></Suspense>,
+        element: <Protected permission="ml_lab:read"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Intelligence Lab…</div>}><MlLabPage /></Suspense></Protected>,
       },
       {
         path: '/visitas-campo',
-        element: (
+        element: protectedElement(
+          'field_visits:read',
           <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Field…</div>}>
             <FieldVisitsPage />
-          </Suspense>
+          </Suspense>,
         ),
       },
       {
         path: '/alertas',
-        element: (
+        element: protectedElement(
+          'alerts:read',
           <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Alerts…</div>}>
             <AlertsPage />
-          </Suspense>
+          </Suspense>,
         ),
       },
       {
         path: '/copilot',
-        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Copilot…</div>}><CopilotPage /></Suspense>,
+        element: <Protected permission="copilot:use"><Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Copilot…</div>}><CopilotPage /></Suspense></Protected>,
+      },
+      {
+        path: '/administracion',
+        element: protectedElement('users:manage', <AdministrationPage />),
       },
       {
         path: '/informes',
-        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Reports…</div>}><ReportsPage /></Suspense>,
+        element: protectedElement(
+          'reports:read',
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Reports…</div>}><ReportsPage /></Suspense>,
+        ),
       },
       { path: '/reportes', element: <Navigate to="/informes" replace /> },
       ...pendingModuleRoutes,

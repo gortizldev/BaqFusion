@@ -2,10 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { ClipboardList, History, Lock, Map, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
-import {
-  OfficialSessionGate,
-  OfficialSessionStatusBar,
-} from '@/components/auth/OfficialSessionGate';
+import { OfficialSessionStatusBar } from '@/components/auth/OfficialSessionGate';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { LoadingState } from '@/components/feedback/LoadingState';
 import { Badge } from '@/components/ui/badge';
@@ -23,22 +20,21 @@ import { useFieldVisits } from './useFieldVisits';
 type ActiveTab = 'bandeja' | 'mapa' | 'historial';
 
 export function FieldVisitsPage() {
-  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
+  const { role, permissions, sessionUserId, clearSession } = useAppContext();
   const isFuncionario = role === 'funcionario';
-  const [authError, setAuthError] = useState('');
+  const canRead = isFuncionario && permissions.has('field_visits:read');
   const [activeTab, setActiveTab] = useState<ActiveTab>('bandeja');
 
   const handleUnauthorized = useCallback(
-    (message: string) => {
-      setAuthError(message);
-      clearOfficialToken();
+    (_message: string) => {
+      clearSession();
     },
-    [clearOfficialToken],
+    [clearSession],
   );
 
   const field = useFieldVisits({
-    token: officialToken,
-    enabled: isFuncionario,
+    sessionUserId,
+    enabled: canRead,
     onUnauthorized: handleUnauthorized,
   });
 
@@ -66,7 +62,7 @@ export function FieldVisitsPage() {
     };
   }, [field.mapData]);
 
-  if (!isFuncionario) {
+  if (!canRead) {
     return (
       <Card role="region" aria-label="Restricción operativa de BAQ Field">
         <CardContent className="flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center">
@@ -100,28 +96,9 @@ export function FieldVisitsPage() {
     );
   }
 
-  if (!officialToken.trim()) {
-    return (
-      <OfficialSessionGate
-        moduleName="BAQ Field"
-        description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN) para consultar la bandeja priorizada de inspecciones, programar visitas y registrar observaciones en SQLite."
-        error={authError}
-        onConnect={(nextToken: string) => {
-          setAuthError('');
-          setOfficialToken(nextToken);
-        }}
-      />
-    );
-  }
-
   return (
     <div className="space-y-5">
-      <OfficialSessionStatusBar
-        onLogout={() => {
-          setAuthError('');
-          clearOfficialToken();
-        }}
-      />
+      <OfficialSessionStatusBar onLogout={clearSession} />
 
       <FieldDashboardHeader indicators={field.indicators} />
 

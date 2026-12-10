@@ -1,20 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { LogIn, X } from 'lucide-react';
+import { LogIn, LogOut, UserRound, X } from 'lucide-react';
 import { BaqFusionMark } from '@/assets/BaqFusionMark';
-import { isModuleAllowedForRole, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
+import { isModuleAllowedForSession, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
 import { ModuleIcon } from '@/components/ui/ModuleIcon';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import type { UserRole } from '@/types/domain';
+import { useAppContext } from '@/app/providers/AppContext';
 import { cn } from '@/utils/cn';
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   role: UserRole;
+  permissions: ReadonlySet<string>;
 }
 
-export function MobileNavDrawer({ isOpen, onClose, role }: MobileNavDrawerProps) {
+export function MobileNavDrawer({ isOpen, onClose, role, permissions }: MobileNavDrawerProps) {
+  const { session, logout } = useAppContext();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -81,7 +84,7 @@ export function MobileNavDrawer({ isOpen, onClose, role }: MobileNavDrawerProps)
         >
           {NAV_GROUPS.map((group) => {
             const items = NAV_MODULES.filter(
-              (mod) => mod.group === group.id && isModuleAllowedForRole(mod, role),
+              (mod) => mod.group === group.id && isModuleAllowedForSession(mod, role, permissions),
             );
 
             if (items.length === 0) {
@@ -140,14 +143,16 @@ export function MobileNavDrawer({ isOpen, onClose, role }: MobileNavDrawerProps)
             <span className="text-xs font-medium text-muted-foreground">Apariencia</span>
             <ThemeToggle compact />
           </div>
-          <Link
-            to="/acceso"
-            onClick={onClose}
-            className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
-          >
-            <LogIn className="h-4 w-4" aria-hidden="true" />
-            Acceso funcionarios
-          </Link>
+          {session ? <>
+            <Link to="/perfil" onClick={onClose} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent">
+              <UserRound className="size-4" aria-hidden="true" /> Mi perfil
+            </Link>
+            <button type="button" onClick={() => { onClose(); void logout().catch(() => undefined); }} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent">
+              <LogOut className="size-4" aria-hidden="true" /> Cerrar sesión
+            </button>
+          </> : <Link to="/acceso" onClick={onClose} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent">
+            <LogIn className="h-4 w-4" aria-hidden="true" /> Iniciar sesión
+          </Link>}
         </div>
       </div>
     </div>

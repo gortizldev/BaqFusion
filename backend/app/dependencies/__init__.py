@@ -1,15 +1,13 @@
 from dataclasses import dataclass
-from secrets import compare_digest
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Query, Request
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from ..repositories.snapshot import Snapshot
 from ..schemas.twin import Threat
 from ..services.territory import Filters
+from ..core.identity import identity
 
-bearer = HTTPBearer(auto_error=False)
 FIELD_DEFAULT_PERMISSIONS = frozenset(
     (
         "field_visits:read",
@@ -35,15 +33,17 @@ class CitizenActor:
     display_label: str
 
 
-def require_official(request: Request, credentials: Annotated[
-    HTTPAuthorizationCredentials | None, Depends(bearer)
-]) -> OfficialActor:
-    expected = request.app.state.settings.token
-    if (len(expected) < 32 or not credentials
-            or not compare_digest(expected.encode(), credentials.credentials.encode())):
-        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-    # Compatible placeholder until SEC-002 injects claims from verified session tokens.
-    return OfficialActor(actor_id="funcionario-local", permissions=FIELD_DEFAULT_PERMISSIONS)
+def require_official(request: Request) -> OfficialActor:
+    ident = identity(request)
+    if not set(ident["roles"]).intersection(
+        {"official_viewer", "official_analyst", "official_manager", "official_operator", "admin"}
+    ):
+        raise HTTPException(403)
+    request.state.identity = ident
+    return OfficialActor(
+        actor_id=str(ident["user"].id),
+        permissions=frozenset(ident["permissions"]),
+    )
 
 
 def require_field_permission(permission: str):
@@ -58,31 +58,18 @@ def require_field_permission(permission: str):
 require_alert_permission = require_field_permission
 
 
-def require_citizen(
-    request: Request,
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
-) -> CitizenActor:
-    # Nunca aceptar credenciales en query string; únicamente Authorization Bearer (o futuro cookie SEC-002).
+def require_citizen(request: Request) -> CitizenActor:
     if "token" in request.query_params or "access_token" in request.query_params:
         raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-    if not credentials or not credentials.credentials:
-        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-
-    token_pairs = request.app.state.settings.citizen_tokens
-    matched_id: str | None = None
-    for cid, expected_tok in token_pairs:
-        if len(expected_tok) >= 16 and compare_digest(expected_tok.encode(), credentials.credentials.encode()):
-            matched_id = cid
-            break
-
-    if matched_id is None:
-        raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-
+    ident = identity(request)
+    if "citizen" not in ident["roles"]:
+        raise HTTPException(403)
+    citizen_id = f"user:{ident['user'].id}"
     store = getattr(request.app.state, "alerts_store", None)
-    if store is not None and store.is_session_revoked(matched_id):
+    if store is not None and store.is_session_revoked(citizen_id):
         raise HTTPException(401, headers={"WWW-Authenticate": "Bearer"})
-
-    return CitizenActor(citizen_id=matched_id, display_label=f"Dispositivo {matched_id}")
+    request.state.identity = ident
+    return CitizenActor(citizen_id=citizen_id, display_label=ident["user"].email)
 
 
 def active_snapshot(request: Request) -> Snapshot:

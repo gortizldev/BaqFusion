@@ -28,9 +28,8 @@ export function PropertiesPage() {
     role,
     uiPreviewState,
     setUiPreviewState,
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
   } = useAppContext();
   const isFuncionario = role === 'funcionario';
   const [authError, setAuthError] = useState('');
@@ -39,16 +38,16 @@ export function PropertiesPage() {
     (message: string) => {
       setAuthError(message);
       clearPropertiesCache();
-      clearOfficialToken();
+      clearSession();
     },
-    [clearOfficialToken],
+    [clearSession],
   );
 
   const handleLogout = useCallback(() => {
     setAuthError('');
     clearPropertiesCache();
-    clearOfficialToken();
-  }, [clearOfficialToken]);
+    clearSession();
+  }, [clearSession]);
 
   const {
     filters,
@@ -73,7 +72,7 @@ export function PropertiesPage() {
     closeProperty,
   } = usePropertyIntelligence({
     initialPropertyId: id ?? null,
-    token: officialToken,
+    token: sessionUserId,
     uiPreviewState,
     enabled: isFuncionario,
     onUnauthorized: handleUnauthorized,
@@ -130,7 +129,7 @@ export function PropertiesPage() {
     );
   }
 
-  if (!officialToken) {
+  if (!sessionUserId) {
     return (
       <div className="space-y-4">
         <div className="space-y-1">
@@ -144,13 +143,9 @@ export function PropertiesPage() {
         </div>
         <OfficialSessionGate
           moduleName="Property Intelligence"
-          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con Panorama, Mapa, BAQ Planner, BAQ Twin y BAQ Optimizer."
+          description="Inicia sesión con una cuenta que tenga permiso para consultar inmuebles."
           loading={false}
           error={authError}
-          onConnect={(token) => {
-            setAuthError('');
-            setOfficialToken(token);
-          }}
         />
       </div>
     );

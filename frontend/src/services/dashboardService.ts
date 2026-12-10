@@ -27,7 +27,7 @@ import type {
   ZonasEndpointResponseDTO,
 } from '@/types/dashboard';
 import type { UserRole } from '@/types/domain';
-import { buildBearerHeaders } from '@/types/session';
+import { sessionHeaders } from '@/types/session';
 import {
   AMENAZA_CONTRACT_META,
   DISPLAY_RISK_META,
@@ -143,7 +143,7 @@ export async function fetchDashboardIndicadores(
   const query = buildDashboardQueryParams(filters, extra);
   const path = role === 'publico' ? `/public/indicadores${query}` : `/indicadores${query}`;
   return fetchJson<IndicadoresOperativosResponseDTO | IndicadoresPublicosResponseDTO>(path, {
-    headers: role === 'funcionario' ? buildBearerHeaders(token) : undefined,
+    headers: role === 'funcionario' ? sessionHeaders(token) : undefined,
     signal,
   });
 }
@@ -157,7 +157,7 @@ export async function fetchDashboardZonas(
   const query = buildDashboardQueryParams(filters);
   const path = role === 'publico' ? `/public/zonas${query}` : `/zonas${query}`;
   return fetchJson<ZonasEndpointResponseDTO>(path, {
-    headers: role === 'funcionario' ? buildBearerHeaders(token) : undefined,
+    headers: role === 'funcionario' ? sessionHeaders(token) : undefined,
     signal,
   });
 }
@@ -169,7 +169,7 @@ export async function fetchDashboardRiesgos(
 ): Promise<RiesgosResponseDTO> {
   const query = buildDashboardQueryParams(filters, { limite: '100' });
   return fetchJson<RiesgosResponseDTO>(`/riesgos${query}`, {
-    headers: buildBearerHeaders(token),
+    headers: sessionHeaders(token),
     signal,
   });
 }
@@ -179,7 +179,7 @@ async function fetchAllInmueblesInScope(
   token: string,
   signal?: AbortSignal,
 ): Promise<InmuebleConEvaluacionesDTO[]> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const firstQuery = buildDashboardQueryParams(filters, {
     incluir_evaluaciones: 'true',
     pagina: '1',
@@ -678,7 +678,7 @@ function buildInspectionAndQuality(
 /**
  * Carga el panorama territorial conectado en vivo a FastAPI.
  * En rol 'publico' consume exclusivamente /api/v1/public/indicadores y /api/v1/public/zonas.
- * En rol 'funcionario' consume /indicadores, /zonas, /plan e /inmuebles con Bearer token.
+ * En rol 'funcionario' consume rutas operativas con cookie de sesión HttpOnly.
  * Nunca sustituye fallos de red o autorización con datos demo.
  */
 export async function loadDashboardSnapshot(
@@ -815,7 +815,7 @@ export async function loadDashboardSnapshot(
   }
 
   // Rol funcionario: requiere credencial operativa en memoria
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const fullZonesPromise = zonesCatalogCache.get(token)
     ? Promise.resolve(zonesCatalogCache.get(token)!)
     : fetchJson<ZonasOperativasGeoJSON>('/zonas', { headers, signal }).then((res) => {

@@ -88,9 +88,8 @@ export function MapExplorerPage() {
     role,
     selectedHazard,
     setSelectedHazard,
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
   } = useAppContext();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
@@ -155,7 +154,7 @@ export function MapExplorerPage() {
 
   // Limpiar información operativa cuando cambia a Consulta pública o se pierde sesión
   useEffect(() => {
-    if (role === 'publico' || !officialToken) {
+    if (role === 'publico' || !sessionUserId) {
       clearMapServiceCache();
       setAllOperationalRecords([]);
       setOperationalIndicators([]);
@@ -171,11 +170,11 @@ export function MapExplorerPage() {
         }
       }
     }
-  }, [role, officialToken, vizMode]);
+  }, [role, sessionUserId, vizMode]);
 
   // Cargar datos territoriales reales desde FastAPI según rol y filtros activos
   useEffect(() => {
-    if (role === 'funcionario' && !officialToken) return;
+    if (role === 'funcionario' && !sessionUserId) return;
 
     const controller = new AbortController();
     setLoading(true);
@@ -222,7 +221,7 @@ export function MapExplorerPage() {
     }
 
     loadOperationalMapData(
-      officialToken,
+      sessionUserId,
       {
         hazard: selectedHazard,
         localidad: localidad || undefined,
@@ -271,7 +270,7 @@ export function MapExplorerPage() {
           setZonesGeoJSON(null);
           setFichaInmueble(null);
           setAuthError(msg);
-          clearOfficialToken();
+          clearSession();
           return;
         }
         setError(msg);
@@ -283,13 +282,13 @@ export function MapExplorerPage() {
     return () => controller.abort();
   }, [
     role,
-    officialToken,
+    sessionUserId,
     selectedHazard,
     localidad,
     barrio,
     zoneId,
     reloadNonce,
-    clearOfficialToken,
+    clearSession,
   ]);
 
   const operationalRecords = useMemo(() => {
@@ -340,7 +339,7 @@ export function MapExplorerPage() {
 
   // Cargar ficha real desde GET /api/v1/inmuebles/{id} cuando se selecciona un inmueble
   useEffect(() => {
-    if (role !== 'funcionario' || !officialToken || selectedEntity?.kind !== 'inmueble') {
+    if (role !== 'funcionario' || !sessionUserId || selectedEntity?.kind !== 'inmueble') {
       setFichaInmueble(null);
       setFichaError('');
       setFichaLoading(false);
@@ -351,7 +350,7 @@ export function MapExplorerPage() {
     setFichaLoading(true);
     setFichaError('');
 
-    loadOperationalPropertyFicha(officialToken, selectedEntity.id, controller.signal)
+    loadOperationalPropertyFicha(sessionUserId, selectedEntity.id, controller.signal)
       .then((ficha) => {
         if (controller.signal.aborted) return;
         setFichaInmueble(ficha);
@@ -364,7 +363,7 @@ export function MapExplorerPage() {
         if (controller.signal.aborted) return;
         if (isAuthRejectionError(err)) {
           setAuthError(formatMapError(err));
-          clearOfficialToken();
+          clearSession();
           return;
         }
         setFichaError(formatMapError(err));
@@ -374,7 +373,7 @@ export function MapExplorerPage() {
       });
 
     return () => controller.abort();
-  }, [role, officialToken, selectedEntity, dimension, clearOfficialToken]);
+  }, [role, sessionUserId, selectedEntity, dimension, clearSession]);
 
   const handleToggleLayer = useCallback((id: TerritorialLayerId) => {
     setLayers((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -477,7 +476,7 @@ export function MapExplorerPage() {
 
   void PRIORIDAD_META;
 
-  if (role === 'funcionario' && !officialToken) {
+  if (role === 'funcionario' && !sessionUserId) {
     return (
       <div className="space-y-4">
         <div className="space-y-1">
@@ -491,13 +490,9 @@ export function MapExplorerPage() {
         </div>
         <OfficialSessionGate
           moduleName="Mapa territorial"
-          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN) para consultar polígonos zonales, cauces y los 910 inmuebles en vivo."
+          description="Inicia sesión para consultar el mapa con los permisos asignados a tu cuenta."
           loading={loading}
           error={authError}
-          onConnect={(token) => {
-            setAuthError('');
-            setOfficialToken(token);
-          }}
         />
       </div>
     );
@@ -543,7 +538,7 @@ export function MapExplorerPage() {
 
   return (
     <div className="flex min-h-[calc(100vh-7.5rem)] flex-1 flex-col overflow-hidden">
-      {role === 'funcionario' && officialToken ? (
+      {role === 'funcionario' && sessionUserId ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card/80 px-3 py-1.5 sm:px-4">
           <span className="text-[11px] text-muted-foreground">
             Vista operativa autorizada en vivo · En 3D las columnas muestran el puntaje de
@@ -552,7 +547,7 @@ export function MapExplorerPage() {
           <OfficialSessionStatusBar
             onLogout={() => {
               clearMapServiceCache();
-              clearOfficialToken();
+              clearSession();
             }}
           />
         </div>

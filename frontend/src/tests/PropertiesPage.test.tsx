@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { ThemeProvider } from '@/app/providers/ThemeContext';
 import { appRoutes } from '@/app/router';
+import { mockServerSession } from './serverSessionMock';
 import {
   PROPERTY_INTELLIGENCE_FIXTURES,
   getFixtureFichaById,
@@ -16,8 +17,6 @@ import type { UserRole } from '@/types/domain';
 function AppRoutesView() {
   return useRoutes(appRoutes);
 }
-
-const VALID_TOKEN = 'baq-prop-token-32-chars-xxxxxxxxxxxx';
 
 function buildPropertiesFetchMock(opts?: { failStatus?: number; disconnect?: boolean }) {
   const allRows = PROPERTY_INTELLIGENCE_FIXTURES.flatMap((bundle) =>
@@ -33,21 +32,14 @@ function buildPropertiesFetchMock(opts?: { failStatus?: number; disconnect?: boo
     ...row,
   }));
 
-  const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const rawUrl = typeof input === 'string' ? input : input.toString();
     const url = new URL(rawUrl, 'http://127.0.0.1:8001');
     const path = url.pathname;
-    const headers = new Headers(init?.headers);
-    const auth = headers.get('Authorization');
-
     if (opts?.disconnect) throw new TypeError('Connection refused');
     if (opts?.failStatus) {
       return Response.json({ mensaje: `HTTP ${opts.failStatus}` }, { status: opts.failStatus });
     }
-    if (auth !== `Bearer ${VALID_TOKEN}`) {
-      return Response.json({ mensaje: 'Credencial requerida' }, { status: 401 });
-    }
-
     if (path.endsWith('/zonas')) {
       return Response.json({
         ...ZONAS_OPERATIVAS_FIXTURE,
@@ -158,20 +150,21 @@ function buildPropertiesFetchMock(opts?: { failStatus?: number; disconnect?: boo
 async function renderPropertiesRoute(
   initialEntry = '/inmuebles',
   initialRole: UserRole = 'funcionario',
-  initialToken = VALID_TOKEN,
+  _initialToken = '',
 ) {
+  mockServerSession(globalThis.fetch, { portal: initialRole === 'publico' ? 'citizen' : 'government' });
   const view = render(
     <ThemeProvider defaultTheme="light">
-      <AppProvider initialRole={initialRole} initialToken={initialToken}>
+      <AppProvider>
         <MemoryRouter initialEntries={[initialEntry]}>
           <AppRoutesView />
         </MemoryRouter>
       </AppProvider>
     </ThemeProvider>,
   );
-  if (initialRole === 'funcionario' && initialToken) {
+  if (initialRole === 'funcionario') {
     await screen.findByRole('table');
-  }
+  } else await screen.findByRole('heading', { name: 'Acceso denegado' });
   return view;
 }
 
@@ -182,13 +175,10 @@ describe('Property Intelligence y BAQ Explain (/inmuebles) conectados a FastAPI'
     vi.unstubAllGlobals();
   });
 
-  it('requiere sesión operativa compartida si falta token y carga ranking + paginación desde FastAPI', async () => {
+  it('recupera sesión de servidor y carga ranking + paginación desde FastAPI', async () => {
     const fetchMock = buildPropertiesFetchMock();
     const user = userEvent.setup();
-    await renderPropertiesRoute('/inmuebles', 'funcionario', '');
-
-    await user.type(await screen.findByLabelText('Credencial de funcionario'), VALID_TOKEN);
-    await user.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
+    await renderPropertiesRoute('/inmuebles');
 
     const table = await screen.findByRole('table');
     expect(within(table).getAllByText('INM-0001')).toHaveLength(2);
@@ -208,7 +198,7 @@ describe('Property Intelligence y BAQ Explain (/inmuebles) conectados a FastAPI'
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/riesgos?'),
       expect.objectContaining({
-        headers: expect.objectContaining({ Authorization: `Bearer ${VALID_TOKEN}` }),
+        credentials: 'include',
       }),
     );
   });
@@ -272,31 +262,30 @@ describe('Property Intelligence y BAQ Explain (/inmuebles) conectados a FastAPI'
   it('bloquea vista pública y limpia sesión en HTTP 401 o muestra ErrorState ante desconexión', async () => {
     buildPropertiesFetchMock();
     await renderPropertiesRoute('/inmuebles', 'publico', '');
-    expect(
-      screen.getByRole('heading', { name: /módulo reservado para funcionarios autorizados/i }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Acceso denegado' })).toBeInTheDocument();
     cleanup();
 
     clearPropertiesCache();
     buildPropertiesFetchMock({ failStatus: 401 });
+    mockServerSession(globalThis.fetch);
     render(
       <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+        <AppProvider>
           <MemoryRouter initialEntries={['/inmuebles']}>
             <AppRoutesView />
           </MemoryRouter>
         </AppProvider>
       </ThemeProvider>,
     );
-    expect(await screen.findByLabelText('Credencial de funcionario')).toBeInTheDocument();
-    expect(await screen.findByRole('alert')).toHaveTextContent(/inválida o expiró/i);
+    expect(await screen.findByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument();
     cleanup();
 
     clearPropertiesCache();
     buildPropertiesFetchMock({ disconnect: true });
+    mockServerSession(globalThis.fetch);
     render(
       <ThemeProvider defaultTheme="light">
-        <AppProvider initialRole="funcionario" initialToken={VALID_TOKEN}>
+        <AppProvider>
           <MemoryRouter initialEntries={['/inmuebles']}>
             <AppRoutesView />
           </MemoryRouter>

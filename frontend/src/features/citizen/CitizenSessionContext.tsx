@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useAppContext } from '@/app/providers/AppContext';
 import { ApiError } from '@/services/apiClient';
 import {
   confirmCitizenRead,
@@ -32,7 +33,6 @@ export type SseConnectionState =
 
 interface CitizenSessionContextValue {
   citizenToken: string;
-  setCitizenToken: (token: string) => void;
   clearCitizenSession: () => void;
   selectedLocality: CitizenLocalityName;
   setSelectedLocality: (loc: CitizenLocalityName) => void;
@@ -57,7 +57,13 @@ const CitizenSessionContext = createContext<CitizenSessionContextValue | undefin
 );
 
 export function CitizenSessionProvider({ children }: { children: ReactNode }) {
-  const [citizenToken, setCitizenTokenState] = useState('');
+  const { session } = useAppContext();
+  const citizenToken = session?.user.portal === 'citizen' ? `user:${session.user.id}` : '';
+  return <CitizenAccountSession key={citizenToken} citizenToken={citizenToken}>{children}</CitizenAccountSession>;
+}
+
+function CitizenAccountSession({ children, citizenToken }: { children: ReactNode; citizenToken: string }) {
+  const { clearSession } = useAppContext();
   const [selectedLocality, setSelectedLocality] =
     useState<CitizenLocalityName>('Riomar');
   const [profile, setProfile] = useState<CitizenProfileDTO | null>(null);
@@ -73,19 +79,14 @@ export function CitizenSessionProvider({ children }: { children: ReactNode }) {
   const seenDeliveryIdsRef = useRef<Set<string>>(new Set());
 
   const clearCitizenSession = useCallback(() => {
-    setCitizenTokenState('');
+    clearSession();
     setProfile(null);
     setDeliveries([]);
     setLatestIncoming(null);
     setSseState('disconnected');
     lastEventIdRef.current = null;
     seenDeliveryIdsRef.current.clear();
-  }, []);
-
-  const setCitizenToken = useCallback((token: string) => {
-    setAuthError('');
-    setCitizenTokenState(token.trim());
-  }, []);
+  }, [clearSession]);
 
   const mergeAndConfirmDelivery = useCallback(
     async (incoming: CitizenDeliveryItem, token: string) => {
@@ -157,6 +158,10 @@ export function CitizenSessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!citizenToken) {
       setSseState('disconnected');
+      setProfile(null);
+      setDeliveries([]);
+      setLatestIncoming(null);
+      setAuthError('');
       return;
     }
 
@@ -260,7 +265,6 @@ export function CitizenSessionProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CitizenSessionContextValue>(
     () => ({
       citizenToken,
-      setCitizenToken,
       clearCitizenSession,
       selectedLocality,
       setSelectedLocality,
@@ -278,7 +282,6 @@ export function CitizenSessionProvider({ children }: { children: ReactNode }) {
     }),
     [
       citizenToken,
-      setCitizenToken,
       clearCitizenSession,
       selectedLocality,
       profile,

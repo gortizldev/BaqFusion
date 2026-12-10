@@ -1,5 +1,4 @@
 import { fetchJson } from '@/services/apiClient';
-import { buildBearerHeaders } from '@/types/session';
 import type {
   FieldInboxFilters,
   FieldIndicatorsDTO,
@@ -23,17 +22,17 @@ function qs(entries: Array<[string, string | number | undefined | null]>): strin
 }
 
 export function loadFieldIndicators(
-  token: string,
+  _sessionUserId: string,
   signal?: AbortSignal,
 ): Promise<FieldIndicatorsDTO> {
   return fetchJson<FieldIndicatorsDTO>('/visitas/indicadores', {
-    headers: buildBearerHeaders(token),
+
     signal,
   });
 }
 
 export function loadFieldInbox(
-  token: string,
+  _sessionUserId: string,
   filters: FieldInboxFilters,
   signal?: AbortSignal,
 ): Promise<FieldPendingResponse> {
@@ -50,13 +49,13 @@ export function loadFieldInbox(
     ['limite', filters.limite],
   ]);
   return fetchJson<FieldPendingResponse>(`/visitas/pendientes${query}`, {
-    headers: buildBearerHeaders(token),
+
     signal,
   });
 }
 
 export function loadFieldVisits(
-  token: string,
+  _sessionUserId: string,
   params: { id_inmueble?: string; estado?: FieldVisitStatus | ''; pagina?: number; limite?: number },
   signal?: AbortSignal,
 ): Promise<FieldVisitsListResponse> {
@@ -67,24 +66,24 @@ export function loadFieldVisits(
     ['limite', params.limite ?? 25],
   ]);
   return fetchJson<FieldVisitsListResponse>(`/visitas${query}`, {
-    headers: buildBearerHeaders(token),
+
     signal,
   });
 }
 
 export function loadFieldVisitDetail(
-  token: string,
+  _sessionUserId: string,
   visitId: string,
   signal?: AbortSignal,
 ): Promise<FieldVisitDetailResponse> {
   return fetchJson<FieldVisitDetailResponse>(`/visitas/${encodeURIComponent(visitId)}`, {
-    headers: buildBearerHeaders(token),
+
     signal,
   });
 }
 
 export function createFieldVisit(
-  token: string,
+  _sessionUserId: string,
   payload: {
     property_id: string;
     scheduled_at: string;
@@ -94,13 +93,13 @@ export function createFieldVisit(
 ): Promise<FieldVisitDetailResponse> {
   return fetchJson<FieldVisitDetailResponse>('/visitas', {
     method: 'POST',
-    headers: buildBearerHeaders(token),
+
     body: JSON.stringify(payload),
   });
 }
 
 export function updateFieldVisit(
-  token: string,
+  _sessionUserId: string,
   visitId: string,
   payload: {
     status?: FieldVisitStatus;
@@ -112,13 +111,13 @@ export function updateFieldVisit(
 ): Promise<FieldVisitDetailResponse> {
   return fetchJson<FieldVisitDetailResponse>(`/visitas/${encodeURIComponent(visitId)}`, {
     method: 'PATCH',
-    headers: buildBearerHeaders(token),
+
     body: JSON.stringify(payload),
   });
 }
 
 export function addFieldObservations(
-  token: string,
+  _sessionUserId: string,
   visitId: string,
   payload: {
     observations: Array<{
@@ -133,14 +132,14 @@ export function addFieldObservations(
     `/visitas/${encodeURIComponent(visitId)}/observaciones`,
     {
       method: 'POST',
-      headers: buildBearerHeaders(token),
+
       body: JSON.stringify(payload),
     },
   );
 }
 
 export function finalizeFieldVisit(
-  token: string,
+  _sessionUserId: string,
   visitId: string,
   payload: {
     visited_at: string;
@@ -159,7 +158,7 @@ export function finalizeFieldVisit(
     `/visitas/${encodeURIComponent(visitId)}/finalizar`,
     {
       method: 'POST',
-      headers: buildBearerHeaders(token),
+
       body: JSON.stringify(payload),
     },
   );

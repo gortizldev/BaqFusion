@@ -18,6 +18,7 @@
 | REPORT-001 | `feat/reports` | Seis PDF, cuatro exportaciones CSV y vista previa. Verificado con 32 pruebas backend, 80 de Vitest, 7 de contrato y Playwright. Integración de permisos SEC-002 y revisión de contrato pendientes. | [Arranque, API y validación](REPORTS.md) |
 | DEPLOY-001 | `chore/deployment` | Build y arranque con Docker verificados. Reports y Field comprobados con perfiles móviles emulados. SQLite verificado tras reinicio y recreación. Segunda validación pendiente de SEC-002/003 y Citizen/Alerts. | [Arranque, configuración y plan de pruebas](DEPLOYMENT.md) |
 | CITIZEN-001 + ALERT-001 | `feat/citizen-alerts` | Portal ciudadano independiente (`/ciudadano/*`), panel `/alertas`, SQLite (`BAQ_ALERTS_DB_PATH`), canal SSE autenticado con confirmaciones reales e integración Monitor | [Contrato Alertas](../contracts/CITIZEN_ALERTS.md) · [Arquitectura y guía LAN](CITIZEN_ALERTS.md) |
+| RELEASE-002 | `fix/release-final` | Validación del candidato integrado con el snapshot persistente, QVAC real y Compose aislado | [Resultados, limitaciones y demostración](RELEASE_VALIDATION.md) |
 
 Tras revisar ARCH-001, RISK-001 y API-001 pueden usar el contrato como base de implementación. UI-002 puede preparar sus adaptadores y fixtures. La integración operativa de UI-002 depende del motor y del API.
 

@@ -1,5 +1,4 @@
 import { fetchJson } from '@/services/apiClient';
-import { buildBearerHeaders } from '@/types/session';
 import type { AlertLevel, AlertSourceContext, CitizenAlertData } from '@/features/citizen/types';
 
 export interface OperationalDeliveryItem {
@@ -54,37 +53,26 @@ export interface OperationalRecipientsResponse {
 }
 
 export function loadOperationalAlerts(
-  token: string,
   signal?: AbortSignal,
 ): Promise<OperationalAlertsResponse> {
-  return fetchJson<OperationalAlertsResponse>('/alertas', {
-    headers: buildBearerHeaders(token),
-    signal,
-  });
+  return fetchJson<OperationalAlertsResponse>('/alertas', { signal });
 }
 
 export function loadOperationalRecipients(
-  token: string,
   signal?: AbortSignal,
 ): Promise<OperationalRecipientsResponse> {
-  return fetchJson<OperationalRecipientsResponse>('/alertas/destinatarios', {
-    headers: buildBearerHeaders(token),
-    signal,
-  });
+  return fetchJson<OperationalRecipientsResponse>('/alertas/destinatarios', { signal });
 }
 
 export function loadOperationalAlertDetail(
-  token: string,
   alertId: string,
 ): Promise<{ alerta: OperationalAlertItem }> {
   return fetchJson<{ alerta: OperationalAlertItem }>(
     `/alertas/${encodeURIComponent(alertId)}`,
-    { headers: buildBearerHeaders(token) },
   );
 }
 
 export function createOperationalAlert(
-  token: string,
   payload: {
     title: string;
     message: string;
@@ -98,20 +86,15 @@ export function createOperationalAlert(
 ): Promise<{ alerta: OperationalAlertItem; enviadas: number }> {
   return fetchJson<{ alerta: OperationalAlertItem; enviadas: number }>('/alertas', {
     method: 'POST',
-    headers: buildBearerHeaders(token),
     body: JSON.stringify(payload),
   });
 }
 
 export function revokeCitizenDeviceSession(
-  token: string,
   citizenId: string,
 ): Promise<{ destinatario: OperationalRecipientItem; sesiones_cerradas: boolean }> {
   return fetchJson<{ destinatario: OperationalRecipientItem; sesiones_cerradas: boolean }>(
     `/alertas/sesiones/${encodeURIComponent(citizenId)}/revocar`,
-    {
-      method: 'POST',
-      headers: buildBearerHeaders(token),
-    },
+    { method: 'POST' },
   );
 }

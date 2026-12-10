@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom';
 import { Building2, ClipboardList, Download, Eye, FileBarChart2, FileText, FlaskConical, Wallet } from 'lucide-react';
 import { useAppContext } from '@/app/providers/AppContext';
-import { OfficialSessionGate, OfficialSessionStatusBar } from '@/components/auth/OfficialSessionGate';
+import { OfficialSessionStatusBar } from '@/components/auth/OfficialSessionGate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MAX_BUDGET, objectives, parseBudget, type Objective } from '@/features/optimization/model';
@@ -46,8 +46,8 @@ function PdfPreview({ file }: { file: ReportFile }) {
   );
 }
 
-function ReportsWorkspace({ catalog, token, handoff, onUnauthorized }: {
-  catalog: ReportsCatalog; token: string; handoff?: ReportHandoff; onUnauthorized: () => void;
+function ReportsWorkspace({ catalog, handoff, onUnauthorized }: {
+  catalog: ReportsCatalog; handoff?: ReportHandoff; onUnauthorized: () => void;
 }) {
   const stale = Boolean(handoff?.snapshot && handoff.snapshot !== catalog.snapshot);
   const context = stale ? undefined : handoff;
@@ -81,7 +81,7 @@ function ReportsWorkspace({ catalog, token, handoff, onUnauthorized }: {
     if (kind !== 'simulacion') return;
     const controller = new AbortController();
     setTwinError('');
-    loadTwinCatalog(token, controller.signal).then((loaded) => {
+    loadTwinCatalog('', controller.signal).then((loaded) => {
       if (controller.signal.aborted) return;
       if (loaded.snapshot !== catalog.snapshot) {
         setTwinError('El catálogo de Twin cambió. Recarga BAQ Reports para actualizar el snapshot.');
@@ -94,7 +94,7 @@ function ReportsWorkspace({ catalog, token, handoff, onUnauthorized }: {
       else setTwinError(message(cause));
     });
     return () => controller.abort();
-  }, [kind, token, catalog.snapshot, twinAttempt, onUnauthorized]);
+  }, [kind, catalog.snapshot, twinAttempt, onUnauthorized]);
 
   const report = catalog.informes.find(({ tipo }) => tipo === kind)!;
   const zoneData = catalog.zonas.find(({ id_zona }) => id_zona === zone);
@@ -163,7 +163,7 @@ function ReportsWorkspace({ catalog, token, handoff, onUnauthorized }: {
         setStatus('Descarga del PDF iniciada.');
         return;
       }
-      const file = await requestReport(body(action), action === 'csv' ? 'csv' : 'pdf', token, controller.signal);
+      const file = await requestReport(body(action), action === 'csv' ? 'csv' : 'pdf', controller.signal);
       if (controller.signal.aborted) return;
       if (action === 'preview') {
         setPreview(file);
@@ -375,7 +375,7 @@ function ReportsWorkspace({ catalog, token, handoff, onUnauthorized }: {
 }
 
 export function ReportsPage() {
-  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
+  const { role, permissions, clearSession } = useAppContext();
   const location = useLocation();
   const handoff = (location.state as { report?: ReportHandoff } | null)?.report;
   const [catalog, setCatalog] = useState<ReportsCatalog>();
@@ -383,7 +383,7 @@ export function ReportsPage() {
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
   useEffect(() => {
-    if (!officialToken || role !== 'funcionario') {
+    if (role !== 'funcionario' || !permissions.has('reports:read')) {
       setCatalog(undefined);
       setLoading(false);
       return;
@@ -392,27 +392,27 @@ export function ReportsPage() {
     setCatalog(undefined);
     setError('');
     setLoading(true);
-    loadReports(officialToken, controller.signal).then((loaded) => {
+    loadReports(controller.signal).then((loaded) => {
       if (!controller.signal.aborted) setCatalog(loaded);
     }).catch((cause: unknown) => {
       if (controller.signal.aborted) return;
-      if (isUnauthorizedError(cause)) clearOfficialToken();
+      if (isUnauthorizedError(cause)) clearSession();
       setError(message(cause));
     }).finally(() => {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [role, officialToken, attempt, clearOfficialToken]);
+  }, [role, permissions, attempt, clearSession]);
 
   const handleUnauthorized = useCallback(() => {
-    clearOfficialToken();
-    setError('La credencial operativa fue rechazada. Vuelve a ingresarla.');
-  }, [clearOfficialToken]);
+    clearSession();
+    setError('La sesión operativa fue rechazada. Vuelve a ingresar.');
+  }, [clearSession]);
 
   function logout() {
     setCatalog(undefined);
     setError('');
-    clearOfficialToken();
+    clearSession();
   }
 
   return (
@@ -425,16 +425,15 @@ export function ReportsPage() {
           <p className="text-sm text-muted-foreground">Genera informes técnicos y exporta resultados del snapshot de Intelligence.</p>
           {catalog && <p className="text-sm"><strong>Corte del snapshot</strong> · <time dateTime={catalog.fecha_corte}>{catalog.fecha_corte}</time></p>}
         </div>
-        {officialToken && <OfficialSessionStatusBar onLogout={logout} />}
+        <OfficialSessionStatusBar onLogout={logout} />
       </header>
-      {role !== 'funcionario' ? <p role="alert">BAQ Reports requiere acceso operativo de funcionario.</p> :
-        !officialToken ? <OfficialSessionGate moduleName="BAQ Reports" error={error} onConnect={setOfficialToken} /> :
+      {role !== 'funcionario' || !permissions.has('reports:read') ? <p role="alert">BAQ Reports requiere acceso operativo de funcionario.</p> :
         loading ? <p role="status">Cargando catálogo de informes desde FastAPI…</p> :
         error ? <div className="space-y-3"><p role="alert">{error}</p>
           <Button type="button" variant="outline" onClick={() => setAttempt((value) => value + 1)}>Recargar catálogo</Button>
         </div> : catalog ? <>
           <p className="rounded-lg border border-border bg-muted px-3 py-2.5 text-sm text-muted-foreground">{catalog.aviso}</p>
-          {catalog.informes.length > 0 ? <ReportsWorkspace key={location.key} catalog={catalog} token={officialToken}
+          {catalog.informes.length > 0 ? <ReportsWorkspace key={location.key} catalog={catalog}
             handoff={handoff} onUnauthorized={handleUnauthorized} /> : <p>Esta sesión carece de permisos sobre los datos de los informes.</p>}
         </> : null}
     </div>

@@ -1,9 +1,10 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { CopilotPage } from './CopilotPage';
 import { CopilotSessionProvider } from './CopilotSession';
+import { mockServerSession } from '@/tests/serverSessionMock';
 
 const status = {
   estado: 'sin_verificar', mensaje: 'QVAC configurado.', snapshot: 'sandbox-version', id_solicitud: 'status',
@@ -13,6 +14,7 @@ const response = (payload: unknown, code = 200) => new Response(JSON.stringify(p
 });
 
 function open(role: 'funcionario' | 'publico' = 'funcionario', token = 'token-de-prueba') {
+  mockServerSession(globalThis.fetch, { portal: role === 'publico' ? 'citizen' : 'government' });
   return render(
     <MemoryRouter>
       <AppProvider initialRole={role} initialToken={token}>
@@ -67,6 +69,7 @@ describe('BAQ Copilot', () => {
     write('Consulta cancelable');
     fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
     expect(screen.getByRole('progressbar', { name: 'Procesando consulta' })).toBeInTheDocument();
+    await waitFor(() => expect(signal).toBeDefined());
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar consulta' }));
     expect(signal?.aborted).toBe(true);
     expect(screen.getByRole('status')).toHaveTextContent('Consulta cancelada');
@@ -92,21 +95,31 @@ describe('BAQ Copilot', () => {
     expect(screen.getByRole('link', { name: 'Abrir BAQ Monitor' })).toHaveAttribute('href', '/monitoreo');
     write('¿Y después?');
     fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-    expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({
+    await waitFor(() => expect(fetch.mock.calls.some(([, init]) => init?.method === 'POST'
+      && String(init.body).includes('¿Y después?'))).toBe(true));
+    const secondChat = fetch.mock.calls.find(([, init]) => init?.method === 'POST'
+      && String(init.body).includes('¿Y después?'));
+    expect(JSON.parse(String(secondChat?.[1]?.body))).toMatchObject({
       mensaje: '¿Y después?', preguntas_previas: ['¿Qué pasó en ZI-01?'],
     });
-    expect(fetch.mock.calls[2][1].headers.Authorization).toBe('Bearer token-de-prueba');
+    const request = fetch.mock.calls.find(([url]) => String(url).endsWith('/copilot/chat'))?.[1];
+    expect(request?.credentials).toBe('include');
+    expect(new Headers(request?.headers).has('Authorization')).toBe(false);
+    expect(new Headers(request?.headers).has('X-CSRF-Token')).toBe(true);
   });
 
   it('retira la sesión al recibir 401 y bloquea el perfil público', async () => {
-    const fetch = vi.fn().mockResolvedValueOnce(response({}, 401));
+    const fetch = vi.fn(async (input: RequestInfo | URL) => String(input).endsWith('/copilot/status')
+      ? response({}, 401) : response(status));
     vi.stubGlobal('fetch', fetch);
     const page = open();
-    expect(await screen.findByText(/credencial de funcionario es inválida/)).toBeInTheDocument();
-    expect(screen.getByLabelText('Credencial de funcionario')).toBeInTheDocument();
+    await waitFor(() => expect(fetch.mock.calls.some(([url]) => String(url).endsWith('/copilot/status'))).toBe(true));
+    await waitFor(() => expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeTruthy());
     page.unmount();
-    open('publico');
-    expect(screen.getByText('BAQ Copilot requiere acceso de funcionario.')).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledTimes(1);
+    fetch.mockClear();
+    vi.stubGlobal('fetch', fetch);
+    await act(async () => { open('publico'); });
+    expect(screen.getByText(/inicia sesión con una cuenta que tenga el permiso/i)).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

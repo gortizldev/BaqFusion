@@ -1,6 +1,5 @@
 import { ApiError, fetchJson, getApiBaseUrl } from '@/services/apiClient';
 import type { IndicadorPublicoItemDTO, ZonasPublicasGeoJSON } from '@/types/contracts';
-import { buildBearerHeaders } from '@/types/session';
 import {
   CITIZEN_LOCALITIES,
   type CitizenAlertsListResponse,
@@ -34,14 +33,12 @@ export async function loadPublicLocalityData(locality: CitizenLocalityName): Pro
   };
 }
 
-export function loadCitizenProfile(token: string): Promise<CitizenProfileResponse> {
-  return fetchJson<CitizenProfileResponse>('/ciudadano/perfil', {
-    headers: buildBearerHeaders(token),
-  });
+export function loadCitizenProfile(_sessionUserId: string): Promise<CitizenProfileResponse> {
+  return fetchJson<CitizenProfileResponse>('/ciudadano/perfil');
 }
 
 export function updateCitizenPreferences(
-  token: string,
+  _sessionUserId: string,
   payload: {
     locality?: CitizenLocalityName;
     zone_id?: string | null;
@@ -51,40 +48,31 @@ export function updateCitizenPreferences(
 ): Promise<CitizenProfileResponse> {
   return fetchJson<CitizenProfileResponse>('/ciudadano/preferencias', {
     method: 'PATCH',
-    headers: buildBearerHeaders(token),
     body: JSON.stringify(payload),
   });
 }
 
-export function loadCitizenAlerts(token: string): Promise<CitizenAlertsListResponse> {
-  return fetchJson<CitizenAlertsListResponse>('/ciudadano/alertas', {
-    headers: buildBearerHeaders(token),
-  });
+export function loadCitizenAlerts(_sessionUserId: string): Promise<CitizenAlertsListResponse> {
+  return fetchJson<CitizenAlertsListResponse>('/ciudadano/alertas');
 }
 
 export function confirmCitizenReceived(
-  token: string,
+  _sessionUserId: string,
   alertId: string,
 ): Promise<{ entrega: CitizenDeliveryItem }> {
   return fetchJson<{ entrega: CitizenDeliveryItem }>(
     `/ciudadano/alertas/${encodeURIComponent(alertId)}/recibir`,
-    {
-      method: 'POST',
-      headers: buildBearerHeaders(token),
-    },
+    { method: 'POST' },
   );
 }
 
 export function confirmCitizenRead(
-  token: string,
+  _sessionUserId: string,
   alertId: string,
 ): Promise<{ entrega: CitizenDeliveryItem }> {
   return fetchJson<{ entrega: CitizenDeliveryItem }>(
     `/ciudadano/alertas/${encodeURIComponent(alertId)}/leer`,
-    {
-      method: 'POST',
-      headers: buildBearerHeaders(token),
-    },
+    { method: 'POST' },
   );
 }
 
@@ -101,19 +89,17 @@ export interface StreamHandlers {
  * en encabezados y nunca en parámetros de URL.
  */
 export async function consumeCitizenAlertStream(
-  token: string,
+  _sessionUserId: string,
   handlers: StreamHandlers,
 ): Promise<void> {
-  const headers: Record<string, string> = {
-    ...buildBearerHeaders(token),
-    Accept: 'text/event-stream',
-  };
+  const headers: Record<string, string> = { Accept: 'text/event-stream' };
   if (handlers.lastEventId) {
     headers['Last-Event-ID'] = handlers.lastEventId;
   }
 
   const response = await fetch(`${getApiBaseUrl()}/ciudadano/alertas/stream`, {
     method: 'GET',
+    credentials: 'include',
     headers,
     signal: handlers.signal,
   });

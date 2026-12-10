@@ -26,7 +26,7 @@ import type {
   PropertyFilters,
   PropertyScopeKpis,
 } from '@/types/properties';
-import { buildBearerHeaders } from '@/types/session';
+import { sessionHeaders } from '@/types/session';
 
 export const DEFAULT_PROPERTY_FILTERS: PropertyFilters = {
   search: '',
@@ -305,7 +305,7 @@ async function fetchFullZonesForToken(
   const cached = zonesCache.get(token);
   if (cached) return cached;
   const resp = await fetchJson<ZonasOperativasGeoJSON>('/zonas', {
-    headers: buildBearerHeaders(token),
+    headers: sessionHeaders(token),
     signal,
   });
   zonesCache.set(token, resp);
@@ -321,7 +321,7 @@ async function fetchAllInmueblesForScope(
   const cached = inmueblesScopeCache.get(cacheKey);
   if (cached) return cached;
 
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const first = await fetchJson<InmueblesResponseDTO>(
     `/inmuebles${buildInmueblesQuery({ ...filters, page: 1, pageSize: 100 }, true)}`,
     { headers, signal },
@@ -358,7 +358,7 @@ async function fetchAllRiesgosForScope(
   signal?: AbortSignal,
 ): Promise<{ items: RankingItemDTO[]; meta: MetaContratoDTO }> {
   const cacheKey = `${token}::${buildRiesgosScopeKey(filters)}`;
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const first = await fetchJson<RiesgosResponseDTO>(
     `/riesgos${buildRiesgosQuery({ ...filters, page: 1, pageSize: 100 })}`,
     { headers, signal },
@@ -415,7 +415,7 @@ export async function loadPropertiesCatalog(
   token: string,
   signal?: AbortSignal,
 ): Promise<PropertyCatalogResponse> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const clientFiltersActive = getClientOnlyFiltersActive(filters);
   const needsFullScan =
     clientFiltersActive.length > 0 ||
@@ -601,7 +601,7 @@ export async function loadPropertyDetail(
   token: string,
   signal?: AbortSignal,
 ): Promise<PropertyDetailResult> {
-  const headers = buildBearerHeaders(token);
+  const headers = sessionHeaders(token);
   const ficha = await fetchJson<FichaInmuebleDTO>(
     `/inmuebles/${encodeURIComponent(idInmueble)}`,
     { headers, signal },

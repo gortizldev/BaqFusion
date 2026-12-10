@@ -19,18 +19,16 @@ export async function replaySimulation(config: Configuration): Promise<RunResult
   return { kind: 'ready', data: adaptFixture(fixture.baseline, entry.profiles[config.profile], entry.sensitivity) };
 }
 
-export async function postSimulationV1(request: TwinRequestV1, token: string, signal?: AbortSignal) {
+export async function postSimulationV1(request: TwinRequestV1, _sessionUserId: string, signal?: AbortSignal) {
   return adaptResponse(await fetchJson<TwinResponseV1>('/simular', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
     body: JSON.stringify(request),
     signal,
   }));
 }
 
-export function loadTwinCatalog(token: string, signal: AbortSignal) {
+export function loadTwinCatalog(_sessionUserId: string, signal: AbortSignal) {
   return fetchJson<TwinCatalog>('/simular/catalogo', {
-    headers: { Authorization: `Bearer ${token}` },
     signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
   });
 }
@@ -47,21 +45,19 @@ function scenarioBody(catalog: TwinCatalog, config: Configuration) {
   });
 }
 
-export function previewSimulation(catalog: TwinCatalog, token: string, config: Configuration, signal: AbortSignal) {
+export function previewSimulation(catalog: TwinCatalog, _sessionUserId: string, config: Configuration, signal: AbortSignal) {
   return fetchJson<StrategyPreview>('/simular/previsualizar', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
     signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
     body: scenarioBody(catalog, config),
   });
 }
 
-export function connectedSimulation(catalog: TwinCatalog, token: string): SimulationService {
+export function connectedSimulation(catalog: TwinCatalog, _sessionUserId: string): SimulationService {
   return async (config, signal) => {
     const result = await fetchJson<LocalResult>('/simular', {
       method: 'POST',
       signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-      headers: { Authorization: `Bearer ${token}` },
       body: scenarioBody(catalog, config),
     });
     return { kind: 'ready', data: result };

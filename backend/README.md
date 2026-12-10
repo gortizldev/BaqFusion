@@ -1,32 +1,52 @@
-# FastAPI y BAQ Twin
+# FastAPI, sesiones y BAQ Fusion
 
-Ejecuta estos comandos desde la raíz con los insumos sintéticos originales en `data/raw/`.
+Arranque local desde la raíz. Reutiliza el snapshot sintético de la integración:
 
 ```bash
 uv venv --python 3.12.16
-source .venv/bin/activate
 uv pip install -r backend/requirements.txt
-bash backend/prepare_snapshot.sh /tmp/baq-local-v1
-source /tmp/baq-local-v1/snapshot.env
-export BAQ_CORS_ORIGINS=http://127.0.0.1:5173
-export BAQ_OFFICIAL_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+set -a
+source /tmp/baq-territorial-local/snapshot.env
+set +a
+export BAQ_DATABASE_URL=sqlite:///./baq_identity.db
+export BAQ_COOKIE_SECURE=false
+export BAQ_CORS_ORIGINS=http://127.0.0.1:5175
+export BAQ_LEGACY_TOKEN_DEV=false
+.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8002 --no-access-log
 ```
 
-El script usa la fecha de corte de referencia de QA y ejecuta DATA-002, RISK-001 y PLAN-001. Usa un directorio de salida nuevo por lote. Para activar un lote nuevo, actualiza juntas las tres rutas del entorno y reinicia el proceso. Los manifiestos y relaciones se verifican al inicio. `/health` indica que el proceso responde. `/ready` devuelve 503 si el lote no se puede activar.
+`/health` indica que el proceso responde y `/ready` confirma el snapshot. El lote incluye DATA-002, RISK-001 y PLAN-001. Los datos y motores de Intelligence no se modifican en este flujo.
+
+## Crear el administrador inicial
+
+Ejecuta desde la raíz. El CLI solicita correo y contraseña de forma interactiva; no crea credenciales predeterminadas.
+
+```bash
+export BAQ_DATABASE_URL=sqlite:///./baq_identity.db
+export BAQ_COOKIE_SECURE=false
+.venv/bin/python -m backend.scripts.create_admin
+```
+
+## Frontend
 
 En otra terminal desde la raíz:
 
 ```bash
 npm --prefix frontend ci
-VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
+npm --prefix frontend run dev
 ```
 
-Abre `http://127.0.0.1:5173/simulador`. Pega el valor de `BAQ_OFFICIAL_TOKEN` en el formulario de BAQ Twin. La credencial se mantiene en memoria en esa página. Swagger está en `http://127.0.0.1:8000/docs` y usa el token mediante **Authorize**.
+Abre `http://127.0.0.1:5175` e inicia sesión en `/acceso`. La aplicación usa una cookie de sesión `HttpOnly`; no pegues tokens en la interfaz. El bearer heredado está desactivado por defecto y no participa en el flujo normal. Swagger está en `http://127.0.0.1:8002/docs`.
 
-## Acceso y rutas
+## Roles y permisos
 
-Los endpoints operativos requieren un Bearer de desarrollo de al menos 32 caracteres. Genera un token aleatorio y deja la variable vacía para deshabilitar el acceso. Restringe el servidor de desarrollo a loopback. El mecanismo de transición usa una credencial compartida y debe reemplazarse por sesiones institucionales antes del despliegue; no ofrece identidad individual, expiración ni revocación selectiva.
+- `citizen`: consulta territorial agregada y perfil propio; no accede a inmuebles ni herramientas operativas.
+- `official_viewer`: territorio, propiedades, riesgos, planes, monitoreo, histórico e informes de lectura.
+- `official_analyst`: añade simulación, optimización, BAQ Copilot, Intelligence Lab y generación de informes.
+- `official_manager`, `official_operator` y `admin`: actualmente reciben todo el catálogo de permisos.
+- `/administracion` requiere `users:manage`; auditoría requiere `audit:read`.
+
+El registro público crea únicamente ciudadanos. Las cuentas de funcionario se asignan desde BAQ Access Control, con permisos validados de nuevo en backend.
 
 | Prefijo | Operaciones |
 | --- | --- |
@@ -62,17 +82,19 @@ BAQ Planner puede seguir enviando `ids_intervencion` con el cuerpo ARCH-001 o co
 ## Pruebas
 
 ```bash
-uv pip install -r intelligence/requirements-qa.txt httpx
-source /tmp/baq-local-v1/snapshot.env
-python -m unittest discover -s backend/tests
+uv pip install -r intelligence/requirements-qa.txt
+set -a; source /tmp/baq-territorial-local/snapshot.env; set +a
+.venv/bin/python -m unittest discover -s backend/tests
 python -m unittest discover -s intelligence/tests
 python -m unittest discover -s tests/integration
 npm --prefix frontend test
+npm --prefix frontend run typecheck
 npm --prefix frontend run build
+npm --prefix frontend run test:e2e
 ```
 
 Para reproducir la comprobación de navegador, selecciona ZI-01 con Inundaciones y Control de inundación. Luego selecciona ZD-02 con Deslizamientos y Estabilidad de ladera. Ejecuta con Intermedio y Optimista y verifica el POST, la sección de indicadores y el mapa simulado. Las dos medidas por zona están fuera de las 18 variantes del replay. Detén FastAPI e intenta ejecutar de nuevo para verificar la alerta de desconexión.
 
-## Pendientes de integración
+## Pendientes de despliegue institucional
 
-El segundo desarrollador debe integrar las credenciales de los demás clientes operativos, migrar Dashboard, mapa, inmuebles y consulta pública a sus endpoints, y retirar fixtures operativos sintéticos del bundle de producción. Quedan pendientes las interfaces de optimización, monitoreo e histórico y la exposición experimental de ML. El análisis experimental conserva la mediana como referencia y no participa en las decisiones operativas.
+MFA, migraciones Alembic, invitaciones de funcionarios y almacenamiento institucional quedan pendientes. Los permisos `field_visits:*` y `reports:*` ya tienen nombres y roles definidos, pero sus módulos de negocio aún están en desarrollo. El bearer de transición solo puede activarse explícitamente en un entorno de desarrollo loopback; no lo habilites en producción.

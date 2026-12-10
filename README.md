@@ -6,6 +6,9 @@ DATA-001 y DATA-002 se integraron en `develop` mediante el PR #2. El lote sinté
 
 ## Desarrollo local
 
+- [Validación integrada RELEASE-002 y recorrido de demostración](docs/RELEASE_VALIDATION.md).
+- [Arranque con Docker Compose, QVAC y administrador inicial](docs/DEPLOYMENT.md).
+
 - [FastAPI y BAQ Twin conectado](backend/README.md).
 - [BAQ Reports en `/informes`](docs/REPORTS.md).
 
@@ -15,6 +18,6 @@ DATA-001 y DATA-002 se integraron en `develop` mediante el PR #2. El lote sinté
 - Contratos y pruebas con la [guía de integración](contracts/README.md).
 - [Arquitectura](docs/ARCHITECTURE.md), [requisitos](docs/REQUIREMENTS.md) y [progreso](docs/PROGRESS.md).
 
-`main` contiene la base estable y `develop` recibe los PR revisados. Las ramas del trabajo actual son `feat/data-engine`, `feat/frontend-core` y `feat/shared-contracts`. Intelligence mantiene el procesamiento y motor Python. Fullstack mantiene API, autorización e interfaz. Ambos revisan cambios en los contratos.
+`main` contiene la base estable y `develop` recibe los PR revisados. El cierre integrado se valida en `fix/release-final`. Intelligence mantiene el procesamiento y el motor Python. Fullstack mantiene la API, la autorización y la interfaz. Ambos revisan los cambios en los contratos.
 
 La muestra es sintética. El prototipo requiere validación profesional y datos oficiales para respaldar decisiones reales.

@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from ..core.config import Settings
+from ..core.identity import User, revoke_user_sessions, session_active
 from ..dependencies import (
     CitizenActor,
     OfficialActor,
@@ -62,8 +63,8 @@ def list_alerts(store: Store, broker: Broker, _actor: ReadAlerts):
 
 
 @alerts_router.get("/destinatarios")
-def list_recipients(store: Store, broker: Broker, settings: AppSettings, _actor: ReadAlerts):
-    return service.list_recipients(store, broker, settings)
+def list_recipients(store: Store, broker: Broker, _actor: ReadAlerts):
+    return service.list_recipients(store, broker)
 
 
 @alerts_router.get("/{alert_id}")
@@ -110,13 +111,22 @@ async def send_alert(
 
 
 @alerts_router.post("/sesiones/{citizen_id}/revocar")
-def revoke_citizen(
+async def revoke_citizen(
     citizen_id: str,
+    request: Request,
     store: Store,
     broker: Broker,
     _actor: ManageAlerts,
 ):
-    return service.revoke_citizen_session(store, broker, citizen_id)
+    result = service.revoke_citizen_session(store, broker, citizen_id)
+    prefix, _, user_id = citizen_id.partition(":")
+    if prefix == "user" and user_id.isdecimal():
+        with request.app.state.db() as db:
+            user = db.get(User, int(user_id))
+            if user and any(role.name == "citizen" for role in user.roles):
+                revoke_user_sessions(db, user.id)
+                db.commit()
+    return result
 
 
 @citizen_router.get("/perfil")
@@ -145,6 +155,7 @@ def citizen_alerts(store: Store, citizen: Citizen):
 
 @citizen_router.get("/alertas/stream")
 async def citizen_alerts_stream(
+    request: Request,
     store: Store,
     broker: Broker,
     citizen: Citizen,
@@ -161,7 +172,7 @@ async def citizen_alerts_stream(
             citizen.citizen_id,
             pending_deliveries=pending,
             last_event_id=last_event_id,
-            is_revoked_fn=lambda: store.is_session_revoked(citizen.citizen_id),
+            is_revoked_fn=lambda: store.is_session_revoked(citizen.citizen_id) or not session_active(request),
         ),
         media_type="text/event-stream",
         headers={

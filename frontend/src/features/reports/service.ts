@@ -1,8 +1,7 @@
 import type { Objective, OptimizeRequest } from '@/features/optimization/model';
 import type { Profile } from '@/features/simulation/types';
-import { ApiError, fetchJson, getApiBaseUrl } from '@/services/apiClient';
+import { fetchJson, fetchResponse } from '@/services/apiClient';
 import type { AmenazaCodigo } from '@/types/contracts';
-import { buildBearerHeaders } from '@/types/session';
 
 export type ReportType = 'diagnostico' | 'prevencion' | 'inmueble' | 'simulacion' | 'optimizacion' | 'evidencia';
 type CsvType = Exclude<ReportType, 'diagnostico' | 'inmueble' | 'evidencia'> | 'ranking';
@@ -67,23 +66,22 @@ export type ReportRequest =
   | { tipo: 'evidencia'; snapshot: string }
   | { tipo: 'optimizacion'; snapshot: string; parametros: Omit<OptimizeRequest, 'version_configuracion'> & { version_configuracion: string } };
 
-export function loadReports(token: string, signal: AbortSignal) {
+export function loadReports(signal: AbortSignal) {
   return fetchJson<ReportsCatalog>('/reports/catalogo', {
-    headers: buildBearerHeaders(token),
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
   });
 }
 
 export interface ReportFile { blob: Blob; filename: string }
 
-export async function requestReport(body: ReportRequest, format: 'pdf' | 'csv', token: string,
+export async function requestReport(body: ReportRequest, format: 'pdf' | 'csv',
   signal: AbortSignal): Promise<ReportFile> {
   const endpoint = format === 'pdf' ? 'generar' : 'exportar';
   const mime = format === 'pdf' ? 'application/pdf' : 'text/csv';
-  const response = await fetch(`${getApiBaseUrl()}/reports/${endpoint}`, {
+  const response = await fetchResponse(`/reports/${endpoint}`, {
     method: 'POST',
     body: JSON.stringify(body),
-    headers: { ...buildBearerHeaders(token), Accept: mime, 'Content-Type': 'application/json' },
+    headers: { Accept: mime, 'Content-Type': 'application/json' },
     signal: AbortSignal.any([signal, AbortSignal.timeout(45_000)]),
   }).catch((error: unknown) => {
     if (error instanceof TypeError) throw new Error('No se pudo conectar con FastAPI.');
@@ -92,11 +90,6 @@ export async function requestReport(body: ReportRequest, format: 'pdf' | 'csv', 
     }
     throw error;
   });
-  if (!response.ok) {
-    const error = await response.json().catch(() => null);
-    throw new ApiError(response.status, typeof error?.mensaje === 'string'
-      ? error.mensaje : `No se pudo generar el archivo (código ${response.status}).`);
-  }
   const filename = response.headers.get('Content-Disposition')?.match(/filename="([A-Za-z0-9._-]+)"/i)?.[1];
   if (!filename?.endsWith(`.${format}`) || response.headers.get('Content-Type')?.split(';')[0] !== mime) {
     throw new Error('FastAPI devolvió un archivo con tipo o nombre inesperado.');

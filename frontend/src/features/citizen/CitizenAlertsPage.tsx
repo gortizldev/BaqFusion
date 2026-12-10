@@ -1,15 +1,13 @@
-import { useRef, type FormEvent } from 'react';
-import { BellRing, Check, CheckCheck, KeyRound, RefreshCw, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BellRing, Check, CheckCheck, LogIn, RefreshCw, ShieldAlert } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { useCitizenSession } from './CitizenSessionContext';
 
 export function CitizenAlertsPage() {
   const {
     citizenToken,
-    setCitizenToken,
     deliveries,
     unreadCount,
     sseState,
@@ -19,27 +17,17 @@ export function CitizenAlertsPage() {
     markAsRead,
   } = useCitizenSession();
 
-  const tokenRef = useRef<HTMLInputElement>(null);
-
-  function handleConnect(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const raw = tokenRef.current?.value.trim() ?? '';
-    if (!raw) return;
-    setCitizenToken(raw);
-    if (tokenRef.current) tokenRef.current.value = '';
-  }
-
   if (!citizenToken) {
     return (
       <Card className="mx-auto max-w-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <KeyRound className="h-5 w-5 text-primary" aria-hidden="true" />
-            Conectar dispositivo ciudadano autorizado
+            <LogIn className="h-5 w-5 text-primary" aria-hidden="true" />
+            Inicia sesión como ciudadano
           </CardTitle>
           <CardDescription>
-            Ingresa el token Bearer ciudadano configurado en el servidor (<code>BAQ_CITIZEN_TOKENS</code>)
-            para abrir el canal SSE en tiempo real sin almacenar credenciales en URL ni localStorage.
+            El canal SSE de alertas usa la sesión ciudadana de FastAPI. Regístrate o inicia sesión
+            para recibir simulacros de tu localidad en tiempo real.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -48,22 +36,14 @@ export function CitizenAlertsPage() {
               {authError}
             </div>
           ) : null}
-          <form onSubmit={handleConnect} className="space-y-3">
-            <label className="block space-y-1 text-xs">
-              <span className="font-medium text-foreground">Credencial de dispositivo ciudadano</span>
-              <Input
-                ref={tokenRef}
-                type="password"
-                autoComplete="off"
-                placeholder="Token Bearer ciudadano"
-                aria-label="Credencial de dispositivo ciudadano"
-                className="min-h-11"
-              />
-            </label>
-            <Button type="submit" variant="primary" className="min-h-11 w-full">
-              Conectar canal SSE de alertas
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="primary" className="min-h-11">
+              <Link to="/acceso" state={{ from: { pathname: '/ciudadano/alertas' } }}>Ingresar</Link>
             </Button>
-          </form>
+            <Button asChild variant="outline" className="min-h-11">
+              <Link to="/acceso" state={{ mode: 'register', from: { pathname: '/ciudadano/alertas' } }}>Crear cuenta ciudadana</Link>
+            </Button>
+          </div>
         </CardContent>
       </Card>
     );

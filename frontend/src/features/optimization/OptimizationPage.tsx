@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Calculator, LockKeyhole, Wallet } from 'lucide-react';
+import { Calculator, Wallet } from 'lucide-react';
 import { useAppContext } from '@/app/providers/AppContext';
+import { OfficialSessionGate } from '@/components/auth/OfficialSessionGate';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -213,9 +214,8 @@ function Workspace({
 export function OptimizationPage() {
   const {
     role,
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
     optimizerHandoff,
     clearOptimizerHandoff,
   } = useAppContext();
@@ -223,7 +223,6 @@ export function OptimizationPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const auth = useRef<AbortController | null>(null);
-  const credential = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (role !== 'funcionario') {
@@ -237,13 +236,13 @@ export function OptimizationPage() {
 
   // Conexión automática cuando la sesión compartida ya posee credencial en memoria
   useEffect(() => {
-    if (role !== 'funcionario' || !officialToken || data) return;
+    if (role !== 'funcionario' || !sessionUserId || data) return;
     if (auth.current && !auth.current.signal.aborted) return;
     const controller = new AbortController();
     auth.current = controller;
     setLoading(true);
     setError('');
-    loadOptimizer(officialToken, controller.signal)
+    loadOptimizer(sessionUserId, controller.signal)
       .then((connected) => {
         if (!controller.signal.aborted) {
           setData(connected);
@@ -252,7 +251,7 @@ export function OptimizationPage() {
       .catch((cause) => {
         if (controller.signal.aborted) return;
         if (isAuthorizationError(cause)) {
-          clearOfficialToken();
+          clearSession();
         }
         setError(optimizerError(cause));
       })
@@ -269,7 +268,7 @@ export function OptimizationPage() {
         auth.current = null;
       }
     };
-  }, [role, officialToken, data, clearOfficialToken]);
+  }, [role, sessionUserId, data, clearSession]);
 
   useEffect(() => () => {
     auth.current?.abort();
@@ -278,32 +277,8 @@ export function OptimizationPage() {
 
   function close(message = '') {
     setData(null);
-    clearOfficialToken();
+    clearSession();
     setError(message);
-  }
-
-  async function connect(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (auth.current) return;
-    const entered = credential.current?.value.trim() ?? '';
-    if (!entered) return;
-    if (credential.current) credential.current.value = '';
-    setError('');
-    setLoading(true);
-    const controller = new AbortController();
-    auth.current = controller;
-    try {
-      const connected = await loadOptimizer(entered, controller.signal);
-      if (!controller.signal.aborted) {
-        setOfficialToken(entered);
-        setData(connected);
-      }
-    } catch (cause) {
-      if (!controller.signal.aborted) setError(optimizerError(cause));
-    } finally {
-      auth.current = null;
-      setLoading(false);
-    }
   }
 
   return <div className="space-y-5">
@@ -313,19 +288,7 @@ export function OptimizationPage() {
         <p className="mt-1 text-sm text-muted-foreground">Asignación presupuestaria de medidas preventivas · Datos sintéticos</p></div>
     </header>
     {role !== 'funcionario' ? <p role="status">El módulo requiere acceso operativo de funcionario.</p> :
-      data ? <Workspace data={data} token={officialToken} handoff={optimizerHandoff} onClearHandoff={clearOptimizerHandoff} onClose={() => close()} onUnauthorized={close} /> :
-        <Card className="max-w-lg">
-          <CardHeader><CardTitle id="optimizer-access" className="flex items-center gap-2"><LockKeyhole aria-hidden="true" className="size-4" /> Acceso operativo</CardTitle>
-            <CardDescription>Usa la credencial de funcionario de FastAPI, igual que en BAQ Twin.</CardDescription></CardHeader>
-          <CardContent>
-            <form method="post" action="/optimizacion" className="grid gap-3" onSubmit={connect} aria-labelledby="optimizer-access">
-              <label htmlFor="optimizer-token">Credencial de funcionario</label>
-              <Input id="optimizer-token" ref={credential} type="password" required className="min-h-12" disabled={loading} />
-              <Button type="submit" disabled={loading} className="min-h-12">Conectar con FastAPI</Button>
-              {loading && <p role="status">Cargando catálogo y territorio…</p>}
-              {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            </form>
-          </CardContent>
-        </Card>}
+      data ? <Workspace data={data} token={sessionUserId} handoff={optimizerHandoff} onClearHandoff={clearOptimizerHandoff} onClose={() => close()} onUnauthorized={close} /> :
+        <OfficialSessionGate moduleName="BAQ Optimizer" loading={loading} error={error} />}
   </div>;
 }

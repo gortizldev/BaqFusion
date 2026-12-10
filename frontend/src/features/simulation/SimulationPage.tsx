@@ -142,9 +142,8 @@ export function SimulationPage() {
 
 function ConnectedTwin() {
   const {
-    officialToken,
-    setOfficialToken,
-    clearOfficialToken,
+    sessionUserId,
+    clearSession,
     twinHandoff,
     clearTwinHandoff,
   } = useAppContext();
@@ -154,7 +153,7 @@ function ConnectedTwin() {
   const [attempt, retry] = useState(0);
 
   useEffect(() => {
-    if (!officialToken) {
+    if (!sessionUserId) {
       setCatalog(undefined);
       setLoading(false);
       return;
@@ -162,7 +161,7 @@ function ConnectedTwin() {
     const controller = new AbortController();
     setLoading(true);
     setError('');
-    loadTwinCatalog(officialToken, controller.signal).then((loaded) => {
+    loadTwinCatalog(sessionUserId, controller.signal).then((loaded) => {
       if (!controller.signal.aborted) {
         setCatalog(loaded);
         setLoading(false);
@@ -171,40 +170,40 @@ function ConnectedTwin() {
       if (controller.signal.aborted) return;
       setLoading(false);
       if (isAuthRejectionError(failure)) {
-        clearOfficialToken();
+        clearSession();
         setError('La credencial operativa fue rechazada o expiró. Vuelve a ingresarla.');
       } else {
         setError(failure instanceof Error ? failure.message : 'No se pudo conectar BAQ Twin.');
       }
     });
     return () => controller.abort();
-  }, [officialToken, attempt, clearOfficialToken]);
+  }, [sessionUserId, attempt, clearSession]);
 
   const handleRejection = useCallback((error: unknown, signal: AbortSignal) => {
     if (!signal.aborted && isAuthRejectionError(error)) {
-      clearOfficialToken();
+      clearSession();
       setError('La credencial operativa fue rechazada o expiró. Vuelve a ingresarla.');
     }
     throw error;
-  }, [clearOfficialToken]);
+  }, [clearSession]);
 
   const preview = useCallback((config: Configuration, signal: AbortSignal) => {
     if (!catalog) throw new Error('Catálogo no disponible.');
-    return previewSimulation(catalog, officialToken, config, signal)
+    return previewSimulation(catalog, sessionUserId, config, signal)
       .catch((error: unknown) => handleRejection(error, signal));
-  }, [catalog, officialToken, handleRejection]);
+  }, [catalog, sessionUserId, handleRejection]);
 
   const simulate: SimulationService = (config, signal) => {
     if (!catalog) throw new Error('Catálogo no disponible.');
-    return connectedSimulation(catalog, officialToken)(config, signal)
+    return connectedSimulation(catalog, sessionUserId)(config, signal)
       .catch((error: unknown) => handleRejection(error, signal));
   };
 
   const handleLogout = useCallback(() => {
     setCatalog(undefined);
     setError('');
-    clearOfficialToken();
-  }, [clearOfficialToken]);
+    clearSession();
+  }, [clearSession]);
 
   const matchedHandoff = useMemo(() => {
     if (!catalog || !twinHandoff) return null;
@@ -230,7 +229,7 @@ function ConnectedTwin() {
     };
   }, [catalog, twinHandoff]);
 
-  if (officialToken && catalog) {
+  if (sessionUserId && catalog) {
     return (
       <SimulationWorkspace
         key={matchedHandoff && !matchedHandoff.mismatch ? matchedHandoff.key : 'default-twin'}
@@ -251,20 +250,15 @@ function ConnectedTwin() {
     );
   }
 
-  if (!officialToken) {
+  if (!sessionUserId) {
     return (
       <section className="space-y-4">
         <h1 className="text-2xl font-semibold">BAQ Twin</h1>
         <OfficialSessionGate
           moduleName="BAQ Twin"
-          description="Conecta con la credencial Bearer de desarrollo de FastAPI. Si ya te autenticaste en BAQ Planner o BAQ Optimizer, no necesitarás volver a ingresarla."
+          description="Inicia sesión con una cuenta que tenga permiso para ejecutar simulaciones."
           loading={loading}
           error={error}
-          onConnect={(token) => {
-            setError('');
-            setOfficialToken(token);
-            retry((value) => value + 1);
-          }}
         />
       </section>
     );

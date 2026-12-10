@@ -37,33 +37,15 @@ El catálogo requiere `reports:read`. Los archivos también requieren `reports:g
 | Ranking | `risk:read`, `properties:read` |
 | Prevención | `plans:read` |
 | Ficha | `properties:read`, `risk:read`, `plans:read` |
-| Simulación | `simulation:run`, `risk:read`, `plans:read`, `properties:read` |
-| Optimización | `optimization:run`, `risk:read`, `plans:read` |
-| Evidencia experimental global | `ml:read` y ámbito global |
+| Simulación | `simulation:execute`, `risk:read`, `plans:read`, `properties:read` |
+| Optimización | `optimization:execute`, `risk:read`, `plans:read` |
+| Evidencia experimental global | `ml_lab:read` y ámbito global |
 
-La rama reutiliza `require_official` y la credencial Bearer de desarrollo, que ya tiene acceso global a las rutas operativas. La integración SEC-002 debe sustituir `current_access` por permisos y zonas de la sesión institucional. Una sesión acotada necesita seleccionar una zona autorizada en solicitudes territoriales y recibe únicamente las zonas autorizadas en el catálogo. Las fichas fuera de ámbito y las inexistentes devuelven 404. Los nombres de permisos de origen quedan para revisión conjunta con Security. La ficha omite coordenadas, códigos prediales y datos de hogares.
+El adaptador reutiliza la sesión del servidor y verifica los permisos del informe y de sus módulos de origen. Los roles operativos integrados tienen ámbito global dentro del snapshot sintético. Si la sesión está acotada, las solicitudes territoriales requieren una zona autorizada y el catálogo solo incluye sus zonas. Las fichas fuera de ámbito y las inexistentes devuelven 404. La ficha omite coordenadas, códigos prediales y datos de hogares.
 
 ## Arranque y verificación local
 
-Desde la raíz, instala las dependencias y prepara un lote con los insumos sintéticos. Si ya tienes un lote compatible, carga sus tres rutas de entorno `BAQ_DATA_PATH`, `BAQ_RISK_PATH` y `BAQ_PLAN_PATH`.
-
-```bash
-uv venv --python 3.12.16
-source .venv/bin/activate
-uv pip install -r backend/requirements.txt -r backend/tests/requirements-reports.txt
-bash backend/prepare_snapshot.sh /tmp/baq-reports-snapshot
-source /tmp/baq-reports-snapshot/snapshot.env
-export BAQ_CORS_ORIGINS=http://127.0.0.1:5173
-export BAQ_OFFICIAL_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
-```
-
-En otra terminal, inicia la interfaz y abre `http://127.0.0.1:5173/informes`. Consulta el valor local del token e introdúcelo en el formulario de acceso operativo. Swagger está en `http://127.0.0.1:8000/docs`.
-
-```bash
-npm --prefix frontend ci
-VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
+Sigue la [guía Compose](DEPLOYMENT.md) o el [arranque local](../backend/README.md) con el snapshot persistente. Inicia sesión como analista o administrador en `/acceso` y abre `/informes`. Identidad y CSRF se gestionan desde la sesión.
 
 Con las variables de lote activas, ejecuta las pruebas y guarda los ejemplos en un directorio privado fuera del repositorio. Si la preparación local produce un hash distinto al experimento ML-001 configurado, esa solicitud se rechaza. Para verificar todos los informes se necesita el lote que corresponde a dicho experimento.
 

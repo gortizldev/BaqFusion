@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS alert_subscriptions (
     display_label TEXT NOT NULL,
     locality TEXT NOT NULL,
     zone_id TEXT,
-    consent_enabled INTEGER NOT NULL DEFAULT 1,
+    consent_enabled INTEGER NOT NULL DEFAULT 0,
     session_revoked INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL
 );
@@ -115,7 +115,8 @@ class AlertsStore:
                     """
                     INSERT INTO alert_subscriptions (
                         citizen_id, display_label, locality, zone_id, consent_enabled, session_revoked, updated_at
-                    ) VALUES (?, ?, ?, NULL, 1, 0, ?)
+                    ) VALUES (?, ?, ?, NULL, 0, 0, ?)
+                    ON CONFLICT(citizen_id) DO NOTHING
                     """,
                     (citizen_id, display_label, default_locality, now),
                 )

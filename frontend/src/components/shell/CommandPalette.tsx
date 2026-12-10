@@ -5,8 +5,6 @@ import {
   Command,
   MapPin,
   Search,
-  Shield,
-  Users,
   Waves,
   Mountain,
   Flame,
@@ -14,10 +12,10 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
-import { NAV_MODULES, isModuleAllowedForRole } from '@/app/navigation';
+import { NAV_MODULES, isModuleAllowedForSession } from '@/app/navigation';
 import { searchTerritorialEntities } from '@/services/mapService';
 import type { MapSearchResult } from '@/types/contracts';
-import type { HazardType, UserRole } from '@/types/domain';
+import type { HazardType } from '@/types/domain';
 import { ModuleIcon } from '@/components/ui/ModuleIcon';
 import { cn } from '@/utils/cn';
 
@@ -32,7 +30,7 @@ interface PaletteCommand {
   title: string;
   detail: string;
   group: string;
-  kind: 'module' | 'hazard' | 'role' | 'map-view' | 'diagnostics';
+  kind: 'module' | 'hazard' | 'map-view' | 'diagnostics';
   value?: string;
   icon?: ReactNode;
   searchText: string;
@@ -45,13 +43,8 @@ const HAZARD_COMMANDS: Array<{ id: HazardType; label: string; icon: typeof Waves
   { id: 'wildfire', label: 'Incendio de cobertura vegetal', icon: Flame },
 ];
 
-const ROLE_COMMANDS: Array<{ id: UserRole; label: string; icon: typeof Shield }> = [
-  { id: 'funcionario', label: 'Vista operativa', icon: Shield },
-  { id: 'publico', label: 'Consulta pública', icon: Users },
-];
-
 export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPaletteProps) {
-  const { role, setRole, selectedHazard, setSelectedHazard } = useAppContext();
+  const { role, permissions, sessionUserId, selectedHazard, setSelectedHazard } = useAppContext();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const priorFocus = useRef<HTMLElement | null>(null);
@@ -99,7 +92,7 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
   const commands = useMemo<PaletteCommand[]>(() => {
     const normalized = query.trim().toLocaleLowerCase('es');
     const modules: PaletteCommand[] = NAV_MODULES
-      .filter((module) => isModuleAllowedForRole(module, role))
+      .filter((module) => isModuleAllowedForSession(module, role, permissions))
       .map((module) => ({
         id: `module:${module.id}`,
         title: module.label,
@@ -123,19 +116,6 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
         searchText: `${hazard.label} amenaza filtro`,
       };
     });
-    const roles: PaletteCommand[] = ROLE_COMMANDS.map((item) => {
-      const Icon = item.icon;
-      return {
-        id: `role:${item.id}`,
-        title: item.label,
-        detail: item.id === role ? 'Vista actual' : 'Cambiar experiencia',
-        group: 'Experiencia',
-        kind: 'role',
-        value: item.id,
-        icon: <Icon className="h-4 w-4" />,
-        searchText: `${item.label} rol público funcionario`,
-      };
-    });
     const mapCommands: PaletteCommand[] = [
       {
         id: 'map:3d', title: 'Abrir mapa analítico 3D', detail: 'Explorador territorial',
@@ -149,12 +129,12 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
       },
     ];
 
-    const base = [...modules, ...hazards, ...roles, ...mapCommands];
+    const base = [...modules, ...hazards, ...mapCommands];
     const filtered = normalized
       ? base.filter((command) => command.searchText.toLocaleLowerCase('es').includes(normalized))
       : base.filter((command) => command.group === 'Módulos' || command.id === 'system:diagnostics');
     const entities: PaletteCommand[] = normalized
-      ? searchTerritorialEntities(normalized, role, { hazard: selectedHazard })
+      ? searchTerritorialEntities(normalized, role, { hazard: selectedHazard }, [], sessionUserId)
           .slice(0, 8)
           .map((result: MapSearchResult) => ({
             id: `entity:${result.kind}:${result.id}`,
@@ -170,14 +150,13 @@ export function CommandPalette({ open, onClose, onOpenDiagnostics }: CommandPale
           }))
       : [];
     return [...entities, ...filtered].slice(0, 12);
-  }, [query, role, selectedHazard]);
+  }, [query, role, permissions, sessionUserId, selectedHazard]);
 
   useEffect(() => setActiveIndex(0), [query]);
 
   const runCommand = (command: PaletteCommand) => {
     if (command.kind === 'module' && command.value) navigate(command.value);
     if (command.kind === 'hazard' && command.value) setSelectedHazard(command.value as HazardType);
-    if (command.kind === 'role' && command.value) setRole(command.value as UserRole);
     if (command.kind === 'map-view') navigate('/mapa-riesgos?view=3d');
     if (command.kind === 'diagnostics') onOpenDiagnostics();
     onClose();

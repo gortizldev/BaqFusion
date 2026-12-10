@@ -7,7 +7,7 @@ import { isAuthRejectionError, isUnauthorizedError } from '@/types/session';
 import { ApiError } from '@/services/apiClient';
 
 export function authorizationMessage(error: unknown) {
-  if (isUnauthorizedError(error)) return 'Credencial inválida. Ingresa una credencial de funcionario.';
+  if (isUnauthorizedError(error)) return 'La sesión expiró o fue revocada. Inicia sesión nuevamente.';
   if (isAuthRejectionError(error)) return 'La API requiere acceso de funcionario autorizado.';
   return '';
 }
@@ -44,13 +44,13 @@ export function ObservationWorkspace({ title, description, icon: Icon, Workspace
   title: string; description: string; icon: ComponentType<{ className?: string }>;
   Workspace: ComponentType<{ token: string; onUnauthorized: (message: string) => void }>;
 }) {
-  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
+  const { role, sessionUserId, clearSession } = useAppContext();
   const [message, setMessage] = useState('');
   const close = useCallback((reason = '') => {
-    clearOfficialToken();
+    clearSession();
     setMessage(reason);
-  }, [clearOfficialToken]);
-  const active = role === 'funcionario' && !!officialToken;
+  }, [clearSession]);
+  const active = role === 'funcionario' && !!sessionUserId;
   return <div className="space-y-5">
     <header className="flex flex-wrap items-start justify-between gap-4 rounded-xl border bg-card p-5">
       <div>
@@ -61,11 +61,8 @@ export function ObservationWorkspace({ title, description, icon: Icon, Workspace
       {active && <OfficialSessionStatusBar onLogout={() => close()} />}
     </header>
     {role !== 'funcionario' ? <p role="status">El módulo requiere acceso operativo de funcionario.</p> :
-      active ? <Workspace token={officialToken} onUnauthorized={close} /> :
-      <OfficialSessionGate moduleName={title} error={message} onConnect={(token) => {
-        setMessage('');
-        setOfficialToken(token);
-      }} />}
+      active ? <Workspace token={sessionUserId} onUnauthorized={close} /> :
+      <OfficialSessionGate moduleName={title} error={message} />}
   </div>;
 }
 

@@ -2,12 +2,23 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AppProvider } from '@/app/providers/AppContext';
 import { ApiError } from '@/services/apiClient';
 import { ReportsPage } from './ReportsPage';
 import { downloadReport, loadReports, requestReport, type ReportsCatalog } from './service';
 
 vi.mock('./service', () => ({ loadReports: vi.fn(), requestReport: vi.fn(), downloadReport: vi.fn() }));
+
+const appState = vi.hoisted(() => ({
+  role: 'funcionario' as 'funcionario' | 'publico',
+  permissions: new Set<string>(['reports:read']),
+  clearSession: vi.fn(),
+  logout: vi.fn(async () => undefined),
+  session: null,
+}));
+
+vi.mock('@/app/providers/AppContext', () => ({
+  useAppContext: () => appState,
+}));
 
 const catalog: ReportsCatalog = {
   snapshot: 'snapshot-test', fecha_corte: '2026-12-09', aviso: 'Datos sintéticos de demostración.',
@@ -22,10 +33,12 @@ const catalog: ReportsCatalog = {
 };
 
 function renderPage(role: 'funcionario' | 'publico' = 'funcionario') {
-  return render(<AppProvider initialToken="test" initialRole={role}><MemoryRouter><ReportsPage /></MemoryRouter></AppProvider>);
+  appState.role = role;
+  appState.permissions = new Set(role === 'funcionario' ? ['reports:read'] : []);
+  return render(<MemoryRouter><ReportsPage /></MemoryRouter>);
 }
 
-afterEach(() => vi.resetAllMocks());
+afterEach(() => { vi.resetAllMocks(); appState.permissions = new Set(['reports:read']); });
 
 describe('BAQ Reports', () => {
   it('exporta ranking con filtros y descarga el archivo devuelto', async () => {
@@ -40,7 +53,7 @@ describe('BAQ Reports', () => {
     await user.click(screen.getByRole('button', { name: 'Exportar CSV' }));
     expect(requestReport).toHaveBeenCalledWith(expect.objectContaining({
       tipo: 'ranking', snapshot: 'snapshot-test', id_zona: 'ZI-01', amenaza: 'inundacion', nivel: 'alto',
-    }), 'csv', 'test', expect.any(AbortSignal));
+    }), 'csv', expect.any(AbortSignal));
     expect(downloadReport).toHaveBeenCalledWith(file);
   });
 

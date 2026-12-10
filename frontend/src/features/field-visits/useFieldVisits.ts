@@ -56,12 +56,12 @@ const DEFAULT_FILTERS: FieldInboxFilters = {
 };
 
 interface UseFieldVisitsOptions {
-  token: string;
+  sessionUserId: string;
   enabled: boolean;
   onUnauthorized: (message: string) => void;
 }
 
-export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisitsOptions) {
+export function useFieldVisits({ sessionUserId, enabled, onUnauthorized }: UseFieldVisitsOptions) {
   const initialUrl = useRef(readInitialUrlParams());
   const [filters, setFilters] = useState<FieldInboxFilters>(() => ({
     ...DEFAULT_FILTERS,
@@ -89,13 +89,13 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
 
   const handleApiError = useCallback(
     (err: unknown, fallbackMessage: string): string => {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
-        const msg =
-          err.status === 401
-            ? 'La sesión operativa expiró o la credencial no es válida.'
-            : 'No cuentas con permisos suficientes para gestionar visitas de campo.';
+      if (err instanceof ApiError && err.status === 401) {
+        const msg = 'La sesión operativa expiró o la credencial no es válida.';
         onUnauthorized(msg);
         return msg;
+      }
+      if (err instanceof ApiError && err.status === 403) {
+        return 'No cuentas con permisos suficientes para gestionar visitas de campo.';
       }
       if (err instanceof ApiError && err.status === 503) {
         return 'El snapshot territorial no está disponible en el servidor.';
@@ -110,7 +110,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
 
   const refreshAll = useCallback(
     async (signal?: AbortSignal) => {
-      if (!enabled || !token.trim()) {
+      if (!enabled || !sessionUserId.trim()) {
         setIndicators(null);
         setInboxItems([]);
         setInboxTotal(0);
@@ -122,9 +122,9 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setError(null);
       try {
         const [indResp, inboxResp, histResp] = await Promise.all([
-          loadFieldIndicators(token, signal),
-          loadFieldInbox(token, filters, signal),
-          loadFieldVisits(token, { pagina: 1, limite: 50 }, signal),
+          loadFieldIndicators(sessionUserId, signal),
+          loadFieldInbox(sessionUserId, filters, signal),
+          loadFieldVisits(sessionUserId, { pagina: 1, limite: 50 }, signal),
         ]);
         if (signal?.aborted) return;
         setIndicators(indResp);
@@ -139,16 +139,16 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
         if (!signal?.aborted) setLoading(false);
       }
     },
-    [enabled, token, filters, handleApiError],
+    [enabled, sessionUserId, filters, handleApiError],
   );
 
   useEffect(() => {
-    if (!enabled || !token.trim()) {
+    if (!enabled || !sessionUserId.trim()) {
       setMapData(null);
       return;
     }
     let cancelled = false;
-    void loadOperationalMapData(token, { hazard: 'all' })
+    void loadOperationalMapData(sessionUserId, { hazard: 'all' })
       .then((opMap) => {
         if (!cancelled) setMapData(opMap);
       })
@@ -158,7 +158,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
     return () => {
       cancelled = true;
     };
-  }, [enabled, token]);
+  }, [enabled, sessionUserId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -177,7 +177,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
     handledPrefillRef.current = true;
     setScheduleTarget(match);
     if (initialUrl.current.accion === 'campo' && match.visita_id) {
-      void loadFieldVisitDetail(token, match.visita_id)
+      void loadFieldVisitDetail(sessionUserId, match.visita_id)
         .then((res) => {
           setActiveVisit(res.visita);
           setDrawerMode('field');
@@ -188,7 +188,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
     } else {
       setDrawerMode('schedule');
     }
-  }, [inboxItems, token]);
+  }, [inboxItems, sessionUserId]);
 
   const updateFilter = useCallback(
     <K extends keyof FieldInboxFilters>(key: K, value: FieldInboxFilters[K]) => {
@@ -212,7 +212,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setScheduleTarget(item);
       if (item.visita_id) {
         try {
-          const detail = await loadFieldVisitDetail(token, item.visita_id);
+          const detail = await loadFieldVisitDetail(sessionUserId, item.visita_id);
           setActiveVisit(detail.visita);
         } catch (err) {
           setActionError(handleApiError(err, 'No se pudo cargar el detalle de la visita.'));
@@ -223,7 +223,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       }
       setDrawerMode('schedule');
     },
-    [token, handleApiError],
+    [sessionUserId, handleApiError],
   );
 
   const openFieldFormForVisit = useCallback(
@@ -232,14 +232,14 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setActionMessage(null);
       if (item) setScheduleTarget(item);
       try {
-        const detail = await loadFieldVisitDetail(token, visitId);
+        const detail = await loadFieldVisitDetail(sessionUserId, visitId);
         setActiveVisit(detail.visita);
         setDrawerMode('field');
       } catch (err) {
         setActionError(handleApiError(err, 'No se pudo cargar el formulario de campo.'));
       }
     },
-    [token, handleApiError],
+    [sessionUserId, handleApiError],
   );
 
   const closeModals = useCallback(() => {
@@ -258,7 +258,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setActionError(null);
       setActionMessage(null);
       try {
-        const res = await createFieldVisit(token, payload);
+        const res = await createFieldVisit(sessionUserId, payload);
         setActiveVisit(res.visita);
         setActionMessage(`Visita ${res.visita.id} programada para ${payload.property_id}.`);
         await refreshAll();
@@ -268,7 +268,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
         setActionBusy(false);
       }
     },
-    [token, refreshAll, handleApiError],
+    [sessionUserId, refreshAll, handleApiError],
   );
 
   const submitUpdateVisit = useCallback(
@@ -287,7 +287,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setActionError(null);
       setActionMessage(null);
       try {
-        const res = await updateFieldVisit(token, visitId, payload);
+        const res = await updateFieldVisit(sessionUserId, visitId, payload);
         setActiveVisit(res.visita);
         setActionMessage(successText);
         await refreshAll();
@@ -297,7 +297,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
         setActionBusy(false);
       }
     },
-    [token, refreshAll, handleApiError],
+    [sessionUserId, refreshAll, handleApiError],
   );
 
   const submitAddObservations = useCallback(
@@ -314,7 +314,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setActionError(null);
       setActionMessage(null);
       try {
-        const res = await addFieldObservations(token, visitId, { observations, reason });
+        const res = await addFieldObservations(sessionUserId, visitId, { observations, reason });
         setActiveVisit(res.visita);
         setActionMessage(
           `Se registraron ${observations.length} observación(es) para revisión técnica posterior.`,
@@ -326,7 +326,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
         setActionBusy(false);
       }
     },
-    [token, refreshAll, handleApiError],
+    [sessionUserId, refreshAll, handleApiError],
   );
 
   const submitFinalizeVisit = useCallback(
@@ -349,7 +349,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
       setActionError(null);
       setActionMessage(null);
       try {
-        const res = await finalizeFieldVisit(token, visitId, payload);
+        const res = await finalizeFieldVisit(sessionUserId, visitId, payload);
         setActiveVisit(res.visita);
         setActionMessage(
           res.visita.status === 'pendiente_revision'
@@ -363,7 +363,7 @@ export function useFieldVisits({ token, enabled, onUnauthorized }: UseFieldVisit
         setActionBusy(false);
       }
     },
-    [token, refreshAll, handleApiError],
+    [sessionUserId, refreshAll, handleApiError],
   );
 
   return {

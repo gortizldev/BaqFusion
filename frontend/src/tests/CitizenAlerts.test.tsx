@@ -10,6 +10,23 @@ import { CitizenSessionProvider } from '@/features/citizen/CitizenSessionContext
 
 const DRILL_LABEL = 'SIMULACRO — BAQ Fusion. No corresponde a una emergencia real.';
 
+function sessionFor(portal: 'government' | 'citizen') {
+  return {
+    user: {
+      id: portal === 'citizen' ? '202' : '101',
+      email: portal === 'citizen' ? 'citizen@baq.test' : 'official@baq.test',
+      portal,
+    },
+    roles: [portal === 'citizen' ? 'citizen' : 'official_manager'],
+    permissions: portal === 'citizen' ? ['territory:read']
+      : ['alerts:read', 'alerts:create', 'alerts:send', 'alerts:manage'],
+  };
+}
+
+function isAuth(path: string) {
+  return path.endsWith('/auth/session') || path.endsWith('/auth/csrf');
+}
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -19,6 +36,8 @@ describe('BAQ Citizen + BAQ Alerts', () => {
   it('muestra indicadores públicos agregados y explicación de privacidad suprimida en /ciudadano', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
+      if (url.endsWith('/auth/session')) return Response.json(sessionFor('government'));
+      if (url.endsWith('/auth/csrf')) return Response.json({ csrf_token: 'csrf-test' });
       if (url.includes('/public/indicadores')) {
         return new Response(
           JSON.stringify({
@@ -50,6 +69,7 @@ describe('BAQ Citizen + BAQ Alerts', () => {
 
     render(
       <ThemeProvider>
+        <AppProvider>
         <MemoryRouter initialEntries={['/ciudadano']}>
           <CitizenSessionProvider>
             <Routes>
@@ -57,12 +77,15 @@ describe('BAQ Citizen + BAQ Alerts', () => {
             </Routes>
           </CitizenSessionProvider>
         </MemoryRouter>
+        </AppProvider>
       </ThemeProvider>,
     );
 
     await screen.findByText(/Cifras suprimidas por privacidad/i);
     expect(
-      fetchMock.mock.calls.every(([url]) => String(url).includes('/api/v1/public/')),
+      fetchMock.mock.calls
+        .filter(([url]) => !isAuth(new URL(String(url), 'http://127.0.0.1:8002').pathname))
+        .every(([url]) => String(url).includes('/api/v1/public/')),
     ).toBe(true);
   });
 
@@ -71,6 +94,8 @@ describe('BAQ Citizen + BAQ Alerts', () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       const method = (init?.method ?? 'GET').toUpperCase();
+      if (url.endsWith('/auth/session')) return Response.json(sessionFor('government'));
+      if (url.endsWith('/auth/csrf')) return Response.json({ csrf_token: 'csrf-test' });
       if (url.endsWith('/alertas') && method === 'GET') {
         return new Response(
           JSON.stringify({
@@ -172,11 +197,6 @@ describe('BAQ Citizen + BAQ Alerts', () => {
       </ThemeProvider>,
     );
 
-    fireEvent.change(screen.getByLabelText('Credencial de funcionario'), {
-      target: { value: 'official-token-alerts-32chars-valid' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-
     await screen.findByRole('heading', {
       name: /centro operativo de simulacros territoriales/i,
     });
@@ -206,6 +226,8 @@ describe('BAQ Citizen + BAQ Alerts', () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       const method = (init?.method ?? 'GET').toUpperCase();
+      if (url.endsWith('/auth/session')) return Response.json(sessionFor('citizen'));
+      if (url.endsWith('/auth/csrf')) return Response.json({ csrf_token: 'csrf-test' });
       if (url.includes('/ciudadano/perfil')) {
         return new Response(
           JSON.stringify({
@@ -331,6 +353,7 @@ describe('BAQ Citizen + BAQ Alerts', () => {
 
     render(
       <ThemeProvider>
+        <AppProvider>
         <MemoryRouter initialEntries={['/ciudadano/alertas']}>
           <CitizenSessionProvider>
             <Routes>
@@ -338,14 +361,8 @@ describe('BAQ Citizen + BAQ Alerts', () => {
             </Routes>
           </CitizenSessionProvider>
         </MemoryRouter>
+        </AppProvider>
       </ThemeProvider>,
-    );
-
-    fireEvent.change(screen.getByLabelText('Credencial de dispositivo ciudadano'), {
-      target: { value: 'citizen-a-token-min-16chars' },
-    });
-    fireEvent.click(
-      screen.getByRole('button', { name: /conectar canal sse de alertas/i }),
     );
 
     await screen.findByText('Simulacro Activo');

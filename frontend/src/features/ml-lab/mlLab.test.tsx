@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '@/app/providers/AppContext';
 import { MlLabPage } from './MlLabPage';
+import { mockServerSession } from '@/tests/serverSessionMock';
 import type { Metric, MlLab, ModelReport } from './types';
 
 const metric = (mae: number): Metric => ({
@@ -141,6 +142,7 @@ function stubReport() {
 }
 
 function renderPage(token = '') {
+  mockServerSession(globalThis.fetch, { authenticated: Boolean(token) });
   return render(
     <AppProvider initialToken={token}>
       <MlLabPage />
@@ -170,19 +172,18 @@ describe('BAQ Intelligence Lab', () => {
   it('exige sesión operativa antes de consultar el informe', () => {
     const fetch = stubReport();
     renderPage();
-    expect(screen.getByText(/Acceso operativo · BAQ Intelligence Lab/)).toBeInTheDocument();
+    expect(screen.getByText(/El módulo requiere acceso operativo de funcionario/i)).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('envía el Bearer y muestra estado operativo deshabilitado', async () => {
+  it('usa la sesión de servidor y muestra estado operativo deshabilitado', async () => {
     const fetch = stubReport();
     renderPage('token');
     expect(await screen.findByText('Panorama del experimento ML-001')).toBeInTheDocument();
     expect(screen.getByText('Deshabilitado')).toBeInTheDocument();
     expect(screen.getByText('Ningún candidato elegible')).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/laboratorio-ml$/), expect.objectContaining({
-      headers: expect.objectContaining({ Authorization: 'Bearer token' }),
-      signal: expect.any(AbortSignal),
+      credentials: 'include', signal: expect.any(AbortSignal),
     }));
     await waitFor(() => expect(screen.getAllByAltText('Histograma').length).toBeGreaterThan(0));
   });
@@ -222,7 +223,6 @@ describe('BAQ Intelligence Lab', () => {
       { status: 401 },
     )));
     renderPage('token-invalido');
-    expect(await screen.findByText(/Acceso operativo · BAQ Intelligence Lab/)).toBeInTheDocument();
-    expect(await screen.findByText(/Credencial inválida/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/sesión expiró|El módulo requiere acceso operativo de funcionario/i)).toBeTruthy());
   });
 });

@@ -19,6 +19,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'LayoutDashboard',
     allowedRoles: ['funcionario', 'publico'],
+    requiredPermission: 'territory:read',
   },
   {
     id: 'risk-map',
@@ -30,6 +31,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'Map',
     allowedRoles: ['funcionario', 'publico'],
+    requiredPermission: 'territory:read',
     roadmapTask: 'UI-002',
     plannedCapabilities: [
       'Visualización interactiva 2D/3D con MapLibre GL JS y capas alternativas sin conexión.',
@@ -49,6 +51,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'Building2',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'properties:read',
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Listado priorizado por localidad, barrio, zona y amenaza.',
@@ -68,6 +71,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'ClipboardList',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'plans:read',
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Plan preventivo estructurado para las 14 zonas territoriales.',
@@ -84,6 +88,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'ClipboardList',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'copilot:use',
   },
   {
     id: 'simulator',
@@ -95,6 +100,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'SlidersHorizontal',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'simulation:execute',
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Selección de intervenciones compatibles con supuestos documentados.',
@@ -112,6 +118,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'Wallet',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'optimization:execute',
     roadmapTask: 'UI-004',
     plannedCapabilities: [
       'Configuración de tope presupuestario y prioridades de cobertura.',
@@ -128,6 +135,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'CloudRain',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'monitoring:read',
   },
   {
     id: 'historical-analysis',
@@ -138,6 +146,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'History',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'history:read',
   },
   {
     id: 'field-visits',
@@ -149,6 +158,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'Footprints',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'field_visits:read',
     roadmapTask: 'FIELD-001',
     plannedCapabilities: [
       'Bandeja priorizada de inspecciones y agenda de visitas sobre SQLite independiente.',
@@ -166,6 +176,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'CloudRain',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'alerts:read',
     roadmapTask: 'ALERT-001',
   },
   {
@@ -178,6 +189,7 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'FlaskConical',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'ml_lab:read',
     roadmapTask: 'ML-001',
     integrationNote:
       'No ejecuta inferencia ni habilita uso operativo; presenta el informe experimental y sus gráficas.',
@@ -191,23 +203,29 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'FileBarChart2',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'reports:read',
     roadmapTask: 'REPORT-001',
+    plannedCapabilities: [
+      'Exportación CSV de priorización (id_inmueble, puntaje, nivel, posicion).',
+      'Generación de resúmenes por zona y metas para toma de decisiones.',
+      'Control de privacidad para evitar salida de datos personales.',
+    ],
   },
   {
     id: 'administration',
     path: '/administracion',
     label: 'Administración',
-    shortDescription:
-      'Configuración de pesos, umbrales, catálogo de intervenciones y control de roles.',
+    shortDescription: 'Gestión de usuarios, roles, sesiones y auditoría de acceso.',
     group: 'gestion',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'ShieldCheck',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'API-001',
+    requiredPermission: 'users:manage',
+    roadmapTask: 'SEC-003',
     plannedCapabilities: [
-      'Visualización y versionado de pesos y umbrales del motor explicable.',
-      'Auditoría de calidad de datos (BAQ Data Confidence) y trazabilidad de supuestos.',
-      'Gestión de sesiones y autorización en servidor (FastAPI).',
+      'Búsqueda de cuentas y visualización de permisos asignados.',
+      'Activación, desactivación, asignación controlada de roles y revocación de sesiones.',
+      'Registro de acciones administrativas con actor, objetivo y fecha.',
     ],
   },
   {
@@ -233,4 +251,9 @@ export function getGroupForModule(module: NavModuleItem): NavGroupMeta | undefin
 
 export function isModuleAllowedForRole(module: NavModuleItem, role: UserRole): boolean {
   return module.allowedRoles.includes(role);
+}
+
+export function isModuleAllowedForSession(module: NavModuleItem, role: UserRole, permissions: ReadonlySet<string>): boolean {
+  return isModuleAllowedForRole(module, role)
+    && (!module.requiredPermission || permissions.has(module.requiredPermission));
 }

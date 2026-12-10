@@ -12,6 +12,14 @@ function makeFetchMock() {
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     const method = (init?.method ?? 'GET').toUpperCase();
+    if (url.endsWith('/auth/session')) {
+      return Response.json({
+        user: { id: '101', email: 'official@baq.test', portal: 'government' },
+        roles: ['official_manager'],
+        permissions: ['field_visits:read', 'field_visits:write', 'field_visits:review'],
+      });
+    }
+    if (url.endsWith('/auth/csrf')) return Response.json({ csrf_token: 'csrf-test' });
 
     if (url.includes('/visitas/indicadores')) {
       return new Response(
@@ -301,14 +309,9 @@ describe('FieldVisitsPage (BAQ Field)', () => {
 
     renderFieldVisits();
 
-    // Gate de credencial
-    const tokenInput = screen.getByLabelText('Credencial de funcionario');
-    fireEvent.change(tokenInput, { target: { value: 'tok-field-visits-valid-credential-32' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Conectar con FastAPI' }));
-
     await screen.findByRole('heading', { name: /gestión de visitas de campo/i });
     expect(screen.getByText(/prioridad de inspección ≠ nivel de riesgo/i)).toBeTruthy();
-    expect(screen.getAllByText('39').length).toBeGreaterThan(0);
+    await waitFor(() => expect(screen.getAllByText('39').length).toBeGreaterThan(0));
     expect(screen.getAllByText('INM-00351').length).toBeGreaterThan(0);
 
     // Filtrar por prioridad urgente

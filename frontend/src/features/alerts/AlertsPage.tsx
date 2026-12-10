@@ -13,10 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
-import {
-  OfficialSessionGate,
-  OfficialSessionStatusBar,
-} from '@/components/auth/OfficialSessionGate';
+import { OfficialSessionStatusBar } from '@/components/auth/OfficialSessionGate';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -85,8 +82,9 @@ function readMonitorProposal(): {
 }
 
 export function AlertsPage() {
-  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
+  const { role, permissions, clearSession } = useAppContext();
   const isFuncionario = role === 'funcionario';
+  const canRead = permissions.has('alerts:read');
   const [authError, setAuthError] = useState('');
 
   const monitorSeed = useMemo(() => readMonitorProposal(), []);
@@ -113,11 +111,11 @@ export function AlertsPage() {
 
   const refreshData = useCallback(
     async (signal?: AbortSignal) => {
-      if (!isFuncionario || !officialToken.trim()) return;
+      if (!isFuncionario || !canRead) return;
       try {
         const [aResp, rResp] = await Promise.all([
-          loadOperationalAlerts(officialToken, signal),
-          loadOperationalRecipients(officialToken, signal),
+          loadOperationalAlerts(signal),
+          loadOperationalRecipients(signal),
         ]);
         if (signal?.aborted) return;
         setAlertsResp(aResp);
@@ -126,14 +124,14 @@ export function AlertsPage() {
 
         const activeId = selectedAlertIdRef.current ?? aResp.items[0]?.id ?? null;
         if (activeId) {
-          const detail = await loadOperationalAlertDetail(officialToken, activeId);
+          const detail = await loadOperationalAlertDetail(activeId);
           if (!signal?.aborted) setSelectedAlertDetail(detail.alerta);
         }
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
-          setAuthError('Sesión operativa inválida o sin permiso alerts:read.');
-          clearOfficialToken();
+        if (err instanceof ApiError && err.status === 401) {
+          setAuthError('La sesión operativa ha expirado.');
+          clearSession();
           return;
         }
         setError(err instanceof Error ? err.message : 'Error consultando BAQ Alerts.');
@@ -141,11 +139,11 @@ export function AlertsPage() {
         setLoading(false);
       }
     },
-    [isFuncionario, officialToken, clearOfficialToken],
+    [isFuncionario, canRead, clearSession],
   );
 
   useEffect(() => {
-    if (!isFuncionario || !officialToken.trim()) return;
+    if (!isFuncionario || !canRead) return;
     setLoading(true);
     const controller = new AbortController();
     void refreshData(controller.signal);
@@ -159,7 +157,7 @@ export function AlertsPage() {
       controller.abort();
       window.clearInterval(interval);
     };
-  }, [isFuncionario, officialToken, refreshData]);
+  }, [isFuncionario, canRead, refreshData]);
 
   if (!isFuncionario) {
     return (
@@ -183,17 +181,14 @@ export function AlertsPage() {
     );
   }
 
-  if (!officialToken.trim()) {
+  if (!canRead) {
     return (
-      <OfficialSessionGate
-        moduleName="BAQ Alerts"
-        description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN) para redactar, previsualizar y emitir simulacros SSE a dispositivos ciudadanos autorizados."
-        error={authError}
-        onConnect={(nextToken) => {
-          setAuthError('');
-          setOfficialToken(nextToken);
-        }}
-      />
+      <Card>
+        <CardContent className="space-y-2 py-6 text-sm">
+          <p role="alert">Tu rol no incluye el permiso alerts:read para operar simulacros.</p>
+          {authError ? <p className="text-xs text-muted-foreground">{authError}</p> : null}
+        </CardContent>
+      </Card>
     );
   }
 
@@ -208,7 +203,7 @@ export function AlertsPage() {
     setSendError(null);
     setSendNotice(null);
     try {
-      const res = await createOperationalAlert(officialToken, {
+      const res = await createOperationalAlert({
         title: title.trim(),
         message: message.trim(),
         level,
@@ -242,7 +237,7 @@ export function AlertsPage() {
       <OfficialSessionStatusBar
         onLogout={() => {
           setAuthError('');
-          clearOfficialToken();
+          clearSession();
         }}
       />
 
@@ -254,7 +249,7 @@ export function AlertsPage() {
               <Radio className="h-3.5 w-3.5" aria-hidden="true" />
               BAQ Alerts · Comunicación SSE en tiempo real
             </span>
-            <Badge variant="pending">{MANDATORY_DRILL_LABEL}</Badge>
+            <Badge variant="pending" className="max-w-full whitespace-normal">{MANDATORY_DRILL_LABEL}</Badge>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Centro operativo de simulacros territoriales
@@ -438,7 +433,7 @@ export function AlertsPage() {
               </span>
               {recipients.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  No hay dispositivos ciudadanos configurados en <code>BAQ_CITIZEN_TOKENS</code>.
+                  Aún no hay suscripciones. Los ciudadanos pueden iniciar sesión en su portal y activar los simulacros desde Perfil.
                 </p>
               ) : (
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -471,16 +466,16 @@ export function AlertsPage() {
                           </div>
                         </label>
 
-                        {!rec.session_revoked ? (
+                        {!rec.session_revoked && permissions.has('alerts:manage') ? (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
                             title="Revocar sesión ciudadana"
                             onClick={() =>
-                              void revokeCitizenDeviceSession(officialToken, rec.citizen_id).then(() =>
-                                refreshData(),
-                              )
+                              void revokeCitizenDeviceSession(rec.citizen_id)
+                                .then(() => refreshData())
+                                .catch(() => setError('No se pudo revocar la sesión ciudadana.'))
                             }
                           >
                             <UserX className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
@@ -497,7 +492,7 @@ export function AlertsPage() {
               <Button
                 type="button"
                 variant="primary"
-                disabled={title.trim().length < 4 || message.trim().length < 10}
+                disabled={!permissions.has('alerts:create') || !permissions.has('alerts:send') || title.trim().length < 4 || message.trim().length < 10}
                 onClick={() => setPreviewOpen(true)}
                 className="gap-1.5"
               >
@@ -510,7 +505,7 @@ export function AlertsPage() {
                   Confirmación previa de envío (no automático)
                 </p>
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
-                  <Badge variant="pending">{MANDATORY_DRILL_LABEL}</Badge>
+                  <Badge variant="pending" className="max-w-full whitespace-normal">{MANDATORY_DRILL_LABEL}</Badge>
                   <p className="text-sm font-bold text-foreground">{title}</p>
                   <p className="text-foreground">{message}</p>
                   <p className="text-muted-foreground">
@@ -562,7 +557,7 @@ export function AlertsPage() {
                     key={item.id}
                     type="button"
                     onClick={() =>
-                      void loadOperationalAlertDetail(officialToken, item.id).then((res) =>
+                      void loadOperationalAlertDetail(item.id).then((res) =>
                         setSelectedAlertDetail(res.alerta),
                       )
                     }

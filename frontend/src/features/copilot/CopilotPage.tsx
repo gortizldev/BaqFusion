@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CircleAlert, Send, Square, Trash2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useAppContext } from '@/app/providers/AppContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { ApiError, getApiBaseUrl } from '@/services/apiClient';
 import { useCopilotSession } from './CopilotSession';
@@ -19,9 +17,7 @@ const suggestions = [
 ];
 
 export function CopilotPage() {
-  const { role, officialToken, setOfficialToken, clearOfficialToken } = useAppContext();
-  const [accessError, setAccessError] = useState('');
-  const [credential, setCredential] = useState('');
+  const { sessionUserId, permissions, clearSession } = useAppContext();
 
   return (
     <div className="mx-auto grid max-w-5xl gap-6">
@@ -31,37 +27,13 @@ export function CopilotPage() {
           Consulta el riesgo territorial, los planes y los escenarios de BAQ Fusion con evidencia de sus motores.
         </p>
       </header>
-      {role !== 'funcionario' ? (
-        <Card>
-          <CardContent>
-            <p>BAQ Copilot requiere acceso de funcionario.</p>
-            <Link to="/consulta-publica" className="mt-2 inline-flex min-h-12 items-center rounded text-primary underline focus-visible:outline-2 focus-visible:outline-ring">
-              Abrir la consulta pública
-            </Link>
-          </CardContent>
-        </Card>
-      ) : officialToken ? (
-        <Conversation key={officialToken} token={officialToken} onUnauthorized={() => {
-          setAccessError('La credencial de funcionario es inválida o dejó de ser válida.');
-          clearOfficialToken();
+      {sessionUserId && permissions.has('copilot:use') ? (
+        <Conversation key={sessionUserId} token={sessionUserId} onUnauthorized={() => {
+          clearSession();
         }} />
       ) : (
         <Card className="max-w-lg">
-          <CardContent>
-            <form className="grid gap-3" onSubmit={(event) => {
-              event.preventDefault();
-              if (!credential.trim()) return;
-              setOfficialToken(credential);
-              setCredential('');
-              setAccessError('');
-            }}>
-              <label htmlFor="copilot-credential" className="font-medium">Credencial de funcionario</label>
-              <Input id="copilot-credential" name="credencial" type="password" autoComplete="off"
-                className="min-h-12" required value={credential} onChange={(event) => setCredential(event.target.value)} />
-              <p role="alert" className={accessError ? 'text-sm text-destructive' : 'sr-only'}>{accessError}</p>
-              <Button type="submit" className="min-h-12 justify-self-start">Validar acceso</Button>
-            </form>
-          </CardContent>
+          <CardContent><p>Inicia sesión con una cuenta que tenga el permiso <code>copilot:use</code>.</p></CardContent>
         </Card>
       )}
     </div>

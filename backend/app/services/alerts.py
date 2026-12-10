@@ -43,33 +43,15 @@ def _enforce_rate_limit(limit_per_min: int) -> None:
     _SEND_TIMESTAMPS.append(now)
 
 
-def sync_configured_recipients(store: AlertsStore, settings: Settings) -> list[dict[str, Any]]:
-    default_localities = (
-        "Riomar",
-        "Riomar",
-        "Suroriente",
-        "Suroccidente",
-        "Metropolitana",
-    )
-    for idx, (cid, _tok) in enumerate(settings.citizen_tokens):
-        store.ensure_citizen_subscription(
-            cid,
-            display_label=f"Dispositivo {cid}",
-            default_locality=default_localities[idx % len(default_localities)],
-        )
-    configured_ids = {cid for cid, _tok in settings.citizen_tokens}
-    subs = store.list_subscriptions()
-    if configured_ids:
-        return [s for s in subs if s["citizen_id"] in configured_ids]
-    return subs
+def list_configured_recipients(store: AlertsStore) -> list[dict[str, Any]]:
+    return store.list_subscriptions()
 
 
 def list_recipients(
     store: AlertsStore,
     broker: AlertBroker,
-    settings: Settings,
 ) -> dict[str, Any]:
-    subs = sync_configured_recipients(store, settings)
+    subs = list_configured_recipients(store)
     counts = broker.active_counts()
     items = [
         {
@@ -112,12 +94,11 @@ def get_operational_alert(store: AlertsStore, alert_id: str) -> dict[str, Any]:
 
 def _resolve_eligible_recipients(
     store: AlertsStore,
-    settings: Settings,
     *,
     locality: str,
     requested_ids: list[str],
 ) -> list[str]:
-    subs = sync_configured_recipients(store, settings)
+    subs = list_configured_recipients(store)
     requested_set = set(requested_ids) if requested_ids else None
     eligible: list[str] = []
     for sub in subs:
@@ -156,7 +137,6 @@ async def create_and_maybe_send_alert(
     _enforce_rate_limit(settings.alerts_rate_limit_per_min)
     recipients = _resolve_eligible_recipients(
         store,
-        settings,
         locality=body.locality,
         requested_ids=body.recipient_ids,
     )
@@ -204,7 +184,6 @@ async def send_existing_alert(
     _enforce_rate_limit(settings.alerts_rate_limit_per_min)
     recipients = _resolve_eligible_recipients(
         store,
-        settings,
         locality=alert["locality"],
         requested_ids=body.recipient_ids,
     )

@@ -6,6 +6,8 @@
 !backend/constraints-docker.txt
 !backend/app/
 !backend/app/**
+!backend/scripts/
+!backend/scripts/create_admin.py
 !intelligence/
 !intelligence/**
 !frontend/
