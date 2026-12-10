@@ -52,8 +52,16 @@ def optimize(snapshot: Snapshot, body: OptimizeRequest, details: bool) -> dict:
         sensitivity = benefit(evaluate_profiles(
             twin, tuple(scenario.metadata["planes"]), milp.ids, context,
         ))
+        portfolio = dict(
+            cartera=scenario.metadata["intervenciones"],
+            cambios=[row for row in projected["mapa_operativo"]["pares"] if row["intervenciones"]],
+            evaluaciones_mejoran=sum(
+                row["reduccion_absoluta"] is not None and row["reduccion_absoluta"] > 0
+                for row in scenario.comparisons
+            ),
+        )
         result["detalle_solver"] = dict(
-            milp=dict(solucion=asdict(milp), indicadores=metrics),
+            milp=dict(solucion=asdict(milp), indicadores=metrics, **portfolio),
             voraz=dict(solucion=asdict(baseline), indicadores=baseline_metrics),
             sensibilidad=sensitivity["resultados_por_perfil"],
             restricciones=scenario.metadata["restricciones"],

@@ -18,6 +18,10 @@ const SimulationPage = lazy(() =>
   import('@/features/simulation/SimulationPage').then((module) => ({ default: module.SimulationPage })),
 );
 
+const OptimizationPage = lazy(() =>
+  import('@/features/optimization/OptimizationPage').then((module) => ({ default: module.OptimizationPage })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -66,6 +70,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Twin…</div>}>
             <SimulationPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/optimizacion',
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Optimizer…</div>}>
+            <OptimizationPage />
           </Suspense>
         ),
       },
