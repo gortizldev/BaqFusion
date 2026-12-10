@@ -29,7 +29,7 @@ Las rutas con página empiezan en 1, con 25 por defecto y máximo 100. El total 
 
 `null` indica que no se publica un valor. Consultar estado asociado para disponibilidad, supresión o evaluación. Conservar ceros y falsos observados. Una capa de amenaza y una evaluación de riesgo usan taxonomías distintas. Para cifras operativas por zona, deduplicar por inmueble, mantener el conjunto declarado como denominador y publicar nulo si la métrica no se ha calculado o el total se desconoce. En una vista multiamenaza que totalice población, deduplicar primero por id de inmueble, incluso si hay varias evaluaciones. Documentar el denominador de cada meta.
 
-Las nueve rutas de consulta y trabajo marcadas `mvp` son el primer contrato. Histórico, optimización y monitoreo se marcan `extension`. La [matriz de decisiones](../docs/DECISIONS.md) conserva la revisión pendiente de publicación, fórmulas y temporalidad.
+Las nueve rutas de consulta y trabajo marcadas `mvp` son el primer contrato. Histórico, optimización y monitoreo se marcan `extension`. La operación de visitas en terreno `FIELD-001` se documenta en [FIELD_VISITS.md](FIELD_VISITS.md). La [matriz de decisiones](../docs/DECISIONS.md) conserva la revisión pendiente de publicación, fórmulas y temporalidad.
 
 ## Validación reproducible
 

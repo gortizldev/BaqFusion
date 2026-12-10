@@ -43,6 +43,12 @@ const CopilotPage = lazy(() =>
   import('@/features/copilot/CopilotPage').then((module) => ({ default: module.CopilotPage })),
 );
 
+const FieldVisitsPage = lazy(() =>
+  import('@/features/field-visits/FieldVisitsPage').then((module) => ({
+    default: module.FieldVisitsPage,
+  })),
+);
+
 const ReportsPage = lazy(() =>
   import('@/features/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })),
 );
@@ -125,6 +131,14 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/laboratorio-ml',
         element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Intelligence Lab…</div>}><MlLabPage /></Suspense>,
+      },
+      {
+        path: '/visitas-campo',
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Field…</div>}>
+            <FieldVisitsPage />
+          </Suspense>
+        ),
       },
       {
         path: '/copilot',

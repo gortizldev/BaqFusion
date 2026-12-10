@@ -26,7 +26,9 @@ El contexto fija lote, fecha de corte, versión de estrategia y configuración. 
 
 ## Datos y evolución
 
-Validar hashes del manifiesto, cardinalidad y claves antes de activar un lote completo. El MVP usa archivos procesados y repositorios locales. SQLite puede incorporarse cuando haga falta persistencia operativa. Desplegar localmente con mapa GeoJSON y alternativa sin teselas externas.
+Validar hashes del manifiesto, cardinalidad y claves antes de activar un lote completo. El MVP usa archivos procesados y repositorios locales. SQLite se utiliza de manera independiente para persistencia operativa en BAQ Field (`BAQ_FIELD_DB_PATH`, por defecto `data/runtime/field_visits.sqlite3`, con tablas `field_visits`, `field_observations` y `field_visit_events`), sin modificar nunca `data/raw/`, los archivos del snapshot oficial ni el puntaje calculado por RISK-001. Desplegar localmente con mapa GeoJSON y alternativa sin teselas externas.
+
+Los endpoints operativos `/api/v1/visitas*` exigen sesión Bearer autenticada y verificación explícita de permisos (`field_visits:read`, `field_visits:write` y `field_visits:review` para aprobación técnica posterior), derivando el `actor_id` exclusivamente en el backend (ver [contrato BAQ Field](../contracts/FIELD_VISITS.md)).
 
 Migrar a PostgreSQL/PostGIS cuando concurrencia, índices espaciales o datos institucionales lo requieran. Para múltiples municipios, incorporar identidad municipal a claves, configuración, catálogos, autorización y CRS métricos. Procesamiento distribuido y teselas vectoriales quedan para volúmenes que los justifiquen. Las CNN futuras se consumen como proveedores de características versionadas.
 

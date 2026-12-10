@@ -459,22 +459,33 @@ export function EntityDetailPanel({
           </p>
         </div>
 
-        {/* Accesos a ficha completa, BAQ Planner y simulador */}
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          <Link to={`/inmuebles/${encodeURIComponent(inmueble.id_inmueble)}`}>
-            <Button variant="secondary" size="sm" className="w-full justify-between text-xs">
-              <span>Ficha completa</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Button>
-          </Link>
+        {/* Accesos a ficha completa, BAQ Planner y BAQ Field */}
+        <div className="space-y-2 pt-1">
+          <div className="grid grid-cols-2 gap-2">
+            <Link to={`/inmuebles/${encodeURIComponent(inmueble.id_inmueble)}`}>
+              <Button variant="secondary" size="sm" className="w-full justify-between text-xs">
+                <span>Ficha completa</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </Link>
+            <Link
+              to={`/planes-prevencion?zona=${encodeURIComponent(inmueble.id_zona_declarada)}&inmueble=${encodeURIComponent(inmueble.id_inmueble)}`}
+            >
+              <Button variant="primary" size="sm" className="w-full justify-between text-xs">
+                <span className="inline-flex items-center gap-1">
+                  <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                  BAQ Planner
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </Link>
+          </div>
           <Link
-            to={`/planes-prevencion?zona=${encodeURIComponent(inmueble.id_zona_declarada)}&inmueble=${encodeURIComponent(inmueble.id_inmueble)}`}
+            to={`/visitas-campo?inmueble=${encodeURIComponent(inmueble.id_inmueble)}&accion=programar`}
+            className="block"
           >
-            <Button variant="primary" size="sm" className="w-full justify-between text-xs">
-              <span className="inline-flex items-center gap-1">
-                <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
-                BAQ Planner
-              </span>
+            <Button variant="outline" size="sm" className="w-full justify-between text-xs">
+              <span>Abrir en BAQ Field (Visitas)</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </Link>

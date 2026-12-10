@@ -206,6 +206,25 @@ export function PreventionPlannerPage() {
         onResetFilters={planner.resetFilters}
       />
 
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs">
+        <span className="text-muted-foreground">
+          ¿Necesitas verificar vigencia física o inspecciones pendientes para este territorio antes
+          de ejecutar medidas?
+        </span>
+        <Link
+          to={
+            planner.filters.id_zona
+              ? `/visitas-campo?zona=${encodeURIComponent(planner.filters.id_zona)}`
+              : planner.selectedDetail?.kind === 'property'
+                ? `/visitas-campo?inmueble=${encodeURIComponent(planner.selectedDetail.id_inmueble)}`
+                : '/visitas-campo'
+          }
+          className="inline-flex h-8 items-center rounded-md border border-border bg-background px-3 font-medium text-foreground hover:bg-secondary"
+        >
+          Consultar inspecciones en BAQ Field
+        </Link>
+      </div>
+
       <ReportLink label="Preparar informe del plan" report={{
         tipo: 'prevencion', snapshot: bootstrap.catalog.snapshot, id_zona: planner.filters.id_zona || undefined,
         amenaza: planner.filters.amenaza !== 'all' ? planner.filters.amenaza : undefined,
