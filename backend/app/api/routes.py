@@ -3,12 +3,13 @@ from threading import BoundedSemaphore
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from ..dependencies import active_snapshot, operational_filters, require_official, territorial_filters
 from ..repositories.snapshot import Snapshot
+from ..schemas.ml_lab import MLReport
 from ..schemas.twin import DynamicResult, DynamicSimulation, LegacyResult, LegacySimulation, OptimizeRequest, StrategyResolution, TwinCatalogResult
-from ..services import optimization, replay, territory, twin
+from ..services import ml_lab, optimization, replay, territory, twin
 from ..services.territory import Filters
 
 operations = APIRouter(prefix="/api/v1", dependencies=[Depends(require_official)])
@@ -161,3 +162,20 @@ def optimize(body: OptimizeRequest, data: Data, incluir_detalle: bool = False):
         raise HTTPException(422, "El plan, presupuesto o versión de optimización son incompatibles.") from None
     finally:
         optimizer_slot.release()
+
+
+@operations.get("/laboratorio-ml", response_model=MLReport)
+def ml_lab_report(request: Request):
+    try:
+        return ml_lab.load(request.app.state.settings)
+    except ml_lab.Unavailable:
+        raise HTTPException(503, "El informe experimental ML-001 no está disponible.") from None
+
+
+@operations.get("/laboratorio-ml/graficas/{plot_id}", response_class=FileResponse)
+def ml_lab_plot(plot_id: str, request: Request):
+    try:
+        path = ml_lab.plot_path(request.app.state.settings, plot_id)
+    except ml_lab.Unavailable:
+        raise HTTPException(404) from None
+    return FileResponse(path, media_type="image/png", headers={"Cache-Control": "private, max-age=300"})

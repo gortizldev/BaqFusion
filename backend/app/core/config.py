@@ -10,6 +10,8 @@ class Settings:
     plan: Path
     token: str = ""
     origins: tuple[str, ...] = ()
+    ml_report: Path = Path("data/reports/ML-001.json")
+    ml_plots: Path = Path("ml/evaluation/ML-001")
 
     @classmethod
     def from_env(cls):
@@ -20,4 +22,6 @@ class Settings:
             environ.get("BAQ_OFFICIAL_TOKEN", ""),
             tuple(origin.strip() for origin in environ.get("BAQ_CORS_ORIGINS", "").split(",")
                   if origin.strip() and origin.strip() != "*"),
+            Path(environ.get("BAQ_ML_REPORT_PATH", "data/reports/ML-001.json")),
+            Path(environ.get("BAQ_ML_PLOTS_PATH", "ml/evaluation/ML-001")),
         )
