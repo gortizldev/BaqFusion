@@ -50,6 +50,13 @@ export function Episodes({ episodes, open, selected, onSelect, onInterval, sourc
         <Button variant="outline" onClick={() => setDraftFor(draftFor === selected.id_alerta ? '' : selected.id_alerta)}>
           {draftFor === selected.id_alerta ? 'Ocultar borrador' : 'Previsualizar borrador'}
         </Button>
+        <Button variant="primary" asChild>
+          <Link
+            to={`/alertas?origen=monitor&zona=${encodeURIComponent(details.umbral.id_zona)}&estacion=${encodeURIComponent(details.evidencia[0]?.id_estacion ?? '')}&fecha=${encodeURIComponent(selected.inicio)}&precipitacion=${encodeURIComponent(String(details.lluvia_mm))}&umbral=${encodeURIComponent(String(details.umbral.valor ?? ''))}`}
+          >
+            Proponer alerta de simulacro
+          </Link>
+        </Button>
       </div>
       {draftFor === selected.id_alerta && <div className="space-y-1 rounded-md bg-muted p-3 text-sm">
         <p className="font-semibold">SIMULACIÓN — DATOS SINTÉTICOS — NO ENVIADO</p>
