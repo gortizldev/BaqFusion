@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ChartColumn, ListChecks } from 'lucide-react';
+import { useInRouterContext, useNavigate } from 'react-router-dom';
+import { useAppContext } from '@/app/providers/AppContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -142,7 +144,30 @@ export function Formulation() {
 
 const riskLevels = ['no_evaluable', 'bajo', 'moderado', 'alto', 'critico'] as const;
 
+function SendPortfolioToTwinButton({
+  disabled,
+  onSend,
+}: {
+  disabled: boolean;
+  onSend: (navigate: (to: string) => void) => void;
+}) {
+  const navigate = useNavigate();
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      disabled={disabled}
+      aria-describedby="optimizer-handoff"
+      onClick={() => onSend(navigate)}
+    >
+      Evaluar cartera en BAQ Twin
+    </Button>
+  );
+}
+
 export function Results({ result, data, stale }: { result: OptimizeResult; data: OptimizerData; stale: boolean }) {
+  const { setTwinHandoff } = useAppContext();
+  const inRouter = useInRouterContext();
   const [selectedId, setSelectedId] = useState('');
   const detail = result.detalle_solver;
   const metrics = detail.milp.indicadores;
@@ -233,10 +258,32 @@ export function Results({ result, data, stale }: { result: OptimizeResult; data:
             </li>;
           })}</ul>
         </details>)}
-        <Button variant="outline" disabled aria-describedby="optimizer-handoff">Evaluar cartera en BAQ Twin</Button>
+        {inRouter ? (
+          <SendPortfolioToTwinButton
+            disabled={stale || !handoff}
+            onSend={(navigate) => {
+              if (!handoff || stale) return;
+              setTwinHandoff(handoff);
+              navigate('/simulador');
+            }}
+          />
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={stale || !handoff}
+            aria-describedby="optimizer-handoff"
+            onClick={() => {
+              if (!handoff || stale) return;
+              setTwinHandoff(handoff);
+            }}
+          >
+            Evaluar cartera en BAQ Twin
+          </Button>
+        )}
         <p id="optimizer-handoff" className="text-xs text-muted-foreground">{stale ? 'Actualiza el resultado antes de transferirlo.' :
-          handoff ? 'Transferencia pendiente de la integración con la sesión y configuración compartidas.' :
-            'La transferencia requiere una cartera de 1 a 32 medidas y la integración con BAQ Twin.'}</p>
+          handoff ? 'Transfiere esta cartera en memoria hacia BAQ Twin para previsualizarla y simular sus efectos.' :
+            'La transferencia requiere una cartera de 1 a 32 medidas.'}</p>
       </CardContent>
     </Card>
     <Sensitivity result={result} />

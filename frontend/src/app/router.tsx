@@ -18,6 +18,10 @@ const SimulationPage = lazy(() =>
   import('@/features/simulation/SimulationPage').then((module) => ({ default: module.SimulationPage })),
 );
 
+const PreventionPlannerPage = lazy(() =>
+  import('@/pages/PreventionPlannerPage').then((module) => ({ default: module.PreventionPlannerPage })),
+);
+
 const OptimizationPage = lazy(() =>
   import('@/features/optimization/OptimizationPage').then((module) => ({ default: module.OptimizationPage })),
 );
@@ -64,6 +68,14 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/consulta-publica',
         element: <PublicLookupPage />,
+      },
+      {
+        path: '/planes-prevencion',
+        element: (
+          <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Planner…</div>}>
+            <PreventionPlannerPage />
+          </Suspense>
+        ),
       },
       {
         path: '/simulador',
