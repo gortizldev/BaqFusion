@@ -26,6 +26,14 @@ const OptimizationPage = lazy(() =>
   import('@/features/optimization/OptimizationPage').then((module) => ({ default: module.OptimizationPage })),
 );
 
+const MonitorPage = lazy(() =>
+  import('@/features/monitoring/MonitorPage').then((module) => ({ default: module.MonitorPage })),
+);
+
+const TimeLensPage = lazy(() =>
+  import('@/features/timelens/TimeLensPage').then((module) => ({ default: module.TimeLensPage })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -92,6 +100,14 @@ export const appRoutes: RouteObject[] = [
             <OptimizationPage />
           </Suspense>
         ),
+      },
+      {
+        path: '/monitoreo',
+        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Monitor…</div>}><MonitorPage /></Suspense>,
+      },
+      {
+        path: '/analisis-historico',
+        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ TimeLens…</div>}><TimeLensPage /></Suspense>,
       },
       ...pendingModuleRoutes,
       {

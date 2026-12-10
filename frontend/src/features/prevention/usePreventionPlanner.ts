@@ -112,11 +112,35 @@ export function usePreventionPlanner({
     return () => window.clearTimeout(timer);
   }, [searchInput]);
 
+  useEffect(() => () => {
+    propAbortRef.current?.abort();
+    previewAbortRef.current?.abort();
+  }, [enabled, token]);
+
   // Carga inicial contra FastAPI
   useEffect(() => {
     if (!enabled || !token) {
       setBootstrap(null);
       setLoading(false);
+      setFilters(DEFAULT_PLANNER_FILTERS);
+      setSearchInput('');
+      setScopedSummary(null);
+      setScopedPropertyIds(null);
+      setRankedTotal(null);
+      setScopedError('');
+      setScopedLoading(false);
+      setSelectedStrategies([]);
+      setSelectedMeasureIds([]);
+      setPerfil('intermedio');
+      setAcceptConditions(false);
+      setPreviewResult(null);
+      setPreviewError('');
+      setPreviewLoading(false);
+      setPreviewStale(false);
+      setSelectedDetail(null);
+      setSelectedPropertyDetail(null);
+      setPropertyDetailLoading(false);
+      setPendingZoneConflict(null);
       return;
     }
 
@@ -247,9 +271,11 @@ export function usePreventionPlanner({
             setSelectedPropertyDetail(detail);
           }
         })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setSelectedPropertyDetail(null);
+        .catch((error: unknown) => {
+          if (controller.signal.aborted) return;
+          setSelectedPropertyDetail(null);
+          if (isAuthRejectionError(error)) {
+            onUnauthorized('La credencial operativa fue rechazada. Vuelve a ingresarla.');
           }
         })
         .finally(() => {
@@ -258,7 +284,7 @@ export function usePreventionPlanner({
           }
         });
     },
-    [token],
+    [token, onUnauthorized],
   );
 
   // Mapa rápido de metadatos de zona (localidad, barrios)

@@ -173,10 +173,25 @@ function ConnectedTwin() {
     return () => controller.abort();
   }, [officialToken, attempt, clearOfficialToken]);
 
+  const handleRejection = useCallback((error: unknown, signal: AbortSignal) => {
+    if (!signal.aborted && isAuthRejectionError(error)) {
+      clearOfficialToken();
+      setError('La credencial operativa fue rechazada o expiró. Vuelve a ingresarla.');
+    }
+    throw error;
+  }, [clearOfficialToken]);
+
   const preview = useCallback((config: Configuration, signal: AbortSignal) => {
     if (!catalog) throw new Error('Catálogo no disponible.');
-    return previewSimulation(catalog, officialToken, config, signal);
-  }, [catalog, officialToken]);
+    return previewSimulation(catalog, officialToken, config, signal)
+      .catch((error: unknown) => handleRejection(error, signal));
+  }, [catalog, officialToken, handleRejection]);
+
+  const simulate: SimulationService = (config, signal) => {
+    if (!catalog) throw new Error('Catálogo no disponible.');
+    return connectedSimulation(catalog, officialToken)(config, signal)
+      .catch((error: unknown) => handleRejection(error, signal));
+  };
 
   const handleLogout = useCallback(() => {
     setCatalog(undefined);
@@ -208,13 +223,13 @@ function ConnectedTwin() {
     };
   }, [catalog, twinHandoff]);
 
-  if (catalog) {
+  if (officialToken && catalog) {
     return (
       <SimulationWorkspace
         key={matchedHandoff && !matchedHandoff.mismatch ? matchedHandoff.key : 'default-twin'}
         catalog={catalog}
         previewScenario={preview}
-        service={connectedSimulation(catalog, officialToken)}
+        service={simulate}
         initialConfig={matchedHandoff && !matchedHandoff.mismatch ? matchedHandoff.initialConfig : undefined}
         handoffNotice={
           matchedHandoff

@@ -135,11 +135,15 @@ def history(data: Data, source: Replay, filters: Operational, desde: date | None
 @operations.get("/monitoreo")
 def monitoring(data: Data, source: Replay, id_estacion: str | None = None,
                id_zona: str | None = None, desde: date | None = None, hasta: date | None = None,
-               pagina: Page = 1, limite: Limit = 25, incluir_replay: bool = False):
+               pagina: Page = 1, limite: Limit = 25, incluir_replay: bool = False,
+               incluir_fotogramas: Annotated[bool, Query(description=(
+                   "Incluye la proyección RAIN-001 del intervalo completo, independiente de la "
+                   "página de observaciones. El lote cubre septiembre de 2026."
+               ))] = False):
     if desde and hasta and desde > hasta:
         raise HTTPException(422)
     try:
-        return replay.monitoring(data, source, id_estacion, id_zona, desde, hasta, pagina, limite, incluir_replay)
+        return replay.monitoring(data, source, id_estacion, id_zona, desde, hasta, pagina, limite, incluir_replay, incluir_fotogramas)
     except LookupError:
         raise HTTPException(404) from None
 

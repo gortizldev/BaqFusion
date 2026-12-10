@@ -76,6 +76,7 @@ interface MapCanvasProps {
   selectedEntity: SelectedMapEntity;
   onSelectEntity: (entity: SelectedMapEntity) => void;
   highlightedZoneId?: string;
+  onSelectStation?: (id: string) => void;
   comparisonBounds?: MapBounds;
   comparisonCamera?: {
     view: MapCamera;
@@ -115,6 +116,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       comparisonCamera,
       comparisonBounds,
       highlightedZoneId,
+      onSelectStation,
     },
     ref,
   ) {
@@ -390,11 +392,16 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           return;
         }
 
+        if (layerId === 'estaciones-circle' && typeof props.id_estacion === 'string') {
+          onSelectStation?.(props.id_estacion);
+          return;
+        }
+
         if (layerId === 'zones-fill' && typeof props.id_zona === 'string') {
           onSelectEntity({ kind: 'zona', id: props.id_zona });
         }
       },
-      [onSelectEntity, role, animDuration],
+      [onSelectEntity, onSelectStation, role, animDuration],
     );
 
     const handleMouseMove = useCallback((event: MapMouseEvent) => {
@@ -434,9 +441,9 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           longitude: event.lngLat.lng,
           latitude: event.lngLat.lat,
           title: `${String(props.nombre_zona ?? '')} (${String(props.id_zona ?? '')})`,
-          subtitle: props.comparison_boundary_only
+          subtitle: props.thematic_label ?? (props.comparison_boundary_only
             ? 'Límite de referencia de la zona'
-            : `${AMENAZA_CONTRACT_META[amenazaKey]?.shortLabel ?? ''} · ${NIVEL_AMENAZA_META[nivelKey]?.label ?? ''}`,
+            : `${AMENAZA_CONTRACT_META[amenazaKey]?.shortLabel ?? ''} · ${NIVEL_AMENAZA_META[nivelKey]?.label ?? ''}`),
         });
         return;
       }
@@ -446,7 +453,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           longitude: event.lngLat.lng,
           latitude: event.lngLat.lat,
           title: String(props.nombre ?? 'Estación de lluvia'),
-          subtitle: `Umbral referencia: ${String(props.umbral_alerta_mm_h ?? '—')} mm/h`,
+          subtitle: props.observation_label ?? `Umbral referencia: ${String(props.umbral_alerta_mm_h ?? '—')} mm/h`,
         });
       }
     }, []);
@@ -459,6 +466,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           propertiesGeoJSON={propertiesGeoJSON}
           cauces={cauces}
           estaciones={estaciones}
+          onSelectStation={onSelectStation}
           layers={layers}
           vizMode={vizMode}
           selectedEntity={selectedEntity}
@@ -483,7 +491,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       id: 'zones-fill',
       type: 'fill',
       paint: {
-        'fill-color':
+        'fill-color': ['coalesce', ['get', 'thematic_color'],
           vizMode === 'amenazas'
             ? [
                 'match',
@@ -504,13 +512,15 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
                 'media',
                 '#0d9488',
                 '#64748b',
-              ],
+              ]],
         'fill-opacity': [
           'case',
           ['boolean', ['get', 'comparison_boundary_only'], false],
           0,
           ['==', ['get', 'id_zona'], selectedZoneId],
-          0.34,
+          ['case', ['has', 'thematic_color'], 0.48, 0.34],
+          ['has', 'thematic_color'],
+          0.28,
           0.14,
         ],
       },
@@ -561,6 +571,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             propertiesGeoJSON={propertiesGeoJSON}
             cauces={cauces}
             estaciones={estaciones}
+            onSelectStation={onSelectStation}
             layers={layers}
             vizMode={vizMode}
             selectedEntity={selectedEntity}
@@ -583,6 +594,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               propertiesGeoJSON={propertiesGeoJSON}
               cauces={cauces}
               estaciones={estaciones}
+              onSelectStation={onSelectStation}
               layers={layers}
               vizMode={vizMode}
               selectedEntity={selectedEntity}
