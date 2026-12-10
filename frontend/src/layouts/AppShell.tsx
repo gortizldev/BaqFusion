@@ -14,6 +14,7 @@ export function AppShell() {
   const location = useLocation();
   const isMapExplorer = location.pathname === '/mapa-riesgos';
   const isObservationPage = ['/monitoreo', '/analisis-historico'].includes(location.pathname);
+  const isCopilotPage = location.pathname === '/copilot';
   const { role, setRole } = useAppContext();
   const [commandOpen, setCommandOpen] = useState(false);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
@@ -59,9 +60,11 @@ export function AppShell() {
           onOpenDiagnostics={() => setDiagnosticsOpen(true)}
         />
 
-        {!isMapExplorer ? <DemoDataBanner message={isObservationPage
-          ? 'Muestra sintética DATA-002 consultada mediante FastAPI. Las fechas corresponden a los registros de origen.'
-          : undefined} /> : null}
+        {!isMapExplorer ? <DemoDataBanner message={isCopilotPage
+          ? 'BAQ Copilot consulta el snapshot sintético DATA-002 mediante FastAPI. Consulta la disponibilidad de QVAC en el módulo.'
+          : isObservationPage
+            ? 'Muestra sintética DATA-002 consultada mediante FastAPI. Las fechas corresponden a los registros de origen.'
+            : undefined} /> : null}
 
         <main
           id="main-content"

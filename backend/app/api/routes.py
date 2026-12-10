@@ -1,5 +1,4 @@
 from datetime import date
-from threading import BoundedSemaphore
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -21,8 +20,6 @@ Page = Annotated[int, Query(ge=1)]
 Limit = Annotated[int, Query(ge=1, le=100)]
 Level = Literal["bajo", "moderado", "alto", "critico"]
 State = Literal["evaluable", "no_evaluable", "pendiente"]
-simulation_slots = BoundedSemaphore(2)
-optimizer_slot = BoundedSemaphore(1)
 
 
 class GeoJSONResponse(JSONResponse):
@@ -105,14 +102,14 @@ def preview_simulation(body: DynamicSimulation, data: Data):
 
 @operations.post("/simular", response_model=DynamicResult | LegacyResult)
 def simulate(body: DynamicSimulation | LegacySimulation, data: Data):
-    if not simulation_slots.acquire(blocking=False):
+    if not twin.simulation_slots.acquire(blocking=False):
         raise HTTPException(429, headers={"Retry-After": "1"})
     try:
         return twin.simulate(data, body)
     except ValueError:
         raise HTTPException(422, "La selección, el ámbito o las precondiciones de las medidas son incompatibles.") from None
     finally:
-        simulation_slots.release()
+        twin.simulation_slots.release()
 
 
 def replay_data(request: Request) -> replay.ReplayData:
@@ -151,7 +148,7 @@ def monitoring(data: Data, source: Replay, id_estacion: str | None = None,
 
 @operations.post("/optimizar")
 def optimize(body: OptimizeRequest, data: Data, incluir_detalle: bool = False):
-    if not optimizer_slot.acquire(blocking=False):
+    if not optimization.optimizer_slot.acquire(blocking=False):
         raise HTTPException(429, headers={"Retry-After": "1"})
     try:
         return optimization.optimize(data, body, incluir_detalle)
@@ -161,7 +158,7 @@ def optimize(body: OptimizeRequest, data: Data, incluir_detalle: bool = False):
     except ValueError:
         raise HTTPException(422, "El plan, presupuesto o versión de optimización son incompatibles.") from None
     finally:
-        optimizer_slot.release()
+        optimization.optimizer_slot.release()
 
 
 @operations.get("/laboratorio-ml", response_model=MLReport)
