@@ -1,3 +1,4 @@
 -r ../intelligence/requirements-operational.txt
 fastapi==0.166.0
 uvicorn==0.56.0
+httpx==0.28.1

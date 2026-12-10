@@ -4,6 +4,8 @@ from contextlib import asynccontextmanager
 from time import perf_counter
 from uuid import uuid4
 
+import httpx
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from .api.routes import operations, public
+from .copilot.api import Runtime as CopilotRuntime, router as copilot_router
 from .core.config import Settings
 from .repositories.snapshot import Snapshot
 from .schemas.twin import Error
@@ -19,7 +22,9 @@ from .services.replay import ReplayData
 log = logging.getLogger("uvicorn.error")
 ERRORS = {
     401: ("no_autenticado", "Se requiere una credencial válida de funcionario."),
+    403: ("no_autorizado", "No tienes permiso para realizar esta consulta."),
     404: ("no_encontrado", "El recurso solicitado no existe."),
+    413: ("solicitud_demasiado_grande", "La solicitud excede el tamaño permitido."),
     422: ("solicitud_invalida", "Revisa los parámetros y la configuración solicitada."),
     429: ("datos_no_disponibles", "Hay simulaciones en curso. Intenta nuevamente."),
     503: ("datos_no_disponibles", "El snapshot territorial no está disponible."),
@@ -43,7 +48,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 app.state.replay = ReplayData.load(config.data, app.state.snapshot)
             except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
                 log.error(json.dumps(dict(evento="replay_rechazado", tipo=type(error).__name__)))
-        yield
+        async with httpx.AsyncClient(verify=True, trust_env=False, follow_redirects=False) as http:
+            app.state.copilot = CopilotRuntime(http)
+            yield
         app.state.replay = None
         app.state.snapshot = None
 
@@ -97,6 +104,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(public)
     app.include_router(operations)
+    app.include_router(copilot_router)
     return app
 
 

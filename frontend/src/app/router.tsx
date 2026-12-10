@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { NAV_MODULES } from '@/app/navigation';
+import { CopilotSessionProvider } from '@/features/copilot/CopilotSession';
 import { AppShell } from '@/layouts/AppShell';
 import { AuthPage } from '@/pages/AuthPage';
 import { LandingPage } from '@/pages/LandingPage';
@@ -38,6 +39,10 @@ const MlLabPage = lazy(() =>
   import('@/features/ml-lab/MlLabPage').then((module) => ({ default: module.MlLabPage })),
 );
 
+const CopilotPage = lazy(() =>
+  import('@/features/copilot/CopilotPage').then((module) => ({ default: module.CopilotPage })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -55,7 +60,7 @@ export const appRoutes: RouteObject[] = [
     element: <AuthPage />,
   },
   {
-    element: <AppShell />,
+    element: <CopilotSessionProvider><AppShell /></CopilotSessionProvider>,
     children: [
       {
         path: '/panorama',
@@ -116,6 +121,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/laboratorio-ml',
         element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Intelligence Lab…</div>}><MlLabPage /></Suspense>,
+      },
+      {
+        path: '/copilot',
+        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Copilot…</div>}><CopilotPage /></Suspense>,
       },
       ...pendingModuleRoutes,
       {
