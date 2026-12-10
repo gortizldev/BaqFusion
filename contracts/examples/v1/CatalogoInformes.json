@@ -1,0 +1,30 @@
+{
+  "snapshot": "DATA-002-v1:89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+  "fecha_corte": "2026-12-09",
+  "aviso": "Datos sintéticos de demostración. Resultados no equivalentes a una evaluación oficial del riesgo.",
+  "informes": [
+    {
+      "tipo": "diagnostico",
+      "titulo": "Diagnóstico territorial",
+      "descripcion": "Panorama del riesgo y prioridades de inspección por territorio.",
+      "contenido": [
+        "Población e inmuebles evaluados",
+        "Distribución del riesgo"
+      ],
+      "exportacion": "ranking"
+    }
+  ],
+  "zonas": [
+    {
+      "id_zona": "ZI-01",
+      "nombre": "Inundación San Isidro - La Esperanza",
+      "localidad": "Localidad Suroriente",
+      "amenazas": [
+        "inundacion"
+      ],
+      "id_plan": null
+    }
+  ],
+  "version_optimizacion": null,
+  "puede_generar": true
+}

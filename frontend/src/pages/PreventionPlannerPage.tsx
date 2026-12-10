@@ -1,3 +1,4 @@
+import { ReportLink } from '@/features/reports/ReportLink';
 import { useCallback, useMemo, useState } from 'react';
 import { AlertTriangle, Lock, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -204,6 +205,11 @@ export function PreventionPlannerPage() {
         onUpdateFilter={planner.updateFilter}
         onResetFilters={planner.resetFilters}
       />
+
+      <ReportLink label="Preparar informe del plan" report={{
+        tipo: 'prevencion', snapshot: bootstrap.catalog.snapshot, id_zona: planner.filters.id_zona || undefined,
+        amenaza: planner.filters.amenaza !== 'all' ? planner.filters.amenaza : undefined,
+      }} />
 
       {/* Confirmación cuando el usuario cambia de zona con selecciones previas en el borrador */}
       {planner.pendingZoneConflict ? (

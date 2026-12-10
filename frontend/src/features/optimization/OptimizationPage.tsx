@@ -4,6 +4,7 @@ import { useAppContext } from '@/app/providers/AppContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { ReportLink } from '@/features/reports/ReportLink';
 import type { OptimizerHandoffPayload } from '@/types/session';
 import { AMENAZA_CONTRACT_META } from '@/utils/contractMeta';
 import { formatCOP, isStale, MAX_BUDGET, objectives, parseBudget, QUICK_BUDGETS, type Objective, type OptimizeRequest, type OptimizeResult } from './model';
@@ -191,6 +192,11 @@ function Workspace({
       <div role="status" aria-live="polite" className={status ? 'rounded-lg border border-border bg-card p-3 text-sm' : 'sr-only'}>{status}</div>
       {error && <p role="alert" className="rounded-lg border border-destructive/50 bg-card p-4 text-sm">{error}</p>}
       {stale && <p role="status" className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 text-sm font-medium">Resultado obsoleto. Ejecuta la configuración actual para actualizar la cartera.</p>}
+      {result && !stale && <ReportLink label="Preparar informe de la cartera" report={{
+        tipo: 'optimizacion', snapshot: data.catalog.snapshot,
+        id_zona: data.plans.find((row) => row.id_plan === result.solicitud.id_plan)?.id_zona,
+        presupuesto_cop: result.solicitud.presupuesto_cop, objetivo: result.solicitud.objetivo,
+      }} />}
       {result ? <Results key={JSON.stringify(result.solicitud)} result={result} data={data} stale={stale} /> : !running && <Card>
         <CardHeader><CardTitle>Resultados de la optimización</CardTitle>
           <CardDescription>Ejecuta la configuración para ver la cartera seleccionada, su cobertura y la comparación con el método voraz.</CardDescription></CardHeader>

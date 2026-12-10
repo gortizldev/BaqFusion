@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { NAV_MODULES } from '@/app/navigation';
 import { CopilotSessionProvider } from '@/features/copilot/CopilotSession';
 import { AppShell } from '@/layouts/AppShell';
@@ -41,6 +41,10 @@ const MlLabPage = lazy(() =>
 
 const CopilotPage = lazy(() =>
   import('@/features/copilot/CopilotPage').then((module) => ({ default: module.CopilotPage })),
+);
+
+const ReportsPage = lazy(() =>
+  import('@/features/reports/ReportsPage').then((module) => ({ default: module.ReportsPage })),
 );
 
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
@@ -126,6 +130,11 @@ export const appRoutes: RouteObject[] = [
         path: '/copilot',
         element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Copilot…</div>}><CopilotPage /></Suspense>,
       },
+      {
+        path: '/informes',
+        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Reports…</div>}><ReportsPage /></Suspense>,
+      },
+      { path: '/reportes', element: <Navigate to="/informes" replace /> },
       ...pendingModuleRoutes,
       {
         path: '*',

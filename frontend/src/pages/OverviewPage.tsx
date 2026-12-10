@@ -16,6 +16,8 @@ import { OperationalActionsGrid } from '@/features/overview/OperationalActionsGr
 import { PriorityZonesTable } from '@/features/overview/PriorityZonesTable';
 import { RiskDistributionPanel } from '@/features/overview/RiskDistributionPanel';
 import { RolePrivacyNotice } from '@/features/overview/RolePrivacyNotice';
+import { ReportLink } from '@/features/reports/ReportLink';
+import { hazardTypeToAmenazaCodigo } from '@/utils/contractMeta';
 import { useDashboardData } from '@/hooks/useDashboardData';
 import { clearDashboardCache } from '@/services/dashboardService';
 
@@ -130,6 +132,11 @@ export function OverviewPage() {
           setUiPreviewState('ready');
         }}
       />
+
+      {role === 'funcionario' && <ReportLink label="Preparar diagnóstico" report={{
+        tipo: 'diagnostico', id_zona: filters.zoneId ?? undefined, localidad: filters.localidad ?? undefined,
+        amenaza: hazardTypeToAmenazaCodigo(filters.hazard) ?? undefined,
+      }} />}
 
       {status === 'loading' ? (
         <LoadingState
