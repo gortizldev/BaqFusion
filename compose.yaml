@@ -1,0 +1,81 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        BAQ_UID: "${BAQ_UID:-1000}"
+        BAQ_GID: "${BAQ_GID:-1000}"
+    environment:
+      BAQ_DATA_PATH: /mnt/snapshot/data
+      BAQ_RISK_PATH: /mnt/snapshot/risk
+      BAQ_PLAN_PATH: /mnt/snapshot/plan
+      BAQ_ML_REPORT_PATH: /mnt/evidence/ML-001.json
+      BAQ_ML_PLOTS_PATH: /mnt/evidence/plots
+      BAQ_FIELD_DB_PATH: /var/lib/baq-fusion/field_visits.sqlite3
+      BAQ_CORS_ORIGINS: "${BAQ_CORS_ORIGINS:-}"
+      BAQ_OFFICIAL_TOKEN: "${BAQ_OFFICIAL_TOKEN:-}"
+      QVAC_ENABLED: "${QVAC_ENABLED:-false}"
+      QVAC_BASE_URL: "${QVAC_BASE_URL:-}"
+      QVAC_API_TOKEN: "${QVAC_API_TOKEN:-}"
+      QVAC_MODEL: "${QVAC_MODEL:-}"
+      QVAC_TIMEOUT_SECONDS: "${QVAC_TIMEOUT_SECONDS:-45}"
+      QVAC_MAX_GENERATION_TOKENS: "${QVAC_MAX_GENERATION_TOKENS:-2048}"
+    volumes:
+      - type: bind
+        source: "${BAQ_DATA_PATH:?Configura BAQ_DATA_PATH con el directorio DATA-002}"
+        target: /mnt/snapshot/data
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BAQ_RISK_PATH:?Configura BAQ_RISK_PATH con el directorio versionado RISK-001}"
+        target: /mnt/snapshot/risk
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BAQ_PLAN_PATH:?Configura BAQ_PLAN_PATH con el directorio versionado PLAN-001}"
+        target: /mnt/snapshot/plan
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BAQ_ML_REPORT_PATH:-./data/reports/ML-001.json}"
+        target: /mnt/evidence/ML-001.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BAQ_ML_PLOTS_PATH:-./ml/evaluation/ML-001}"
+        target: /mnt/evidence/plots
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BAQ_ML_MODELS_DIR:-./ml/models}"
+        target: /mnt/models
+        read_only: true
+        bind:
+          create_host_path: false
+      - runtime:/var/lib/baq-fusion
+    stop_grace_period: 25s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${BAQ_BIND_IP:-127.0.0.1}:${BAQ_HTTP_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/index.html"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  runtime:
