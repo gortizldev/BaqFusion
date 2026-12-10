@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from .api.field_visits import router as field_router
+from .api.reports import router as reports_router
 from .api.routes import operations, public
 from .copilot.api import Runtime as CopilotRuntime, router as copilot_router
 from .core.config import Settings
@@ -60,7 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="BAQ Fusion API", version="1.0.0", lifespan=lifespan,
                   responses={status: {"model": Error} for status in ERRORS})
     app.add_middleware(CORSMiddleware, allow_origins=list(config.origins), allow_methods=["GET", "POST", "PATCH"],
-                       allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID"])
+                       allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID", "Content-Disposition"])
 
     def error_response(request: Request, status: int, detail=None, headers=None):
         code, message = ERRORS.get(status, ("error_interno", "No se pudo completar la solicitud."))
@@ -109,6 +110,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(operations)
     app.include_router(field_router)
     app.include_router(copilot_router)
+    app.include_router(reports_router)
     return app
 
 

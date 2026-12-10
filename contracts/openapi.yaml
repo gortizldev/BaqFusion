@@ -1901,6 +1901,330 @@
         "x-baq-alcance": "mvp",
         "description": "Incluye candidatas individuales y estrategias agrupadas por zona."
       }
+    },
+    "/api/v1/reports/catalogo": {
+      "get": {
+        "tags": [
+          "BAQ Reports"
+        ],
+        "summary": "Catalog",
+        "operationId": "consultarCatalogoInformes",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogoInformes"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requiere sesión de funcionario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Falta permiso para la operación o para los datos solicitados.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso desconocido en el ámbito.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Tamaño de solicitud o archivo excedido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Solicitud incompatible con el snapshot o con el contrato.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Motor ocupado. Reintentar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Snapshot o resultado de Intelligence no disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/generar": {
+      "post": {
+        "tags": [
+          "BAQ Reports"
+        ],
+        "summary": "Generate",
+        "operationId": "generarInformePdf",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudInformePdf"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Archivo generado desde el snapshot activo.",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requiere sesión de funcionario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Falta permiso para la operación o para los datos solicitados.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso desconocido en el ámbito.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Tamaño de solicitud o archivo excedido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Solicitud incompatible con el snapshot o con el contrato.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Motor ocupado. Reintentar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Snapshot o resultado de Intelligence no disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/exportar": {
+      "post": {
+        "tags": [
+          "BAQ Reports"
+        ],
+        "summary": "Export",
+        "operationId": "exportarInformeCsv",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudInformeCsv"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Archivo generado desde el snapshot activo.",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Requiere sesión de funcionario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Falta permiso para la operación o para los datos solicitados.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso desconocido en el ámbito.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Tamaño de solicitud o archivo excedido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Solicitud incompatible con el snapshot o con el contrato.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Motor ocupado. Reintentar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Snapshot o resultado de Intelligence no disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sesionFuncionario": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -6096,6 +6420,584 @@
         ],
         "title": "TwinCatalogResult",
         "type": "object"
+      },
+      "CatalogoInformes": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "title": "Snapshot"
+          },
+          "fecha_corte": {
+            "type": "string",
+            "title": "Fecha Corte"
+          },
+          "aviso": {
+            "type": "string",
+            "title": "Aviso"
+          },
+          "informes": {
+            "items": {
+              "$ref": "#/components/schemas/TipoInforme"
+            },
+            "type": "array",
+            "title": "Informes"
+          },
+          "zonas": {
+            "items": {
+              "$ref": "#/components/schemas/ZonaInforme"
+            },
+            "type": "array",
+            "title": "Zonas"
+          },
+          "version_optimizacion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Optimizacion"
+          },
+          "puede_generar": {
+            "type": "boolean",
+            "title": "Puede Generar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot",
+          "fecha_corte",
+          "aviso",
+          "informes",
+          "zonas",
+          "version_optimizacion",
+          "puede_generar"
+        ],
+        "title": "Catalog"
+      },
+      "TipoInforme": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "diagnostico",
+              "prevencion",
+              "inmueble",
+              "simulacion",
+              "optimizacion",
+              "evidencia"
+            ],
+            "title": "Tipo"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "descripcion": {
+            "type": "string",
+            "title": "Descripcion"
+          },
+          "contenido": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contenido"
+          },
+          "exportacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ranking",
+                  "prevencion",
+                  "simulacion",
+                  "optimizacion"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exportacion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "titulo",
+          "descripcion",
+          "contenido",
+          "exportacion"
+        ],
+        "title": "CatalogEntry"
+      },
+      "ZonaInforme": {
+        "properties": {
+          "id_zona": {
+            "type": "string",
+            "title": "Id Zona"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "localidad": {
+            "type": "string",
+            "title": "Localidad"
+          },
+          "amenazas": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "inundacion",
+                "deslizamiento",
+                "incendio_forestal"
+              ]
+            },
+            "type": "array",
+            "title": "Amenazas"
+          },
+          "id_plan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Plan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_zona",
+          "nombre",
+          "localidad",
+          "amenazas",
+          "id_plan"
+        ],
+        "title": "CatalogZone"
+      },
+      "InformeDiagnostico": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "id_zona": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Zona"
+          },
+          "amenaza": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "inundacion",
+                  "deslizamiento",
+                  "incendio_forestal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amenaza"
+          },
+          "localidad": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Localidad"
+          },
+          "barrio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barrio"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "diagnostico",
+            "title": "Tipo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo"
+        ],
+        "title": "Diagnosis"
+      },
+      "InformePrevencion": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "prevencion",
+            "title": "Tipo"
+          },
+          "id_zona": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Id Zona"
+          },
+          "amenaza": {
+            "type": "string",
+            "enum": [
+              "inundacion",
+              "deslizamiento",
+              "incendio_forestal"
+            ],
+            "title": "Amenaza"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo",
+          "id_zona",
+          "amenaza"
+        ],
+        "title": "Prevention"
+      },
+      "InformeInmueble": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "inmueble",
+            "title": "Tipo"
+          },
+          "id_inmueble": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Id Inmueble"
+          },
+          "amenaza": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "inundacion",
+                  "deslizamiento",
+                  "incendio_forestal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amenaza"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo",
+          "id_inmueble"
+        ],
+        "title": "PropertySheet"
+      },
+      "InformeSimulacion": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "const": "simulacion",
+            "title": "Tipo"
+          },
+          "escenario": {
+            "$ref": "#/components/schemas/DynamicSimulation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo",
+          "escenario"
+        ],
+        "title": "Simulation"
+      },
+      "InformeOptimizacion": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "optimizacion",
+            "title": "Tipo"
+          },
+          "parametros": {
+            "$ref": "#/components/schemas/ReporteParametrosOptimizacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo",
+          "parametros"
+        ],
+        "title": "Optimization"
+      },
+      "ExportacionRanking": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "id_zona": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Zona"
+          },
+          "amenaza": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "inundacion",
+                  "deslizamiento",
+                  "incendio_forestal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amenaza"
+          },
+          "localidad": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Localidad"
+          },
+          "barrio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barrio"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "ranking",
+            "title": "Tipo"
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "bajo",
+                  "moderado",
+                  "alto",
+                  "critico"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nivel"
+          },
+          "estado_evaluacion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "evaluable",
+                  "no_evaluable",
+                  "pendiente"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estado Evaluacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo"
+        ],
+        "title": "Ranking"
+      },
+      "ReporteParametrosOptimizacion": {
+        "properties": {
+          "id_plan": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Id Plan"
+          },
+          "presupuesto_cop": {
+            "type": "integer",
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Presupuesto Cop"
+          },
+          "objetivo": {
+            "type": "string",
+            "enum": [
+              "maximizar_personas_bajan_nivel",
+              "maximizar_inmuebles_bajan_nivel"
+            ],
+            "title": "Objetivo"
+          },
+          "version_configuracion": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Version Configuracion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_plan",
+          "presupuesto_cop",
+          "objetivo",
+          "version_configuracion"
+        ],
+        "title": "OptimizeRequest"
+      },
+      "InformeEvidencia": {
+        "properties": {
+          "snapshot": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Snapshot"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "evidencia",
+            "title": "Tipo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot",
+          "tipo"
+        ],
+        "title": "EvidenceReport"
+      },
+      "SolicitudInformePdf": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InformeDiagnostico"
+          },
+          {
+            "$ref": "#/components/schemas/InformePrevencion"
+          },
+          {
+            "$ref": "#/components/schemas/InformeInmueble"
+          },
+          {
+            "$ref": "#/components/schemas/InformeSimulacion"
+          },
+          {
+            "$ref": "#/components/schemas/InformeOptimizacion"
+          },
+          {
+            "$ref": "#/components/schemas/InformeEvidencia"
+          }
+        ],
+        "title": "Body"
+      },
+      "SolicitudInformeCsv": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ExportacionRanking"
+          },
+          {
+            "$ref": "#/components/schemas/InformePrevencion"
+          },
+          {
+            "$ref": "#/components/schemas/InformeSimulacion"
+          },
+          {
+            "$ref": "#/components/schemas/InformeOptimizacion"
+          }
+        ],
+        "title": "Body"
       }
     },
     "securitySchemes": {

@@ -31,3 +31,9 @@ Validar hashes del manifiesto, cardinalidad y claves antes de activar un lote co
 Los endpoints operativos `/api/v1/visitas*` exigen sesión Bearer autenticada y verificación explícita de permisos (`field_visits:read`, `field_visits:write` y `field_visits:review` para aprobación técnica posterior), derivando el `actor_id` exclusivamente en el backend (ver [contrato BAQ Field](../contracts/FIELD_VISITS.md)).
 
 Migrar a PostgreSQL/PostGIS cuando concurrencia, índices espaciales o datos institucionales lo requieran. Para múltiples municipios, incorporar identidad municipal a claves, configuración, catálogos, autorización y CRS métricos. Procesamiento distribuido y teselas vectoriales quedan para volúmenes que los justifiquen. Las CNN futuras se consumen como proveedores de características versionadas.
+
+## BAQ Reports
+
+`/api/v1/reports` reutiliza el snapshot activado por FastAPI y sus servicios de riesgo, prevención, Twin, optimización y evidencia ML. El adaptador de Reports valida sesión, permisos de origen, ámbito e identidad del snapshot. Los servicios seleccionan campos permitidos, construyen secciones y exportan en memoria. ReportLab dibuja tablas y gráficos vectoriales en PDF A4. El cliente consume adjuntos autorizados y transfiere parámetros de navegación entre módulos. Los cálculos de riesgo y los escenarios siguen a cargo de Intelligence.
+
+`backend/app/services/reports/access.py` concentra el punto de integración con SEC-002. La credencial operativa de desarrollo conserva su alcance global actual. La política de Reports distingue la capacidad de generar, los permisos de origen y el ámbito territorial. El despliegue institucional requiere conectar el adaptador a los permisos y zonas de la sesión comprobada en servidor. [Documentación de Reports](REPORTS.md)

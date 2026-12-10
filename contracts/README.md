@@ -41,3 +41,9 @@ uv run --no-project --python 3.12.16 --with-requirements intelligence/data_proce
 ```
 
 La prueba de compatibilidad necesita el lote preparado por DATA-002. Consulta la [preparación local](../intelligence/data_processing/README.md). La suite de contratos no modifica el lote. Las pruebas de autorización en servidor y supresión con datos integrados corresponden a las tareas de implementación.
+
+## REPORT-001
+
+Las rutas de Reports se incorporan a OpenAPI y al catálogo v1. Sus cuerpos tipados son `SolicitudInformePdf` y `SolicitudInformeCsv`. Se usa `tipo` como discriminante. Cada solicitud lleva el identificador del snapshot devuelto por `GET /api/v1/reports/catalogo`. Para `simulacion` se transmite en `escenario.snapshot` con el cuerpo `DynamicSimulation`. Optimización envía `parametros` con las entradas estrictas de Optimizer y fija el snapshot con el campo superior.
+
+Los adjuntos son binarios y verificados por las pruebas de backend. Los ejemplos JSON del contrato describen el catálogo y las entradas. Los permisos y formatos están descritos en [BAQ Reports](../docs/REPORTS.md). La incorporación del contrato queda para revisión conjunta con Intelligence y Security.

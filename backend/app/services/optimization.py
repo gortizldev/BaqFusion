@@ -2,6 +2,7 @@ from threading import BoundedSemaphore
 from dataclasses import asdict
 from uuid import uuid4
 
+from intelligence.digital_twin.indicators import compare
 from intelligence.digital_twin.models import ScenarioContext
 from intelligence.digital_twin.sensitivity import benefit, evaluate_profiles
 from intelligence.optimizer import VERSION
@@ -21,7 +22,13 @@ class SolverUnavailable(Exception):
     pass
 
 
-def optimize(snapshot: Snapshot, body: OptimizeRequest, details: bool) -> dict:
+def evaluate_zone(scenario, snapshot: Snapshot, zone: str) -> dict:
+    rows = [row for row in scenario.comparisons if row["id_zona"] == zone]
+    remaining = {row["id_inmueble_origen"]: row["personas_restantes"] for row in scenario.movements}
+    return compare(rows, snapshot.provider.people, remaining)
+
+
+def optimize(snapshot: Snapshot, body: OptimizeRequest, details: bool, *, zone_comparison: bool = False) -> dict:
     twin = snapshot.twin
     plan = twin.verified_plan["plans"].get(body.id_plan)
     if plan is None or body.version_configuracion != VERSION:
@@ -51,7 +58,7 @@ def optimize(snapshot: Snapshot, body: OptimizeRequest, details: bool) -> dict:
     ])
     if details:
         baseline = greedy(prepared.problem)
-        baseline_metrics, _ = engine.evaluate(baseline, request, prepared, context.perfil)
+        baseline_metrics, baseline_scenario = engine.evaluate(baseline, request, prepared, context.perfil)
         sensitivity = benefit(evaluate_profiles(
             twin, tuple(scenario.metadata["planes"]), milp.ids, context,
         ))
@@ -70,4 +77,9 @@ def optimize(snapshot: Snapshot, body: OptimizeRequest, details: bool) -> dict:
             restricciones=scenario.metadata["restricciones"],
             limite_solver_segundos=SOLVER_LIMIT_SECONDS,
         )
+        if zone_comparison:
+            result["comparacion_zonal"] = {
+                "milp": evaluate_zone(scenario, snapshot, plan["id_zona"]),
+                "voraz": evaluate_zone(baseline_scenario, snapshot, plan["id_zona"]),
+            }
     return result
