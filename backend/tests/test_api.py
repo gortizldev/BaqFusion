@@ -89,6 +89,39 @@ class SnapshotTests(unittest.TestCase):
         unknown = self.get("/riesgos", params={"estado_evaluacion": "no_evaluable"})["items"]
         self.assertTrue(unknown and all(row["evaluacion"]["puntaje"] is None for row in unknown))
 
+    def test_monitor_frames_and_history_reference(self):
+        path = PREFIX + "/monitoreo"
+        unauthorized = self.client.get(path, params={"incluir_fotogramas": True})
+        self.assertEqual(unauthorized.status_code, 401)
+        payload = self.get("/monitoreo", params={"incluir_fotogramas": True, "limite": 1})
+        self.assertEqual(len(payload["items"]), 1)
+        replay = payload["fotogramas"]
+        observations = [row for frame in replay["items"] for row in frame["observaciones"]]
+        self.assertEqual(len(replay["items"]), 720)
+        self.assertEqual(len(replay["estaciones"]), 4)
+        self.assertEqual(len(replay["zonas_cubiertas"]), 14)
+        self.assertIsNone(replay["zona_horaria"])
+        self.assertEqual(len(observations), 2880)
+        self.assertEqual(sum(row["lluvia_mm"] == 0 for row in observations), 2663)
+        self.assertEqual(replay["indicadores"]["umbrales_originales"], 12)
+        self.assertEqual(sum(replay["indicadores"]["horas_condicion_por_zona"].values()), 24)
+        self.assertEqual(len(replay["episodios"]), 23)
+        self.assertEqual(replay["indicadores"]["alertas_finalizadas"], 23)
+        hours = {frame["referencia"]: frame for frame in replay["items"]}
+        for episode in replay["episodios"]:
+            self.assertIn(episode["id_alerta"], hours[episode["inicio"]]["episodios_abiertos"])
+            self.assertNotIn(episode["id_alerta"], hours[episode["fin"]]["episodios_abiertos"])
+            self.assertGreaterEqual(episode["apertura"]["lluvia_mm"], episode["apertura"]["umbral"]["valor"])
+        self.assertTrue(any(row["calidad"] == "incompleta" and row["lluvia_mm"] is None
+                            for row in replay["items"][0]["acumulaciones"]))
+        historical = [event for page in (1, 2) for event in
+                      self.get("/historico", params={"pagina": page, "limite": 100})["items"]]
+        self.assertEqual(len(historical), 139)
+        self.assertEqual((historical[0]["fecha"], historical[-1]["fecha"]), ("2015-05-03", "2026-09-30"))
+        self.assertEqual({threat: sum(event["tipo_amenaza"] == threat for event in historical)
+                          for threat in ("inundacion", "deslizamiento", "incendio_forestal")},
+                         {"inundacion": 67, "deslizamiento": 54, "incendio_forestal": 18})
+
     def test_history_monitor_and_optimizer(self):
         history = self.get("/historico", params={"hasta": "2024-01-01", "limite": 5})
         validate_dto("Historico", history)

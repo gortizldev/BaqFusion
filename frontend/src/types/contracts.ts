@@ -148,6 +148,8 @@ export interface ZonaPublicaProperties {
   localidad: string;
   elemento: 'zona';
   nivel_amenaza: NivelAmenaza;
+  thematic_color?: string;
+  thematic_label?: string;
 }
 
 export interface ZonaOperativaProperties extends ZonaPublicaProperties {
@@ -176,16 +178,17 @@ export type ZonasOperativasGeoJSON = GeoJsonFeatureCollection<GeoJsonPolygon, Zo
 export interface CauceFeatureProperties {
   id_cauce: string;
   nombre: string;
-  tipo: 'arroyo' | 'cano';
+  tipo?: 'arroyo' | 'cano';
   id_zona_asociada: string;
 }
 
 export interface EstacionLluviaFeatureProperties {
   id_estacion: string;
   nombre: string;
-  localidad: string;
-  umbral_alerta_mm_h: number;
-  estado_serie: string;
+  localidad?: string;
+  umbral_alerta_mm_h?: number;
+  estado_serie?: string;
+  observation_label?: string;
 }
 
 export interface InmueblesPorEstadoDTO {

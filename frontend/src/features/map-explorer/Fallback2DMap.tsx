@@ -31,6 +31,7 @@ interface Fallback2DMapProps {
   vizMode: MapVisualizationMode;
   selectedEntity: SelectedMapEntity;
   highlightedZoneId?: string;
+  onSelectStation?: (id: string) => void;
   comparisonBounds?: [[number, number], [number, number]];
   onSelectEntity: (entity: SelectedMapEntity) => void;
   fallbackReason?: string | null;
@@ -73,6 +74,7 @@ export function Fallback2DMap({
   vizMode,
   selectedEntity,
   highlightedZoneId,
+  onSelectStation,
   comparisonBounds,
   onSelectEntity,
   fallbackReason,
@@ -182,19 +184,19 @@ export function Fallback2DMap({
                   <polygon
                     points={polygonToSvgPoints(zone.geometry.coordinates)}
                     fill={
-                      vizMode === 'amenazas'
+                      p.thematic_color ?? (vizMode === 'amenazas'
                         ? AMENAZA_CONTRACT_META[p.tipo_amenaza].colorHex
-                        : threatMeta.fillHex
+                        : threatMeta.fillHex)
                     }
-                    fillOpacity={boundaryOnly ? 0 : isSelected ? 0.36 : 0.18}
-                    stroke={isSelected ? '#0f4c5c' : threatMeta.strokeHex}
+                    fillOpacity={boundaryOnly ? 0 : p.thematic_color ? (isSelected ? 0.48 : 0.28) : (isSelected ? 0.36 : 0.18)}
+                    stroke={isSelected ? '#0f4c5c' : p.thematic_color ?? threatMeta.strokeHex}
                     strokeWidth={isSelected ? 3 : 1.5}
                     strokeDasharray={p.nivel_amenaza === 'alta' ? undefined : '5 3'}
                     className="cursor-pointer transition-opacity hover:opacity-90"
                     onClick={() => onSelectEntity({ kind: 'zona', id: p.id_zona })}
                     onMouseEnter={() =>
                       setHoveredLabel(
-                        boundaryOnly ? p.nombre_zona : `${p.nombre_zona} · ${AMENAZA_CONTRACT_META[p.tipo_amenaza].shortLabel} (${threatMeta.label})`,
+                        p.thematic_label ? p.nombre_zona + ' · ' + p.thematic_label : boundaryOnly ? p.nombre_zona : `${p.nombre_zona} · ${AMENAZA_CONTRACT_META[p.tipo_amenaza].shortLabel} (${threatMeta.label})`,
                       )
                     }
                     onMouseLeave={() => setHoveredLabel(null)}
@@ -274,7 +276,19 @@ export function Fallback2DMap({
                         fill="#0f4c5c"
                         stroke="#ffffff"
                         strokeWidth={1.5}
-                      />
+                        role={onSelectStation ? 'button' : undefined}
+                        tabIndex={onSelectStation ? 0 : undefined}
+                        aria-label={est.properties.nombre}
+                        onClick={() => onSelectStation?.(est.properties.id_estacion)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            onSelectStation?.(est.properties.id_estacion);
+                          }
+                        }}
+                      >
+                        <title>{est.properties.observation_label ?? est.properties.nombre}</title>
+                      </rect>
                       <text
                         x={x}
                         y={y - 10}

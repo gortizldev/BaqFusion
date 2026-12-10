@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 
 from intelligence.rainfall_monitor import stations
+from intelligence.rainfall_monitor.indicators import summarize
 from intelligence.rainfall_monitor.projection import monitoring_dto, serial
-from intelligence.rainfall_monitor.replay import Replay, Selection
+from intelligence.rainfall_monitor.replay import Frame, Replay, Selection
+from intelligence.rainfall_monitor.timeseries import HOUR
 
 from ..repositories.snapshot import Snapshot
 from .territory import Filters, page
@@ -51,7 +53,7 @@ def history(snapshot: Snapshot, replay: ReplayData, filters: Filters, start: dat
 
 
 def monitoring(snapshot: Snapshot, replay: ReplayData, station: str | None, zone: str | None,
-               start: date | None, end: date | None, number: int, limit: int, details: bool) -> dict:
+               start: date | None, end: date | None, number: int, limit: int, details: bool, include_frames: bool = False) -> dict:
     weather = replay.weather
     if station and station not in weather.stations or zone and zone not in weather.zones:
         raise LookupError
@@ -61,11 +63,11 @@ def monitoring(snapshot: Snapshot, replay: ReplayData, station: str | None, zone
     frames = tuple(weather.interval(start_time, end_time, selection)) if start_time <= end_time else ()
     result = monitoring_dto((obs for frame in frames for obs in frame.observaciones),
                             snapshot.provider.cutoff, number, limit)
-    result["meta"] = snapshot.meta
-    result["meta"]["fuentes"].append(dict(
+    meta = snapshot.meta
+    result["meta"] = dict(meta, fuentes=[*meta["fuentes"], dict(
         conjunto="RAIN-001 · reproducción histórica de septiembre de 2026",
         version="1.0.0", fecha_corte=snapshot.provider.cutoff.isoformat(),
-    ))
+    )])
     if details:
         references = {datetime.fromisoformat(row["fecha_hora"]) for row in result["items"]}
         stations = {row["id_estacion"] for row in result["items"]}
@@ -82,4 +84,45 @@ def monitoring(snapshot: Snapshot, replay: ReplayData, station: str | None, zone
             episodios=[serial(episode) for episode in weather.history(end_time, selection)
                        if episode.fin is None or episode.fin >= start_time] if frames else [],
         )
+    if include_frames:
+        result["fotogramas"] = replay_frames(weather, frames, selection, start_time, end_time)
     return result
+
+
+def replay_frames(weather: Replay, frames: tuple[Frame, ...], selection: Selection,
+                  start: datetime, end: datetime) -> dict:
+    episodes = tuple(episode for episode in weather.history(end, selection)
+                     if episode.fin is None or episode.fin >= start) if frames else ()
+    return {
+        "inicio": serial(weather.hours[0]),
+        "fin": serial(weather.hours[-1]),
+        "zona_horaria": None,
+        "ventanas_horas": list(weather.windows),
+        "estaciones": serial(tuple(weather.stations.values())),
+        "zonas_cubiertas": serial(weather.coverage),
+        "umbrales": serial(tuple(weather.zones.values())),
+        "indicadores": summarize(weather, frames, episodes, end),
+        "episodios": [
+            dict(serial(episode),
+                 apertura=serial(next(
+                     movement.evaluacion for movement in weather.at(episode.inicio).movimientos
+                     if movement.id_alerta == episode.id_alerta
+                 )),
+                 horas_transcurridas=((episode.fin or end) - episode.inicio) / HOUR)
+            for episode in episodes
+        ],
+        "items": [
+            dict(referencia=serial(frame.referencia),
+                 observaciones=[dict(id_estacion=row.id_estacion, lluvia_mm=row.lluvia_mm,
+                                    calidad=row.calidad) for row in frame.observaciones],
+                 acumulaciones=[dict(id_estacion=row.id_estacion, ventana_horas=row.ventana_horas,
+                                     lluvia_mm=row.lluvia_mm, calidad=row.calidad,
+                                     disponibles=row.disponibles, esperados=row.esperados)
+                                for row in frame.acumulaciones],
+                 zonas=[dict(id_zona=row.umbral.id_zona, estado=row.estado,
+                             lluvia_mm=row.lluvia_mm, explicacion=row.explicacion)
+                        for row in frame.evaluaciones],
+                 episodios_abiertos={row.id_alerta: row.estado for row in frame.condiciones_abiertas})
+            for frame in frames
+        ],
+    }
