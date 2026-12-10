@@ -1,12 +1,12 @@
 # FastAPI, sesiones y BAQ Fusion
 
-Arranque local desde la raíz. Reutiliza el snapshot sintético de la integración:
+Arranque local desde la raíz del repositorio usando un snapshot sintético preparado previamente (`bash backend/prepare_snapshot.sh /ruta/nueva`):
 
 ```bash
 uv venv --python 3.12.16
 uv pip install -r backend/requirements.txt
 set -a
-source /tmp/baq-territorial-local/snapshot.env
+source "$HOME/.local/share/baq-fusion/snapshot-v1/snapshot.env"
 set +a
 export BAQ_DATABASE_URL=sqlite:///./baq_identity.db
 export BAQ_COOKIE_SECURE=false
@@ -19,7 +19,7 @@ export BAQ_LEGACY_TOKEN_DEV=false
 
 ## Crear el administrador inicial
 
-Ejecuta desde la raíz. El CLI solicita correo y contraseña de forma interactiva; no crea credenciales predeterminadas.
+Ejecuta desde la raíz. El CLI solicita correo y contraseña (mínimo 12 caracteres) de forma interactiva; no crea credenciales predeterminadas.
 
 ```bash
 export BAQ_DATABASE_URL=sqlite:///./baq_identity.db
@@ -38,24 +38,37 @@ npm --prefix frontend run dev
 
 Abre `http://127.0.0.1:5175` e inicia sesión en `/acceso`. La aplicación usa una cookie de sesión `HttpOnly`; no pegues tokens en la interfaz. El bearer heredado está desactivado por defecto y no participa en el flujo normal. Swagger está en `http://127.0.0.1:8002/docs`.
 
+## Persistencia SQLite operativa
+
+Las operaciones con escritura usan tres bases SQLite independientes del snapshot oficial (`data/raw/` nunca se altera):
+
+- **Identidad y auditoría (`BAQ_DATABASE_URL`):** por defecto `sqlite:///./baq_identity.db` en desarrollo local (o `/var/lib/baq-fusion/identity.sqlite3` en Docker Compose).
+- **BAQ Field (`BAQ_FIELD_DB_PATH`):** por defecto `data/runtime/field_visits.sqlite3` (`field_visits`, `field_observations`, `field_visit_events`).
+- **BAQ Alerts / Citizen (`BAQ_ALERTS_DB_PATH`):** por defecto `data/runtime/alerts.sqlite3` (`alerts`, `alert_subscriptions`, `alert_deliveries`, `alert_events`).
+
 ## Roles y permisos
 
-- `citizen`: consulta territorial agregada y perfil propio; no accede a inmuebles ni herramientas operativas.
-- `official_viewer`: territorio, propiedades, riesgos, planes, monitoreo, histórico e informes de lectura.
-- `official_analyst`: añade simulación, optimización, BAQ Copilot, Intelligence Lab y generación de informes.
-- `official_manager`, `official_operator` y `admin`: actualmente reciben todo el catálogo de permisos.
-- `/administracion` requiere `users:manage`; auditoría requiere `audit:read`.
+- `citizen`: consulta territorial agregada y portal ciudadano (`/ciudadano/*`); no accede a inmuebles ni herramientas operativas.
+- `official_viewer`: territorio, propiedades, riesgos, planes, monitoreo, histórico, alertas e informes de lectura.
+- `official_analyst`: añade simulación (`BAQ Twin`), optimización (`BAQ Optimizer`), `BAQ Copilot` (QVAC), lectura de `BAQ Intelligence Lab`, lectura de visitas de campo y generación de informes.
+- `official_manager`, `official_operator` y `admin`: catálogo completo de 22 permisos, incluyendo escritura/revisión en visitas de campo (`field_visits:write`, `field_visits:review`), gestión de alertas (`alerts:*`) y administración de cuentas (`users:manage`, `roles:manage`, `audit:read`).
 
-El registro público crea únicamente ciudadanos. Las cuentas de funcionario se asignan desde BAQ Access Control, con permisos validados de nuevo en backend.
+El registro público crea únicamente ciudadanos. Las cuentas de funcionario se asignan desde BAQ Access Control (`/administracion`), con permisos validados de nuevo en backend. Toda mutación autenticada con cookie requiere cabecera `X-CSRF-Token`.
 
-| Prefijo | Operaciones |
-| --- | --- |
-| `/` | GET `health`, `ready`, `docs`, `openapi.json` |
-| `/api/v1` | GET `indicadores`, `zonas`, `inmuebles`, `inmuebles/{id}`, `riesgos`, `plan`, `simular/catalogo`. GET `historico`, `monitoreo`. POST `simular`, `optimizar`. |
-| `/api/v1/reports` | GET `catalogo` y POST `generar` (PDF), `exportar` (CSV). Consulta [BAQ Reports](../docs/REPORTS.md). |
-| `/api/v1/public` | GET `indicadores`, `zonas`. |
+| Prefijo | Operaciones principales | Referencia |
+| --- | --- | --- |
+| `/` | `GET` `health`, `ready`, `docs`, `openapi.json` | [Referencia de API](../docs/API_REFERENCE.md) |
+| `/api/v1/auth` | `POST` `login`, `register`, `logout`; `GET` `session`, `csrf` | [Identidad y sesiones](../contracts/security/identity.md) |
+| `/api/v1/admin` | `GET` `users`, `audit`; `PATCH` `active`, `roles`; `POST` `revoke-sessions` | [Referencia de API](../docs/API_REFERENCE.md) |
+| `/api/v1` | `indicadores`, `zonas`, `inmuebles`, `inmuebles/{id}`, `riesgos`, `plan`, `simular/catalogo`, `simular/previsualizar`, `simular`, `historico`, `monitoreo`, `optimizar`, `laboratorio-ml`, `laboratorio-ml/graficas/{plot_id}` | [OpenAPI 3.1](../contracts/openapi.yaml) |
+| `/api/v1/copilot` | `GET` `status`; `POST` `chat` (tool calling QVAC) | [Guía de Copilot](COPILOT.md) |
+| `/api/v1/visitas` | `indicadores`, `pendientes`, listado, detalle, crear, editar, `observaciones`, `finalizar` | [Contrato BAQ Field](../contracts/FIELD_VISITS.md) |
+| `/api/v1/alertas` | listado, `destinatarios`, detalle, crear, `enviar`, `sesiones/{citizen_id}/revocar` | [Contrato Alertas](../contracts/CITIZEN_ALERTS.md) |
+| `/api/v1/ciudadano` | `perfil`, `preferencias`, `alertas`, `alertas/stream` (SSE), `recibir`, `leer` | [BAQ Citizen & Alerts](../docs/CITIZEN_ALERTS.md) |
+| `/api/v1/reports` | `GET` `catalogo`; `POST` `generar` (PDF), `exportar` (CSV) | [BAQ Reports](../docs/REPORTS.md) |
+| `/api/v1/public` | `GET` `indicadores`, `zonas` (agregados públicos suprimidos) | [Privacidad](../docs/PRIVACY.md) |
 
-Se suprimen todos los conteos públicos por zona mientras se acuerdan umbrales y supresión complementaria. Se publican solo polígonos, atributos permitidos y metadatos sin linaje interno. El frontend de consulta pública y los módulos territoriales previos aún tienen fixtures sintéticos. El bundle de demostración conserva esos artefactos y el replay de Twin. Los datos operativos futuros deben mantenerse fuera de los recursos estáticos y el bundle de producción.
+Se suprimen todos los conteos públicos por zona mientras se acuerdan umbrales y supresión complementaria. Se publican solo polígonos, atributos permitidos y metadatos sin linaje interno.
 
 ## Extensiones de ARCH-001
 
@@ -82,19 +95,19 @@ BAQ Planner puede seguir enviando `ids_intervencion` con el cuerpo ARCH-001 o co
 ## Pruebas
 
 ```bash
-uv pip install -r intelligence/requirements-qa.txt
-set -a; source /tmp/baq-territorial-local/snapshot.env; set +a
+uv pip install -r backend/requirements.txt -r backend/tests/requirements-reports.txt -r contracts/requirements-test.txt -r intelligence/requirements-qa.txt
+set -a; source "$HOME/.local/share/baq-fusion/snapshot-v1/snapshot.env"; set +a
 .venv/bin/python -m unittest discover -s backend/tests
-python -m unittest discover -s intelligence/tests
-python -m unittest discover -s tests/integration
+.venv/bin/python -m unittest discover -s intelligence/tests
+.venv/bin/python -m unittest discover -s tests/integration
 npm --prefix frontend test
 npm --prefix frontend run typecheck
 npm --prefix frontend run build
-npm --prefix frontend run test:e2e
+BAQ_SNAPSHOT_ENV="$HOME/.local/share/baq-fusion/snapshot-v1/snapshot.env" npm --prefix frontend run test:e2e
 ```
 
 Para reproducir la comprobación de navegador, selecciona ZI-01 con Inundaciones y Control de inundación. Luego selecciona ZD-02 con Deslizamientos y Estabilidad de ladera. Ejecuta con Intermedio y Optimista y verifica el POST, la sección de indicadores y el mapa simulado. Las dos medidas por zona están fuera de las 18 variantes del replay. Detén FastAPI e intenta ejecutar de nuevo para verificar la alerta de desconexión.
 
 ## Pendientes de despliegue institucional
 
-MFA, migraciones Alembic, invitaciones de funcionarios y almacenamiento institucional quedan pendientes. Los permisos `field_visits:*` y `reports:*` ya tienen nombres y roles definidos, pero sus módulos de negocio aún están en desarrollo. El bearer de transición solo puede activarse explícitamente en un entorno de desarrollo loopback; no lo habilites en producción.
+MFA, migraciones formales con Alembic, invitaciones de funcionarios, terminación TLS con `BAQ_COOKIE_SECURE=true` y evolución hacia PostgreSQL/PostGIS quedan pendientes para entorno institucional productivo. El bearer de transición solo puede activarse explícitamente en un entorno de desarrollo loopback; no lo habilites en producción.
