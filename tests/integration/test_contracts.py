@@ -3,6 +3,7 @@
 from copy import deepcopy
 from datetime import datetime
 import json
+from os import environ
 from pathlib import Path
 import unittest
 
@@ -13,7 +14,7 @@ from openapi_spec_validator import OpenAPIV31SpecValidator, validate
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS = ROOT / "contracts"
 EXAMPLES = CONTRACTS / "examples/v1"
-PROCESSED = ROOT / "data/processed"
+PROCESSED = Path(environ.get("BAQ_DATA_PATH", ROOT / "data/processed"))
 
 
 def read(path):
@@ -67,8 +68,15 @@ class ContractTests(unittest.TestCase):
                 if "requestBody" in operation:
                     content_objects.append(operation["requestBody"]["content"])
                 for content in content_objects:
-                    for media in content.values():
-                        expected.add(media["schema"]["$ref"].split("/")[-1])
+                    for media_type, media in content.items():
+                        if media_type in {"application/pdf", "text/csv"}:
+                            self.assertEqual(media["schema"], {"type": "string", "format": "binary"})
+                            continue
+                        schema = media["schema"]
+                        for alternative in schema.get("anyOf", [schema]):
+                            expected.add(alternative["$ref"].split("/")[-1])
+        # The live catalogue, preview and result are validated against the schema in backend/tests/test_api.py.
+        expected.difference_update({"DynamicResult", "StrategyResolution", "TwinCatalogResult"})
         self.assertEqual(expected, {path.stem for path in EXAMPLES.iterdir()})
         for name in sorted(expected):
             with self.subTest(schema=name):

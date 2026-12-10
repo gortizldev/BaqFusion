@@ -1,36 +1,25 @@
+import { useCallback, useState } from 'react';
 import { useAppContext } from '@/app/providers/AppContext';
+import {
+  OfficialSessionGate,
+  OfficialSessionStatusBar,
+} from '@/components/auth/OfficialSessionGate';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { ErrorState } from '@/components/feedback/ErrorState';
-import { InsufficientDataState } from '@/components/feedback/InsufficientDataState';
 import { LoadingState } from '@/components/feedback/LoadingState';
-import { HazardSelector } from '@/components/hazards/HazardSelector';
-import { IndicatorCard } from '@/components/indicators/IndicatorCard';
-import { RiskDistributionBar } from '@/components/indicators/RiskDistributionBar';
-import { RiskLegend } from '@/components/indicators/RiskLegend';
-import { Badge } from '@/components/ui/badge';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { AuditedContextStrip } from '@/features/overview/AuditedContextStrip';
+import { DashboardHeader } from '@/features/overview/DashboardHeader';
+import { DashboardKpiGrid } from '@/features/overview/DashboardKpiGrid';
+import { DashboardTerritorialMap } from '@/features/overview/DashboardTerritorialMap';
 import { DataConfidencePanel } from '@/features/overview/DataConfidencePanel';
-import { DecisionCycleCards } from '@/features/overview/DecisionCycleCards';
+import { InspectionPriorityPanel } from '@/features/overview/InspectionPriorityPanel';
+import { OperationalActionsGrid } from '@/features/overview/OperationalActionsGrid';
 import { PriorityZonesTable } from '@/features/overview/PriorityZonesTable';
+import { RiskDistributionPanel } from '@/features/overview/RiskDistributionPanel';
 import { RolePrivacyNotice } from '@/features/overview/RolePrivacyNotice';
-import { TerritorialMapPlaceholder } from '@/features/overview/TerritorialMapPlaceholder';
-import {
-  getAuditedBaseline,
-  getDataConfidenceSummary,
-  getOverviewSnapshot,
-} from '@/services/territorialService';
-import type { UiPreviewState } from '@/types/domain';
-import { cn } from '@/utils/cn';
-import { HAZARD_META } from '@/utils/riskMeta';
-
-const UI_STATE_OPTIONS: Array<{ id: UiPreviewState; label: string }> = [
-  { id: 'ready', label: 'Vista activa' },
-  { id: 'loading', label: 'Cargando' },
-  { id: 'error', label: 'Error' },
-  { id: 'empty', label: 'Sin datos' },
-  { id: 'insufficient', label: 'Info. insuficiente' },
-];
+import { ReportLink } from '@/features/reports/ReportLink';
+import { hazardTypeToAmenazaCodigo } from '@/utils/contractMeta';
+import { useDashboardData } from '@/hooks/useDashboardData';
+import { clearDashboardCache } from '@/services/dashboardService';
 
 export function OverviewPage() {
   const {
@@ -39,146 +28,212 @@ export function OverviewPage() {
     setSelectedHazard,
     uiPreviewState,
     setUiPreviewState,
+    sessionUserId,
+    clearSession,
   } = useAppContext();
+  const [authError, setAuthError] = useState('');
 
-  const snapshot = getOverviewSnapshot(selectedHazard);
-  const baseline = getAuditedBaseline();
-  const confidenceMetrics = getDataConfidenceSummary();
-  const hazardMeta = HAZARD_META[selectedHazard];
+  const handleUnauthorized = useCallback(
+    (message: string) => {
+      setAuthError(message);
+      clearSession();
+    },
+    [clearSession],
+  );
+
+  const handleLogout = useCallback(() => {
+    setAuthError('');
+    clearDashboardCache();
+    clearSession();
+  }, [clearSession]);
+
+  const {
+    filters,
+    setLocalidad,
+    setZoneId,
+    status,
+    snapshot,
+    errorMessage,
+    hasActiveFilters,
+    reload,
+    resetFilters,
+  } = useDashboardData({
+    hazard: selectedHazard,
+    role,
+    token: sessionUserId,
+    uiPreviewState,
+    onHazardChange: setSelectedHazard,
+    onUnauthorized: handleUnauthorized,
+  });
+
+  if (role === 'funcionario' && !sessionUserId) {
+    return (
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Panorama territorial
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Conecta la sesión operativa en memoria para cargar indicadores, zonas
+            prioritarias, mapa e inspecciones directamente desde FastAPI.
+          </p>
+        </div>
+        <OfficialSessionGate
+          moduleName="Panorama territorial"
+          description="Inicia sesión para consultar este módulo. FastAPI valida los permisos de tu cuenta en cada solicitud."
+          loading={false}
+          error={authError}
+        />
+        <RolePrivacyNotice />
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-8">
-      {/* Encabezado del Centro de Inteligencia Territorial */}
-      <section
-        aria-labelledby="panorama-heading"
-        className="rounded-xl border border-border bg-card p-5 shadow-xs sm:p-6"
-      >
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-          <div className="max-w-3xl space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="petrol">Centro de inteligencia territorial</Badge>
-              <Badge variant="outline">Referencia DATA-002</Badge>
-              <Badge variant="pending">Backend y RISK-001 pendientes</Badge>
-            </div>
-            <h2
-              id="panorama-heading"
-              className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-            >
-              Panorama territorial
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Consulta el estado general de las 14 zonas territoriales, identifica qué
-              información necesita verificación previa (BAQ Data Confidence) y prepara
-              la priorización explicable frente a inundaciones, deslizamientos e incendios
-              de cobertura vegetal.
-            </p>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Simulación de estados de interfaz"
-            className="inline-flex w-fit shrink-0 flex-wrap items-center gap-1 rounded-lg border border-border bg-secondary/70 p-1"
-          >
-            <span className="whitespace-nowrap px-2 text-[11px] font-medium text-muted-foreground">
-              Estado UI:
-            </span>
-            {UI_STATE_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={uiPreviewState === option.id}
-                onClick={() => setUiPreviewState(option.id)}
-                className={cn(
-                  'whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                  uiPreviewState === option.id
-                    ? 'bg-primary text-primary-foreground shadow-xs'
-                    : 'text-muted-foreground hover:bg-card hover:text-foreground',
-                )}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+    <div className="space-y-6">
+      {role === 'funcionario' && sessionUserId ? (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <OfficialSessionStatusBar onLogout={handleLogout} />
         </div>
+      ) : null}
 
-        <div className="mt-5 space-y-2 border-t border-border/70 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">
-              Amenaza seleccionada: {hazardMeta.label}
-            </span>
-            <span>{snapshot.updatedLabel}</span>
-          </div>
-          <HazardSelector value={selectedHazard} onChange={setSelectedHazard} />
-        </div>
-      </section>
+      <DashboardHeader
+        role={role}
+        fechaCorte={snapshot?.fechaCorte ?? '—'}
+        versionModelo={snapshot?.versionModelo ?? '1.0.0'}
+        isSynthetic={snapshot?.isSynthetic ?? true}
+        connectionStatus={
+          status === 'error'
+            ? 'degraded'
+            : snapshot?.connectionStatus ?? 'connected'
+        }
+        connectionLabel={
+          status === 'error'
+            ? 'Error de conexión con FastAPI'
+            : snapshot?.connectionLabel ?? 'Conectando con FastAPI…'
+        }
+        filters={filters}
+        zonesCatalog={snapshot?.allZonesCatalog ?? []}
+        availableLocalidades={snapshot?.availableLocalidades ?? []}
+        localidadFilterAvailable={snapshot?.localidadFilterAvailable ?? false}
+        hasActiveFilters={hasActiveFilters}
+        uiPreviewState={uiPreviewState}
+        onUiPreviewStateChange={setUiPreviewState}
+        onHazardChange={setSelectedHazard}
+        onLocalidadChange={setLocalidad}
+        onZoneChange={setZoneId}
+        onResetFilters={() => {
+          resetFilters();
+          setUiPreviewState('ready');
+        }}
+      />
 
-      {uiPreviewState === 'loading' ? (
-        <LoadingState />
-      ) : uiPreviewState === 'error' ? (
-        <ErrorState
-          detail="Simulación visual de estado de error para validar recuperación en interfaz."
-          onRetry={() => setUiPreviewState('ready')}
+      {role === 'funcionario' && <ReportLink label="Preparar diagnóstico" report={{
+        tipo: 'diagnostico', id_zona: filters.zoneId ?? undefined, localidad: filters.localidad ?? undefined,
+        amenaza: hazardTypeToAmenazaCodigo(filters.hazard) ?? undefined,
+      }} />}
+
+      {status === 'loading' ? (
+        <LoadingState
+          title="Cargando panorama territorial desde FastAPI..."
+          description="Sincronizando indicadores agregados, distribución de riesgo y prioridades de inspección."
         />
-      ) : uiPreviewState === 'empty' ? (
+      ) : status === 'error' ? (
+        <ErrorState
+          title="No fue posible cargar el panorama territorial"
+          detail={errorMessage ?? undefined}
+          onRetry={() => {
+            setUiPreviewState('ready');
+            reload();
+          }}
+        />
+      ) : status === 'empty' || !snapshot ? (
         <EmptyState
           onReset={() => {
-            setSelectedHazard('all');
+            resetFilters();
             setUiPreviewState('ready');
           }}
         />
-      ) : uiPreviewState === 'insufficient' ? (
-        <InsufficientDataState onReviewConfidence={() => setUiPreviewState('ready')} />
       ) : (
-        <div className="space-y-8">
-          {/* Indicadores principales */}
-          <section aria-labelledby="kpi-heading" className="space-y-4">
-            <SectionHeader
-              title="Indicadores principales"
-              description="Separa la base estática confirmada por DATA-002 de los resultados que dependen del motor de riesgo RISK-001."
-            />
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {snapshot.indicators.map((indicator) => (
-                <IndicatorCard key={indicator.id} indicator={indicator} />
-              ))}
+        <div className="space-y-7">
+          {/* 1. Indicadores principales */}
+          <DashboardKpiGrid
+            kpis={snapshot.kpis}
+            role={role}
+            scopeNote={snapshot.scopeNote}
+          />
+
+          {/* 2. Mapa territorial + Distribución de riesgo */}
+          <section aria-labelledby="spatial-risk-heading" className="space-y-4">
+            <div>
+              <h3
+                id="spatial-risk-heading"
+                className="text-lg font-semibold tracking-tight text-foreground"
+              >
+                Distribución espacial y análisis de riesgo
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                Explora la cartografía territorial y contrasta los niveles calculados
+                por RISK-001 frente a los casos no evaluables.
+              </p>
             </div>
-            <AuditedContextStrip baseline={baseline} />
+
+            <div className="grid gap-4 xl:grid-cols-12">
+              <div className="xl:col-span-7">
+                <DashboardTerritorialMap
+                  role={role}
+                  selectedPlanZoneId={filters.zoneId}
+                  mapData={snapshot.mapData}
+                />
+              </div>
+              <div className="xl:col-span-5">
+                <RiskDistributionPanel
+                  distribution={snapshot.riskDistribution}
+                  threatComparison={snapshot.threatComparison}
+                  priorityZones={snapshot.priorityZones}
+                  selectedZoneId={filters.zoneId}
+                  onSelectZone={setZoneId}
+                />
+              </div>
+            </div>
           </section>
 
-          {/* Visualización territorial + Distribución de riesgo */}
-          <section aria-labelledby="spatial-heading" className="space-y-4">
-            <SectionHeader
-              title="Visualización territorial y escala de riesgo"
-              description="Espacio preparado para el mapa interactivo (UI-002) junto con la guía de niveles de riesgo."
+          {/* 3. Zonas prioritarias (14 zonas PLAN-001) */}
+          <section aria-labelledby="priority-zones-heading">
+            <h3 id="priority-zones-heading" className="sr-only">
+              Tabla de zonas prioritarias
+            </h3>
+            <PriorityZonesTable
+              zones={snapshot.priorityZones}
+              role={role}
+              selectedZoneId={filters.zoneId}
+              onSelectZone={setZoneId}
             />
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <TerritorialMapPlaceholder hazard={selectedHazard} role={role} />
-              </div>
-              <div className="lg:col-span-5">
-                <RiskDistributionBar items={snapshot.distribution} />
-              </div>
-            </div>
-            <RiskLegend />
           </section>
 
-          {/* BAQ Data Confidence */}
-          <DataConfidencePanel metrics={confidenceMetrics} />
+          {/* 4. Prioridades de inspección + Calidad de información */}
+          <section
+            aria-labelledby="inspection-quality-heading"
+            className="grid gap-4 lg:grid-cols-2"
+          >
+            <h3 id="inspection-quality-heading" className="sr-only">
+              Prioridades de inspección y calidad de información
+            </h3>
+            <InspectionPriorityPanel summary={snapshot.inspectionPriority} role={role} />
+            <DataConfidencePanel
+              quality={snapshot.dataQuality}
+              fechaCorte={snapshot.fechaCorte}
+              sources={snapshot.sources}
+            />
+          </section>
 
-          {/* Prioridades territoriales */}
-          <PriorityZonesTable zones={snapshot.priorityZones} />
+          {/* 5. Acciones operativas */}
+          <OperationalActionsGrid role={role} />
+
+          {/* 6. Privacidad por diseño */}
+          <RolePrivacyNotice />
         </div>
       )}
-
-      {/* Inteligencia y prevención */}
-      <section aria-labelledby="prevention-access-heading" className="space-y-4">
-        <SectionHeader
-          title="Inteligencia y prevención"
-          description="Accesos hacia los módulos de planificación, gemelo digital, optimización presupuestaria y monitoreo ambiental."
-        />
-        <DecisionCycleCards />
-      </section>
-
-      <RolePrivacyNotice />
     </div>
   );
 }

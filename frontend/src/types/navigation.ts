@@ -15,6 +15,7 @@ export type ModuleIconName =
   | 'History'
   | 'Footprints'
   | 'FileBarChart2'
+  | 'FlaskConical'
   | 'ShieldCheck'
   | 'Users';
 
@@ -27,6 +28,7 @@ export interface NavModuleItem {
   status: ModuleStatus;
   iconName: ModuleIconName;
   allowedRoles: UserRole[];
+  requiredPermission?: string;
   roadmapTask?: string;
   plannedCapabilities?: string[];
   integrationNote?: string;

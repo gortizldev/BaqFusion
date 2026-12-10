@@ -19,20 +19,22 @@ export const NAV_MODULES: NavModuleItem[] = [
     status: 'implemented',
     iconName: 'LayoutDashboard',
     allowedRoles: ['funcionario', 'publico'],
+    requiredPermission: 'territory:read',
   },
   {
     id: 'risk-map',
     path: '/mapa-riesgos',
     label: 'Mapa de riesgos',
     shortDescription:
-      'Polígonos, cauces e inmuebles por nivel de riesgo con filtros territoriales.',
+      'Explorador territorial 2D/3D con zonas, cauces e inmuebles según rol autorizado.',
     group: 'panorama',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Map',
     allowedRoles: ['funcionario', 'publico'],
+    requiredPermission: 'territory:read',
     roadmapTask: 'UI-002',
     plannedCapabilities: [
-      'Visualización interactiva con Leaflet y capas alternativas sin dependencia obligatoria de teselas externas.',
+      'Visualización interactiva 2D/3D con MapLibre GL JS y capas alternativas sin conexión.',
       'Capas de amenaza (inundaciones, deslizamientos e incendios vegetales), cauces y zonas priorizadas.',
       'Sincronización bidireccional entre mapa y listado de prioridad.',
     ],
@@ -46,10 +48,11 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Ranking operativo de inmuebles vulnerables y explicación individual de factores.',
     group: 'panorama',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Building2',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-002',
+    requiredPermission: 'properties:read',
+    roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Listado priorizado por localidad, barrio, zona y amenaza.',
       'Ficha explicativa individual: aporte de amenaza, vulnerabilidad física, vulnerabilidad social y exposición.',
@@ -65,9 +68,10 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Medidas propuestas por zona (mitigar, reubicar, vigilar, comunicar) y cobertura.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'ClipboardList',
-    allowedRoles: ['funcionario', 'publico'],
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'plans:read',
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Plan preventivo estructurado para las 14 zonas territoriales.',
@@ -76,15 +80,27 @@ export const NAV_MODULES: NavModuleItem[] = [
     ],
   },
   {
+    id: 'copilot',
+    path: '/copilot',
+    label: 'BAQ Copilot',
+    shortDescription: 'Consultas conversacionales con evidencia de los motores territoriales.',
+    group: 'decisiones',
+    status: 'implemented',
+    iconName: 'ClipboardList',
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'copilot:use',
+  },
+  {
     id: 'simulator',
     path: '/simulador',
     label: 'Simulador',
     shortDescription:
       'Comparación antes y después de escenarios hipotéticos por inmueble y zona.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'SlidersHorizontal',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'simulation:execute',
     roadmapTask: 'UI-003',
     plannedCapabilities: [
       'Selección de intervenciones compatibles con supuestos documentados.',
@@ -99,9 +115,10 @@ export const NAV_MODULES: NavModuleItem[] = [
     shortDescription:
       'Distribución eficiente de recursos bajo restricciones de presupuesto y compatibilidad.',
     group: 'decisiones',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Wallet',
     allowedRoles: ['funcionario'],
+    requiredPermission: 'optimization:execute',
     roadmapTask: 'UI-004',
     plannedCapabilities: [
       'Configuración de tope presupuestario y prioridades de cobertura.',
@@ -112,65 +129,82 @@ export const NAV_MODULES: NavModuleItem[] = [
   {
     id: 'hazard-monitoring',
     path: '/monitoreo',
-    label: 'Monitoreo',
-    shortDescription:
-      'Seguimiento de precipitaciones (2.880 observaciones en DATA-002) y alertas preventivas.',
+    label: 'BAQ Monitor',
+    shortDescription: 'Reproducción histórica de precipitación, umbrales y alertas sintéticas.',
     group: 'seguimiento',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'CloudRain',
-    allowedRoles: ['funcionario', 'publico'],
-    roadmapTask: 'UI-004',
-    plannedCapabilities: [
-      'Replay de episodios de lluvia y umbrales de activación preventiva.',
-      'Alertas generales por zona separadas de avisos dirigidos.',
-      'Preparado para integrar sensores o futuras capas satelitales (CNN / FeatureProvider).',
-    ],
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'monitoring:read',
   },
   {
     id: 'historical-analysis',
     path: '/analisis-historico',
-    label: 'Histórico',
-    shortDescription:
-      'Análisis de los 139 eventos históricos auditados y evaluación experimental de impactos.',
+    label: 'BAQ TimeLens',
+    shortDescription: 'Exploración de eventos sintéticos e impactos registrados.',
     group: 'seguimiento',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'History',
-    allowedRoles: ['funcionario', 'publico'],
-    roadmapTask: 'UI-004',
-    plannedCapabilities: [
-      'Exploración de los 139 eventos históricos sintéticos auditados por amenaza y periodo.',
-      'Comparación con resultados experimentales de Machine Learning (Random Forest / MLP) sin acoplamiento.',
-      'Métricas reales de error y notas de incertidumbre visibles.',
-    ],
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'history:read',
   },
   {
     id: 'field-visits',
     path: '/visitas-campo',
     label: 'Visitas de campo',
     shortDescription:
-      'Priorización de inspecciones en terreno, incluyendo las 39 construcciones sin inspección válida.',
+      'Gestión operativa de inspecciones en terreno a partir de las prioridades reales de RISK-001.',
     group: 'seguimiento',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'Footprints',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-004',
+    requiredPermission: 'field_visits:read',
+    roadmapTask: 'FIELD-001',
     plannedCapabilities: [
-      'Agenda sugerida de visitas según tiempo disponible e incertidumbre del registro.',
-      'Ficha resumida imprimible para equipos en territorio.',
-      'Registro de validación humana antes de ejecutar medidas.',
+      'Bandeja priorizada de inspecciones y agenda de visitas sobre SQLite independiente.',
+      'Formulario mobile-first alineado al diccionario DATA-002.',
+      'Revisión técnica posterior sin sobrescribir el snapshot oficial.',
     ],
   },
   {
-    id: 'reports',
-    path: '/reportes',
-    label: 'Informes',
+    id: 'alerts',
+    path: '/alertas',
+    label: 'BAQ Alerts',
     shortDescription:
-      'Exportación de listados priorizados, fichas imprimibles y resúmenes ejecutivos.',
+      'Emisión controlada de simulacros por localidad y verificación de recepción/lectura vía SSE.',
+    group: 'seguimiento',
+    status: 'implemented',
+    iconName: 'CloudRain',
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'alerts:read',
+    roadmapTask: 'ALERT-001',
+  },
+  {
+    id: 'ml-lab',
+    path: '/laboratorio-ml',
+    label: 'Laboratorio ML',
+    shortDescription:
+      'Exploración de solo lectura del experimento ML-001: baseline, modelos, validación y evidencia.',
     group: 'gestion',
-    status: 'pending',
+    status: 'implemented',
+    iconName: 'FlaskConical',
+    allowedRoles: ['funcionario'],
+    requiredPermission: 'ml_lab:read',
+    roadmapTask: 'ML-001',
+    integrationNote:
+      'No ejecuta inferencia ni habilita uso operativo; presenta el informe experimental y sus gráficas.',
+  },
+  {
+    id: 'reports',
+    path: '/informes',
+    label: 'Informes',
+    shortDescription: 'Generación de PDF y exportación CSV desde el snapshot territorial.',
+    group: 'gestion',
+    status: 'implemented',
     iconName: 'FileBarChart2',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'UI-003 / QA-001',
+    requiredPermission: 'reports:read',
+    roadmapTask: 'REPORT-001',
     plannedCapabilities: [
       'Exportación CSV de priorización (id_inmueble, puntaje, nivel, posicion).',
       'Generación de resúmenes por zona y metas para toma de decisiones.',
@@ -181,17 +215,17 @@ export const NAV_MODULES: NavModuleItem[] = [
     id: 'administration',
     path: '/administracion',
     label: 'Administración',
-    shortDescription:
-      'Configuración de pesos, umbrales, catálogo de intervenciones y control de roles.',
+    shortDescription: 'Gestión de usuarios, roles, sesiones y auditoría de acceso.',
     group: 'gestion',
-    status: 'pending',
+    status: 'implemented',
     iconName: 'ShieldCheck',
     allowedRoles: ['funcionario'],
-    roadmapTask: 'API-001',
+    requiredPermission: 'users:manage',
+    roadmapTask: 'SEC-003',
     plannedCapabilities: [
-      'Visualización y versionado de pesos y umbrales del motor explicable.',
-      'Auditoría de calidad de datos (BAQ Data Confidence) y trazabilidad de supuestos.',
-      'Gestión de sesiones y autorización en servidor (FastAPI).',
+      'Búsqueda de cuentas y visualización de permisos asignados.',
+      'Activación, desactivación, asignación controlada de roles y revocación de sesiones.',
+      'Registro de acciones administrativas con actor, objetivo y fecha.',
     ],
   },
   {
@@ -217,4 +251,9 @@ export function getGroupForModule(module: NavModuleItem): NavGroupMeta | undefin
 
 export function isModuleAllowedForRole(module: NavModuleItem, role: UserRole): boolean {
   return module.allowedRoles.includes(role);
+}
+
+export function isModuleAllowedForSession(module: NavModuleItem, role: UserRole, permissions: ReadonlySet<string>): boolean {
+  return isModuleAllowedForRole(module, role)
+    && (!module.requiredPermission || permissions.has(module.requiredPermission));
 }

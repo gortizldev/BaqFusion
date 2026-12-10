@@ -4,7 +4,7 @@ ARCH-001 propone la API v1 para revisión conjunta. La [especificación OpenAPI 
 
 ## Integración
 
-1. API-001 verifica hashes y claves del lote, fija el snapshot para la consulta y construye DTO explícitos a partir de campos permitidos. Las rutas operativas requieren sesión y rol Funcionario comprobados en servidor. El contrato propone sesión Bearer y errores sanitizados con `id_solicitud`. Traducir errores de validación de entrada a `400` bajo el DTO `Error`.
+1. API-001 verifica hashes y claves del lote, fija el snapshot para la consulta y construye DTO explícitos a partir de campos permitidos. Las rutas operativas requieren una sesión en cookie HttpOnly y permisos comprobados por FastAPI. El contrato de identidad vigente está en `security/identity.md`; el Bearer legado queda deshabilitado por defecto. Las respuestas de error usan el DTO `Error` con `id_solicitud`.
 2. RISK-001 conserva los códigos de amenaza y emite evaluaciones por par inmueble–amenaza. El motor entrega componentes, factores, procedencia, estado y prioridad. El cliente representa esos valores sin recalcular el índice.
 3. UI-002 conecta tipos de dominio a los DTO en la frontera del servicio territorial. Revisar `domain.ts`, `riskMeta.ts`, `apiClient.ts`, `territorialService.ts` y `territorialDemoData.ts` con Fullstack. La punta remota disponible de `feat/frontend-core` (`8b89372`) carece de la implementación; la equivalencia requiere aprobación. Resolver los modos sintético y público desde metadatos y sesión, respectivamente. Tratar respuestas 401/403 como fallos de sesión o permiso.
 4. Usar fixture sintético mientras el servicio aún no existe. Para mapa, consumir la colección GeoJSON de zonas y, solo en vista operativa, puntos de inmuebles. `meta` es un miembro adicional de las colecciones. Al usar componentes que esperan latitud primero, convertir en la frontera del mapa y conservar el DTO en orden longitud, latitud.
@@ -29,7 +29,7 @@ Las rutas con página empiezan en 1, con 25 por defecto y máximo 100. El total 
 
 `null` indica que no se publica un valor. Consultar estado asociado para disponibilidad, supresión o evaluación. Conservar ceros y falsos observados. Una capa de amenaza y una evaluación de riesgo usan taxonomías distintas. Para cifras operativas por zona, deduplicar por inmueble, mantener el conjunto declarado como denominador y publicar nulo si la métrica no se ha calculado o el total se desconoce. En una vista multiamenaza que totalice población, deduplicar primero por id de inmueble, incluso si hay varias evaluaciones. Documentar el denominador de cada meta.
 
-Las nueve rutas de consulta y trabajo marcadas `mvp` son el primer contrato. Histórico, optimización y monitoreo se marcan `extension`. La [matriz de decisiones](../docs/DECISIONS.md) conserva la revisión pendiente de publicación, fórmulas y temporalidad.
+Las nueve rutas de consulta y trabajo marcadas `mvp` son el primer contrato. Histórico, optimización y monitoreo se marcan `extension`. La operación de visitas en terreno `FIELD-001` se documenta en [FIELD_VISITS.md](FIELD_VISITS.md). La [matriz de decisiones](../docs/DECISIONS.md) conserva la revisión pendiente de publicación, fórmulas y temporalidad.
 
 ## Validación reproducible
 
@@ -41,3 +41,9 @@ uv run --no-project --python 3.12.16 --with-requirements intelligence/data_proce
 ```
 
 La prueba de compatibilidad necesita el lote preparado por DATA-002. Consulta la [preparación local](../intelligence/data_processing/README.md). La suite de contratos no modifica el lote. Las pruebas de autorización en servidor y supresión con datos integrados corresponden a las tareas de implementación.
+
+## REPORT-001
+
+Las rutas de Reports se incorporan a OpenAPI y al catálogo v1. Sus cuerpos tipados son `SolicitudInformePdf` y `SolicitudInformeCsv`. Se usa `tipo` como discriminante. Cada solicitud lleva el identificador del snapshot devuelto por `GET /api/v1/reports/catalogo`. Para `simulacion` se transmite en `escenario.snapshot` con el cuerpo `DynamicSimulation`. Optimización envía `parametros` con las entradas estrictas de Optimizer y fija el snapshot con el campo superior.
+
+Los adjuntos son binarios y verificados por las pruebas de backend. Los ejemplos JSON del contrato describen el catálogo y las entradas. Los permisos y formatos están descritos en [BAQ Reports](../docs/REPORTS.md). La incorporación del contrato queda para revisión conjunta con Intelligence y Security.

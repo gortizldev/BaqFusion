@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { BaqFusionMark } from '@/assets/BaqFusionMark';
-import { isModuleAllowedForRole, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
+import { isModuleAllowedForSession, NAV_GROUPS, NAV_MODULES } from '@/app/navigation';
 import { ModuleIcon } from '@/components/ui/ModuleIcon';
 import {
   Tooltip,
@@ -17,9 +17,10 @@ interface SidebarProps {
   isCollapsed: boolean;
   onToggleCollapse: () => void;
   role: UserRole;
+  permissions: ReadonlySet<string>;
 }
 
-export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
+export function Sidebar({ isCollapsed, onToggleCollapse, role, permissions }: SidebarProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'b' && (event.metaKey || event.ctrlKey)) {
@@ -37,7 +38,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
         aria-label="Barra lateral de navegación"
         className={cn(
           'hidden shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:flex lg:flex-col',
-          isCollapsed ? 'w-20' : 'w-72',
+          isCollapsed ? 'w-[68px]' : 'w-[232px]',
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-3.5">
@@ -92,7 +93,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
         >
           {NAV_GROUPS.map((group) => {
             const items = NAV_MODULES.filter(
-              (mod) => mod.group === group.id && isModuleAllowedForRole(mod, role),
+              (mod) => mod.group === group.id && isModuleAllowedForSession(mod, role, permissions),
             );
 
             if (items.length === 0) {
@@ -122,7 +123,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, role }: SidebarProps) {
                         }
                         className={({ isActive }) =>
                           cn(
-                            'group flex min-h-9 items-center justify-between gap-2 rounded-lg border-l-4 px-2.5 py-2 text-sm transition-colors',
+                            'group flex min-h-9 items-center justify-between gap-2 rounded-md border-l-2 px-2.5 py-2 text-[13px] transition-colors',
                             isCollapsed && 'justify-center px-2',
                             isActive
                               ? 'border-l-sidebar-primary bg-sidebar-accent font-semibold text-sidebar-accent-foreground'

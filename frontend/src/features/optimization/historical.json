@@ -1,0 +1,218 @@
+{
+  "cutoff": "2026-12-09",
+  "version": "1.0.0",
+  "profile": "intermedio",
+  "solverLimit": 15,
+  "rows": [
+    {
+      "budget": 0,
+      "milp": 0.0,
+      "greedy": 0.0,
+      "sensitivity": {
+        "cartera_fija": {
+          "conservador": 0.0,
+          "intermedio": 0.0,
+          "optimista": 0.0
+        },
+        "rango_condicionado": [
+          0.0,
+          0.0
+        ],
+        "reoptimizacion": {
+          "conservador": {
+            "cambio_cartera": false,
+            "medidas": 0,
+            "reduccion_media": 0.0,
+            "segundos": 5.920010153204203e-07,
+            "solver": "sin_candidatas_factibles",
+            "utilizado_cop": 0
+          },
+          "intermedio": {
+            "cambio_cartera": false,
+            "medidas": 0,
+            "reduccion_media": 0.0,
+            "segundos": 1.3019998732488602e-06,
+            "solver": "sin_candidatas_factibles",
+            "utilizado_cop": 0
+          },
+          "optimista": {
+            "cambio_cartera": false,
+            "medidas": 0,
+            "reduccion_media": 0.0,
+            "segundos": 5.110014171805233e-07,
+            "solver": "sin_candidatas_factibles",
+            "utilizado_cop": 0
+          }
+        }
+      }
+    },
+    {
+      "budget": 100000000,
+      "milp": 0.040366296296296296,
+      "greedy": 0.030255892255892262,
+      "sensitivity": {
+        "cartera_fija": {
+          "conservador": 0.013455432098765438,
+          "intermedio": 0.040366296296296296,
+          "optimista": 0.06727716049382715
+        },
+        "rango_condicionado": [
+          0.013455432098765438,
+          0.06727716049382715
+        ],
+        "reoptimizacion": {
+          "conservador": {
+            "cambio_cartera": false,
+            "medidas": 6,
+            "reduccion_media": 0.013455432098765438,
+            "segundos": 0.27017669799897703,
+            "solver": "optima_lineal",
+            "utilizado_cop": 84000000
+          },
+          "intermedio": {
+            "cambio_cartera": false,
+            "medidas": 6,
+            "reduccion_media": 0.040366296296296296,
+            "segundos": 0.27130734599995776,
+            "solver": "optima_lineal",
+            "utilizado_cop": 84000000
+          },
+          "optimista": {
+            "cambio_cartera": false,
+            "medidas": 6,
+            "reduccion_media": 0.06727716049382715,
+            "segundos": 0.27012500099954195,
+            "solver": "optima_lineal",
+            "utilizado_cop": 84000000
+          }
+        }
+      }
+    },
+    {
+      "budget": 250000000,
+      "milp": 0.14864447497854363,
+      "greedy": 0.14184380157787024,
+      "sensitivity": {
+        "cartera_fija": {
+          "conservador": 0.1172509845183865,
+          "intermedio": 0.14864447497854363,
+          "optimista": 0.18003796543870076
+        },
+        "rango_condicionado": [
+          0.1172509845183865,
+          0.18003796543870076
+        ],
+        "reoptimizacion": {
+          "conservador": {
+            "cambio_cartera": false,
+            "medidas": 8,
+            "reduccion_media": 0.1172509845183865,
+            "segundos": 0.20785661300033098,
+            "solver": "optima_lineal",
+            "utilizado_cop": 247000000
+          },
+          "intermedio": {
+            "cambio_cartera": false,
+            "medidas": 8,
+            "reduccion_media": 0.14864447497854363,
+            "segundos": 0.20759762300076545,
+            "solver": "optima_lineal",
+            "utilizado_cop": 247000000
+          },
+          "optimista": {
+            "cambio_cartera": false,
+            "medidas": 8,
+            "reduccion_media": 0.18003796543870076,
+            "segundos": 0.2026455890008947,
+            "solver": "optima_lineal",
+            "utilizado_cop": 247000000
+          }
+        }
+      }
+    },
+    {
+      "budget": 500000000,
+      "milp": 0.29686963507625275,
+      "greedy": 0.29486492127153896,
+      "sensitivity": {
+        "cartera_fija": {
+          "conservador": 0.27536256436918205,
+          "intermedio": 0.29686963507625275,
+          "optimista": 0.31837670578332344
+        },
+        "rango_condicionado": [
+          0.27536256436918205,
+          0.31837670578332344
+        ],
+        "reoptimizacion": {
+          "conservador": {
+            "cambio_cartera": false,
+            "medidas": 8,
+            "reduccion_media": 0.27536256436918205,
+            "segundos": 0.271026606002124,
+            "solver": "optima_lineal",
+            "utilizado_cop": 489000000
+          },
+          "intermedio": {
+            "cambio_cartera": false,
+            "medidas": 8,
+            "reduccion_media": 0.29686963507625275,
+            "segundos": 0.25264427199726924,
+            "solver": "optima_lineal",
+            "utilizado_cop": 489000000
+          },
+          "optimista": {
+            "cambio_cartera": true,
+            "medidas": 17,
+            "reduccion_media": 0.3304532291872978,
+            "segundos": 0.19680303999848547,
+            "solver": "optima_lineal",
+            "utilizado_cop": 499000000
+          }
+        }
+      }
+    },
+    {
+      "budget": 1000000000,
+      "milp": 0.5755050335049845,
+      "greedy": 0.5743050335049845,
+      "sensitivity": {
+        "cartera_fija": {
+          "conservador": 0.5679710267709778,
+          "intermedio": 0.5755050335049845,
+          "optimista": 0.5830390402389912
+        },
+        "rango_condicionado": [
+          0.5679710267709778,
+          0.5830390402389912
+        ],
+        "reoptimizacion": {
+          "conservador": {
+            "cambio_cartera": false,
+            "medidas": 9,
+            "reduccion_media": 0.5679710267709778,
+            "segundos": 3.958066303999658,
+            "solver": "optima_lineal",
+            "utilizado_cop": 973000000
+          },
+          "intermedio": {
+            "cambio_cartera": false,
+            "medidas": 9,
+            "reduccion_media": 0.5755050335049845,
+            "segundos": 1.689729191999504,
+            "solver": "optima_lineal",
+            "utilizado_cop": 973000000
+          },
+          "optimista": {
+            "cambio_cartera": true,
+            "medidas": 30,
+            "reduccion_media": 0.6222284079905811,
+            "segundos": 0.5736855020004441,
+            "solver": "optima_lineal",
+            "utilizado_cop": 998000000
+          }
+        }
+      }
+    }
+  ]
+}

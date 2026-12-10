@@ -1,0 +1,825 @@
+{
+  "version_esquema": 2,
+  "rama": "test/intelligence-integration",
+  "revision_rama": "7342e00431675a042075d4ad1fd381816d048dac",
+  "pr_rain": 11,
+  "ejecucion_rama_actual": {
+    "python": "3.12.16",
+    "plataforma": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "corte": "2026-12-09",
+    "fecha_evaluacion": "2026-12-09T17:00:00Z",
+    "pasos": {
+      "DATA-001": {
+        "segundos": 0.997,
+        "codigo": 0,
+        "log": "logs/DATA-001.log",
+        "bytes": 64359
+      },
+      "DATA-002": {
+        "segundos": 0.746,
+        "codigo": 0,
+        "log": "logs/DATA-002.log",
+        "snapshot": "processed",
+        "sha256": "89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+        "bytes": 4035824
+      },
+      "RAIN-001": {
+        "segundos": 2.901,
+        "codigo": 0,
+        "log": "logs/RAIN-001.log",
+        "snapshot": "rain-001/1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+        "sha256": "1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+        "bytes": 13190884
+      },
+      "RISK-001": {
+        "segundos": 1.901,
+        "codigo": 0,
+        "log": "logs/RISK-001.log",
+        "snapshot": "risk-001/e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+        "sha256": "e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+        "bytes": 21718335
+      },
+      "PLAN-001": {
+        "segundos": 1.679,
+        "codigo": 0,
+        "log": "logs/PLAN-001.log",
+        "snapshot": "plan-001/5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+        "sha256": "5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+        "bytes": 28804517
+      },
+      "SIM-001": {
+        "segundos": 2.248,
+        "codigo": 0,
+        "log": "logs/SIM-001.log",
+        "snapshot": "sim-001/e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+        "sha256": "e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+        "bytes": 16779410
+      },
+      "OPT-001": {
+        "segundos": 65.88,
+        "codigo": 0,
+        "log": "logs/OPT-001.log",
+        "snapshot": "opt-001/d25e5216721dadc1fc42b6f8af9306ae3370302c89b41d0a37b18083f994538b",
+        "sha256": "d25e5216721dadc1fc42b6f8af9306ae3370302c89b41d0a37b18083f994538b",
+        "bytes": 123299600
+      },
+      "ML-001": {
+        "segundos": 15.775,
+        "codigo": 0,
+        "log": "logs/ML-001.log",
+        "snapshot": "models/91d1b8b0a94d84e69f6ae8a8620dbd9a091c779a5e753ee4e1f3e97d35bea4f7",
+        "sha256": "91d1b8b0a94d84e69f6ae8a8620dbd9a091c779a5e753ee4e1f3e97d35bea4f7",
+        "bytes": 45574
+      },
+      "tests-intelligence": {
+        "segundos": 33.823,
+        "codigo": 0,
+        "log": "logs/tests-intelligence.log"
+      },
+      "tests-arch001": {
+        "segundos": 2.053,
+        "codigo": 0,
+        "log": "logs/tests-arch001.log"
+      },
+      "integridad": {
+        "segundos": 6.335,
+        "codigo": 0
+      }
+    },
+    "estado": "verificado",
+    "dependencias": {
+      "certifi": "2026.11.20",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "et-xmlfile": "2.0.0",
+      "fonttools": "4.69.1",
+      "geopandas": "1.2.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "openpyxl": "3.1.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pyogrio": "0.13.0",
+      "pyparsing": "3.3.3",
+      "pyproj": "3.8.0",
+      "python-dateutil": "4.0.0",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "tzdata": "2026.6",
+      "attrs": "26.1.0",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "idna": "3.21",
+      "joblib": "1.6.0",
+      "jsonschema": "4.25.1",
+      "jsonschema-path": "0.3.4",
+      "jsonschema-specifications": "2025.9.1",
+      "lazy-object-proxy": "1.13.1",
+      "narwhals": "2.30.0",
+      "openapi-schema-validator": "0.6.3",
+      "openapi-spec-validator": "0.7.2",
+      "pathable": "0.4.4",
+      "PyYAML": "6.0.4",
+      "referencing": "0.36.2",
+      "requests": "2.34.2",
+      "rfc3339-validator": "0.1.4",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.9.1",
+      "six": "1.17.0",
+      "threadpoolctl": "3.8.0",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    },
+    "origen_sha256": {
+      ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "costos_referencia.csv": "2193f7dc3cc5dcc5018d69485b727fc51f14814c70ad0ba396d21a75ad520d35",
+      "diccionario_de_datos.csv": "325c12be1288eb9c79272247936d90134366f155c38a34818d625127f6eab872",
+      "estaciones_lluvia.csv": "b7ed20137fdc4eb28577ec60f3c38403024e210f855ac88fd9ef2a5df2c80c69",
+      "eventos_historicos.csv": "34373703bdacc2ca07042e66a0a13ea3a44d826b7d5331d62a053323ee3f8660",
+      "hogares.csv": "224ac80a8e9ef0fa77bb257b4ca06519009ea3bd2865f4fe661fdcaeca6cdce4",
+      "inmuebles.csv": "28ba1b35dfc3cf41e4285435ce55dfeb25972ad840e95267ab904be00a13d2ac",
+      "lluvia_horaria_sep2026.csv": "9a6b9878e70fb6abfeffb153a69f28868fe728e6da3dc0b87a0e57832096a8c4",
+      "sample_datos_reto_prevencion.xlsx": "5381c885a8b7f0d72ca5cb75e5dd7c7b1d1279eb6d287a47cdc7fd6748c3622f",
+      "zonas_amenaza.geojson": "b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+    },
+    "pruebas": {
+      "tests-intelligence": {
+        "total": 80,
+        "codigo": 0,
+        "fallidas": 0,
+        "errores": 0,
+        "omitidas": 0,
+        "aprobadas": 80
+      },
+      "tests-arch001": {
+        "total": 7,
+        "codigo": 0,
+        "fallidas": 0,
+        "errores": 0,
+        "omitidas": 0,
+        "aprobadas": 7
+      }
+    },
+    "verificacion": {
+      "comparacion": {
+        "inmuebles": {
+          "referencia": 910,
+          "observado": 910
+        },
+        "personas": {
+          "referencia": 4560,
+          "observado": 4560
+        },
+        "zonas": {
+          "referencia": 14,
+          "observado": 14
+        },
+        "pares": {
+          "referencia": 929,
+          "observado": 929
+        },
+        "evaluables": {
+          "referencia": 891,
+          "observado": 891
+        },
+        "no_evaluables": {
+          "referencia": 38,
+          "observado": 38
+        },
+        "altas": {
+          "referencia": 28,
+          "observado": 28
+        },
+        "criticas": {
+          "referencia": 0,
+          "observado": 0
+        },
+        "candidatas": {
+          "referencia": 1252,
+          "observado": 1252
+        },
+        "variantes": {
+          "referencia": 18,
+          "observado": 18
+        },
+        "escenarios_opt": {
+          "referencia": 17,
+          "observado": 17
+        },
+        "eventos": {
+          "referencia": 139,
+          "observado": 139
+        },
+        "modelos": {
+          "referencia": 4,
+          "observado": 4
+        },
+        "registros_horarios": {
+          "referencia": 2880,
+          "observado": 2880
+        },
+        "episodios": {
+          "referencia": 23,
+          "observado": 23
+        }
+      },
+      "diferencias": [],
+      "dto_validados": {
+        "EvaluacionRiesgo": 929,
+        "EntradaRanking": 929,
+        "Planes": 1,
+        "Simulacion": 12,
+        "Optimizacion": 2,
+        "Monitoreo": 1
+      }
+    },
+    "origen_intacto": true,
+    "segundos_totales": 134.526,
+    "bytes_totales": 209857369
+  },
+  "comparacion_historica": {
+    "revision_exportacion_aislada": "d6e2648",
+    "ejecucion_aislada": {
+      "python": "3.12.16",
+      "plataforma": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+      "corte": "2026-12-09",
+      "fecha_evaluacion": "2026-12-09T17:00:00Z",
+      "pasos": {
+        "DATA-001": {
+          "segundos": 1.013,
+          "codigo": 0,
+          "log": "logs/DATA-001.log",
+          "bytes": 64359
+        },
+        "DATA-002": {
+          "segundos": 0.764,
+          "codigo": 0,
+          "log": "logs/DATA-002.log",
+          "snapshot": "processed",
+          "sha256": "89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+          "bytes": 4035824
+        },
+        "RAIN-001": {
+          "segundos": 3.006,
+          "codigo": 0,
+          "log": "logs/RAIN-001.log",
+          "snapshot": "rain-001/1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+          "sha256": "1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+          "bytes": 13190884
+        },
+        "RISK-001": {
+          "segundos": 1.922,
+          "codigo": 0,
+          "log": "logs/RISK-001.log",
+          "snapshot": "risk-001/e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+          "sha256": "e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+          "bytes": 21718335
+        },
+        "PLAN-001": {
+          "segundos": 1.7,
+          "codigo": 0,
+          "log": "logs/PLAN-001.log",
+          "snapshot": "plan-001/5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+          "sha256": "5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+          "bytes": 28804517
+        },
+        "SIM-001": {
+          "segundos": 2.316,
+          "codigo": 0,
+          "log": "logs/SIM-001.log",
+          "snapshot": "sim-001/e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+          "sha256": "e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+          "bytes": 16779410
+        },
+        "OPT-001": {
+          "segundos": 74.012,
+          "codigo": 0,
+          "log": "logs/OPT-001.log",
+          "snapshot": "opt-001/9796f00961682cf91e63231c486f022f082ab499a1d3ca76064d74fe50a32539",
+          "sha256": "9796f00961682cf91e63231c486f022f082ab499a1d3ca76064d74fe50a32539",
+          "bytes": 123299589
+        },
+        "ML-001": {
+          "segundos": 18.476,
+          "codigo": 0,
+          "log": "logs/ML-001.log",
+          "snapshot": "models/545cbf6082aaa7eaa33ce0e2656712461eb683b317dba07f0c57b528ba421ea5",
+          "sha256": "545cbf6082aaa7eaa33ce0e2656712461eb683b317dba07f0c57b528ba421ea5",
+          "bytes": 45574
+        },
+        "tests-intelligence": {
+          "segundos": 37.465,
+          "codigo": 0,
+          "log": "logs/tests-intelligence.log"
+        },
+        "tests-arch001": {
+          "segundos": 2.101,
+          "codigo": 0,
+          "log": "logs/tests-arch001.log"
+        },
+        "integridad": {
+          "segundos": 6.986,
+          "codigo": 0
+        }
+      },
+      "estado": "verificado",
+      "dependencias": {
+        "certifi": "2026.11.20",
+        "contourpy": "1.4.0",
+        "cycler": "0.12.1",
+        "et-xmlfile": "2.0.0",
+        "fonttools": "4.69.1",
+        "geopandas": "1.2.1",
+        "kiwisolver": "1.5.1",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "openpyxl": "3.1.5",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pillow": "13.0.0",
+        "pyogrio": "0.13.0",
+        "pyparsing": "3.3.3",
+        "pyproj": "3.8.0",
+        "python-dateutil": "4.0.0",
+        "scipy": "1.18.1",
+        "shapely": "2.2.0",
+        "tzdata": "2026.6",
+        "attrs": "26.1.0",
+        "charset-normalizer": "3.5.3",
+        "cloudpickle": "3.1.3",
+        "idna": "3.21",
+        "joblib": "1.6.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-path": "0.3.4",
+        "jsonschema-specifications": "2025.9.1",
+        "lazy-object-proxy": "1.13.1",
+        "narwhals": "2.30.0",
+        "openapi-schema-validator": "0.6.3",
+        "openapi-spec-validator": "0.7.2",
+        "pathable": "0.4.4",
+        "PyYAML": "6.0.4",
+        "referencing": "0.36.2",
+        "requests": "2.34.2",
+        "rfc3339-validator": "0.1.4",
+        "rpds-py": "2026.9.1",
+        "scikit-learn": "1.9.1",
+        "six": "1.17.0",
+        "threadpoolctl": "3.8.0",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0"
+      },
+      "origen_sha256": {
+        ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "costos_referencia.csv": "2193f7dc3cc5dcc5018d69485b727fc51f14814c70ad0ba396d21a75ad520d35",
+        "diccionario_de_datos.csv": "325c12be1288eb9c79272247936d90134366f155c38a34818d625127f6eab872",
+        "estaciones_lluvia.csv": "b7ed20137fdc4eb28577ec60f3c38403024e210f855ac88fd9ef2a5df2c80c69",
+        "eventos_historicos.csv": "34373703bdacc2ca07042e66a0a13ea3a44d826b7d5331d62a053323ee3f8660",
+        "hogares.csv": "224ac80a8e9ef0fa77bb257b4ca06519009ea3bd2865f4fe661fdcaeca6cdce4",
+        "inmuebles.csv": "28ba1b35dfc3cf41e4285435ce55dfeb25972ad840e95267ab904be00a13d2ac",
+        "lluvia_horaria_sep2026.csv": "9a6b9878e70fb6abfeffb153a69f28868fe728e6da3dc0b87a0e57832096a8c4",
+        "sample_datos_reto_prevencion.xlsx": "5381c885a8b7f0d72ca5cb75e5dd7c7b1d1279eb6d287a47cdc7fd6748c3622f",
+        "zonas_amenaza.geojson": "b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+      },
+      "pruebas": {
+        "tests-intelligence": {
+          "total": 80,
+          "codigo": 0,
+          "fallidas": 0,
+          "errores": 0,
+          "omitidas": 0,
+          "aprobadas": 80
+        },
+        "tests-arch001": {
+          "total": 7,
+          "codigo": 0,
+          "fallidas": 0,
+          "errores": 0,
+          "omitidas": 0,
+          "aprobadas": 7
+        }
+      },
+      "verificacion": {
+        "comparacion": {
+          "inmuebles": {
+            "referencia": 910,
+            "observado": 910
+          },
+          "personas": {
+            "referencia": 4560,
+            "observado": 4560
+          },
+          "zonas": {
+            "referencia": 14,
+            "observado": 14
+          },
+          "pares": {
+            "referencia": 929,
+            "observado": 929
+          },
+          "evaluables": {
+            "referencia": 891,
+            "observado": 891
+          },
+          "no_evaluables": {
+            "referencia": 38,
+            "observado": 38
+          },
+          "altas": {
+            "referencia": 28,
+            "observado": 28
+          },
+          "criticas": {
+            "referencia": 0,
+            "observado": 0
+          },
+          "candidatas": {
+            "referencia": 1252,
+            "observado": 1252
+          },
+          "variantes": {
+            "referencia": 18,
+            "observado": 18
+          },
+          "escenarios_opt": {
+            "referencia": 17,
+            "observado": 17
+          },
+          "eventos": {
+            "referencia": 139,
+            "observado": 139
+          },
+          "modelos": {
+            "referencia": 4,
+            "observado": 4
+          },
+          "registros_horarios": {
+            "referencia": 2880,
+            "observado": 2880
+          },
+          "episodios": {
+            "referencia": 23,
+            "observado": 23
+          }
+        },
+        "diferencias": [],
+        "dto_validados": {
+          "EvaluacionRiesgo": 929,
+          "EntradaRanking": 929,
+          "Planes": 1,
+          "Simulacion": 12,
+          "Optimizacion": 2,
+          "Monitoreo": 1
+        }
+      },
+      "origen_intacto": true,
+      "segundos_totales": 149.968,
+      "bytes_totales": 209857057
+    },
+    "revision_corrida_parcial": "7baf04c",
+    "ejecucion_parcial": {
+      "python": "3.12.16",
+      "plataforma": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+      "corte": "2026-12-09",
+      "fecha_evaluacion": "2026-12-09T17:00:00Z",
+      "pasos": {
+        "DATA-001": {
+          "segundos": 1.104,
+          "codigo": 0,
+          "log": "logs/DATA-001.log",
+          "bytes": 64359
+        },
+        "DATA-002": {
+          "segundos": 0.864,
+          "codigo": 0,
+          "log": "logs/DATA-002.log",
+          "snapshot": "processed",
+          "sha256": "89ae7864fb61d2c9ee13eba9a16ed6db5ee25ab9996b13a18e7a74458ef1a92a",
+          "bytes": 4035824
+        },
+        "RAIN-001": {
+          "estado": "omitido"
+        },
+        "RISK-001": {
+          "segundos": 2.132,
+          "codigo": 0,
+          "log": "logs/RISK-001.log",
+          "snapshot": "risk-001/e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+          "sha256": "e012f1527c1be64f4803834cd4532ae256ac52e1ac2d5e1fcb0b3a5d227a40ec",
+          "bytes": 21718335
+        },
+        "PLAN-001": {
+          "segundos": 1.917,
+          "codigo": 0,
+          "log": "logs/PLAN-001.log",
+          "snapshot": "plan-001/5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+          "sha256": "5fb32112dabb65132edfd1382494235881181b761e9f360663ada40bb0fb994e",
+          "bytes": 28804517
+        },
+        "SIM-001": {
+          "segundos": 2.634,
+          "codigo": 0,
+          "log": "logs/SIM-001.log",
+          "snapshot": "sim-001/e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+          "sha256": "e63dc7525909e1b1d4581d6571a5e37d6d349945a2a88b0b26d8d5c8706e2f02",
+          "bytes": 16779410
+        },
+        "OPT-001": {
+          "segundos": 74.991,
+          "codigo": 0,
+          "log": "logs/OPT-001.log",
+          "snapshot": "opt-001/3bacf879d5a4d8b1dc6a2591b7d7c37608ae7d8292a60d529019d3496d36c18a",
+          "sha256": "3bacf879d5a4d8b1dc6a2591b7d7c37608ae7d8292a60d529019d3496d36c18a",
+          "bytes": 123299588
+        },
+        "ML-001": {
+          "estado": "omitido"
+        },
+        "tests-intelligence": {
+          "segundos": 37.556,
+          "codigo": 0,
+          "log": "logs/tests-intelligence.log"
+        },
+        "tests-arch001": {
+          "segundos": 2.163,
+          "codigo": 0,
+          "log": "logs/tests-arch001.log"
+        },
+        "integridad": {
+          "segundos": 6.594,
+          "codigo": 0
+        }
+      },
+      "estado": "parcial",
+      "dependencias": {
+        "certifi": "2026.11.20",
+        "contourpy": "1.4.0",
+        "cycler": "0.12.1",
+        "et-xmlfile": "2.0.0",
+        "fonttools": "4.69.1",
+        "geopandas": "1.2.1",
+        "kiwisolver": "1.5.1",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "openpyxl": "3.1.5",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pillow": "13.0.0",
+        "pyogrio": "0.13.0",
+        "pyparsing": "3.3.3",
+        "pyproj": "3.8.0",
+        "python-dateutil": "4.0.0",
+        "scipy": "1.18.1",
+        "shapely": "2.2.0",
+        "tzdata": "2026.6",
+        "attrs": "26.1.0",
+        "charset-normalizer": "3.5.3",
+        "cloudpickle": "3.1.3",
+        "idna": "3.21",
+        "joblib": "1.6.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-path": "0.3.4",
+        "jsonschema-specifications": "2025.9.1",
+        "lazy-object-proxy": "1.13.1",
+        "narwhals": "2.30.0",
+        "openapi-schema-validator": "0.6.3",
+        "openapi-spec-validator": "0.7.2",
+        "pathable": "0.4.4",
+        "PyYAML": "6.0.4",
+        "referencing": "0.36.2",
+        "requests": "2.34.2",
+        "rfc3339-validator": "0.1.4",
+        "rpds-py": "2026.9.1",
+        "scikit-learn": "1.9.1",
+        "six": "1.17.0",
+        "threadpoolctl": "3.8.0",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0"
+      },
+      "origen_sha256": {
+        ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "costos_referencia.csv": "2193f7dc3cc5dcc5018d69485b727fc51f14814c70ad0ba396d21a75ad520d35",
+        "diccionario_de_datos.csv": "325c12be1288eb9c79272247936d90134366f155c38a34818d625127f6eab872",
+        "estaciones_lluvia.csv": "b7ed20137fdc4eb28577ec60f3c38403024e210f855ac88fd9ef2a5df2c80c69",
+        "eventos_historicos.csv": "34373703bdacc2ca07042e66a0a13ea3a44d826b7d5331d62a053323ee3f8660",
+        "hogares.csv": "224ac80a8e9ef0fa77bb257b4ca06519009ea3bd2865f4fe661fdcaeca6cdce4",
+        "inmuebles.csv": "28ba1b35dfc3cf41e4285435ce55dfeb25972ad840e95267ab904be00a13d2ac",
+        "lluvia_horaria_sep2026.csv": "9a6b9878e70fb6abfeffb153a69f28868fe728e6da3dc0b87a0e57832096a8c4",
+        "sample_datos_reto_prevencion.xlsx": "5381c885a8b7f0d72ca5cb75e5dd7c7b1d1279eb6d287a47cdc7fd6748c3622f",
+        "zonas_amenaza.geojson": "b8a556a5ba6afbe1f7ee62af9f5f1be2cbbaef28e253497b4576260828e526c8"
+      },
+      "pruebas": {
+        "tests-intelligence": {
+          "total": 69,
+          "codigo": 0,
+          "fallidas": 0,
+          "errores": 0,
+          "omitidas": 0,
+          "aprobadas": 69
+        },
+        "tests-arch001": {
+          "total": 7,
+          "codigo": 0,
+          "fallidas": 0,
+          "errores": 0,
+          "omitidas": 0,
+          "aprobadas": 7
+        }
+      },
+      "verificacion": {
+        "comparacion": {
+          "inmuebles": {
+            "referencia": 910,
+            "observado": 910
+          },
+          "personas": {
+            "referencia": 4560,
+            "observado": 4560
+          },
+          "zonas": {
+            "referencia": 14,
+            "observado": 14
+          },
+          "pares": {
+            "referencia": 929,
+            "observado": 929
+          },
+          "evaluables": {
+            "referencia": 891,
+            "observado": 891
+          },
+          "no_evaluables": {
+            "referencia": 38,
+            "observado": 38
+          },
+          "altas": {
+            "referencia": 28,
+            "observado": 28
+          },
+          "criticas": {
+            "referencia": 0,
+            "observado": 0
+          },
+          "candidatas": {
+            "referencia": 1252,
+            "observado": 1252
+          },
+          "variantes": {
+            "referencia": 18,
+            "observado": 18
+          },
+          "escenarios_opt": {
+            "referencia": 17,
+            "observado": 17
+          },
+          "eventos": {
+            "referencia": 139,
+            "observado": 139
+          },
+          "modelos": {
+            "referencia": 4,
+            "observado": null
+          },
+          "registros_horarios": {
+            "referencia": 2880,
+            "observado": 2880
+          },
+          "episodios": {
+            "referencia": 23,
+            "observado": null
+          }
+        },
+        "diferencias": [],
+        "dto_validados": {
+          "EvaluacionRiesgo": 929,
+          "EntradaRanking": 929,
+          "Planes": 1,
+          "Simulacion": 12,
+          "Optimizacion": 2
+        }
+      },
+      "origen_intacto": true,
+      "segundos_totales": 130.149,
+      "bytes_totales": 196172362
+    },
+    "diferencia_segundos_frente_a_aislada": -15.442,
+    "diferencia_bytes_frente_a_aislada": 312,
+    "diferencias_informes_frente_a_aislada": {
+      "DATA-001": [],
+      "DATA-002": [],
+      "RISK-001": [],
+      "PLAN-001": [],
+      "SIM-001": [],
+      "OPT-001": [
+        "segundos",
+        "segundos_lote",
+        "segundos_reevaluacion",
+        "segundos_solver"
+      ],
+      "ML-001": [
+        "fit_s",
+        "manifest_sha256",
+        "model_directory",
+        "plots",
+        "run_s",
+        "single_median_s",
+        "test_batch_s",
+        "trained_at",
+        "validation_batch_s"
+      ],
+      "RAIN-001": [
+        "acumulaciones_ms",
+        "consulta_frame_e_historial_p50_ms",
+        "consulta_frame_e_historial_p95_ms",
+        "evaluacion_umbrales_ms",
+        "procesamiento_completo_ms"
+      ]
+    },
+    "snapshots_estables_frente_a_aislada": [
+      "DATA-002",
+      "RISK-001",
+      "PLAN-001",
+      "SIM-001",
+      "RAIN-001"
+    ],
+    "snapshots_estables_frente_a_parcial_sin_rain_ni_ml": [
+      "DATA-002",
+      "RISK-001",
+      "PLAN-001",
+      "SIM-001"
+    ]
+  },
+  "diferencias_informes_frente_a_repositorio": {
+    "DATA-001": [],
+    "DATA-002": [],
+    "RISK-001": [],
+    "PLAN-001": [],
+    "SIM-001": [],
+    "OPT-001": [
+      "segundos",
+      "segundos_lote",
+      "segundos_reevaluacion",
+      "segundos_solver"
+    ],
+    "ML-001": [
+      "fit_s",
+      "manifest_sha256",
+      "model_directory",
+      "plots",
+      "run_s",
+      "single_median_s",
+      "test_batch_s",
+      "trained_at",
+      "validation_batch_s"
+    ],
+    "RAIN-001": [
+      "acumulaciones_ms",
+      "consulta_frame_e_historial_p50_ms",
+      "consulta_frame_e_historial_p95_ms",
+      "evaluacion_umbrales_ms",
+      "procesamiento_completo_ms"
+    ]
+  },
+  "rain_solo_dependencias_operativas": {
+    "sha256": "1c9329c78cff6ac62dcb764bad8c661ceee4684e66f02c5f279a8de17bb86088",
+    "coincide_lote_qa": true,
+    "paquetes": 20,
+    "milisegundos_lote_motor": 2337.866160996782
+  },
+  "optimizacion_estados_milp": {
+    "optima_lineal": 16,
+    "sin_candidatas_factibles": 1
+  },
+  "ml_experimental": {
+    "operacional": false,
+    "candidato_promovido": null,
+    "mae": {
+      "dummy": {
+        "validation": 7.333333333333333,
+        "test": 3.1481481481481484
+      },
+      "poisson": {
+        "validation": 7.726862537620155,
+        "test": 4.798508409498499
+      },
+      "forest": {
+        "validation": 7.698931055069591,
+        "test": 4.7030083724064875
+      },
+      "mlp": {
+        "validation": 7.5429373558604755,
+        "test": 6.7377136190819655
+      }
+    }
+  },
+  "exclusion_git": {
+    "salida_fuera_del_repositorio": true,
+    "originales_procesados_y_modelos_solo_gitkeep_rastreado": true,
+    "archivos_ignorados_rastreados": 0
+  },
+  "bloqueadores": [
+    "Revisión humana del cierre de Intelligence.",
+    "Acordar extensiones ARCH-001, implementar autorización de servidor y verificar supresión pública y control de reconstrucción mediante filtros."
+  ]
+}
