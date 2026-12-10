@@ -1,5 +1,8 @@
 # BAQ Fusion 3.0
 
+<img width="2172" height="724" alt="imagen" src="https://github.com/user-attachments/assets/7f03efb7-5952-4104-92e7-c51db4fca7e3" />
+
+
 **Plataforma inteligente de prevención y gestión del riesgo territorial multiamenaza**, diseñada para conectar el diagnóstico científico explicable, la planificación preventiva, la simulación de escenarios, el trabajo en campo y la comunicación en tiempo real con la ciudadanía.
 
 BAQ Fusion integra tres amenazas territoriales prioritarias:
