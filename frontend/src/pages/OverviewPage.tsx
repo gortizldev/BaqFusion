@@ -1,4 +1,9 @@
+import { useCallback, useState } from 'react';
 import { useAppContext } from '@/app/providers/AppContext';
+import {
+  OfficialSessionGate,
+  OfficialSessionStatusBar,
+} from '@/components/auth/OfficialSessionGate';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { LoadingState } from '@/components/feedback/LoadingState';
@@ -12,10 +17,7 @@ import { PriorityZonesTable } from '@/features/overview/PriorityZonesTable';
 import { RiskDistributionPanel } from '@/features/overview/RiskDistributionPanel';
 import { RolePrivacyNotice } from '@/features/overview/RolePrivacyNotice';
 import { useDashboardData } from '@/hooks/useDashboardData';
-import {
-  SNAPSHOT_CUTOFF_DATE,
-  SNAPSHOT_MODEL_VERSION,
-} from '@/mocks/dashboardSnapshotFixture';
+import { clearDashboardCache } from '@/services/dashboardService';
 
 export function OverviewPage() {
   const {
@@ -24,7 +26,25 @@ export function OverviewPage() {
     setSelectedHazard,
     uiPreviewState,
     setUiPreviewState,
+    officialToken,
+    setOfficialToken,
+    clearOfficialToken,
   } = useAppContext();
+  const [authError, setAuthError] = useState('');
+
+  const handleUnauthorized = useCallback(
+    (message: string) => {
+      setAuthError(message);
+      clearOfficialToken();
+    },
+    [clearOfficialToken],
+  );
+
+  const handleLogout = useCallback(() => {
+    setAuthError('');
+    clearDashboardCache();
+    clearOfficialToken();
+  }, [clearOfficialToken]);
 
   const {
     filters,
@@ -39,20 +59,61 @@ export function OverviewPage() {
   } = useDashboardData({
     hazard: selectedHazard,
     role,
+    token: officialToken,
     uiPreviewState,
     onHazardChange: setSelectedHazard,
+    onUnauthorized: handleUnauthorized,
   });
+
+  if (role === 'funcionario' && !officialToken) {
+    return (
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Panorama territorial
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Conecta la sesión operativa en memoria para cargar indicadores, zonas
+            prioritarias, mapa e inspecciones directamente desde FastAPI.
+          </p>
+        </div>
+        <OfficialSessionGate
+          moduleName="Panorama territorial"
+          description="Ingresa la credencial operativa Bearer de FastAPI (BAQ_OFFICIAL_TOKEN). Se comparte en memoria con Mapa, Inmuebles, BAQ Planner, BAQ Twin y BAQ Optimizer."
+          loading={false}
+          error={authError}
+          onConnect={(token) => {
+            setAuthError('');
+            setOfficialToken(token);
+          }}
+        />
+        <RolePrivacyNotice />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
+      {role === 'funcionario' && officialToken ? (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <OfficialSessionStatusBar onLogout={handleLogout} />
+        </div>
+      ) : null}
+
       <DashboardHeader
         role={role}
-        fechaCorte={snapshot?.fechaCorte ?? SNAPSHOT_CUTOFF_DATE}
-        versionModelo={snapshot?.versionModelo ?? SNAPSHOT_MODEL_VERSION}
+        fechaCorte={snapshot?.fechaCorte ?? '—'}
+        versionModelo={snapshot?.versionModelo ?? '1.0.0'}
         isSynthetic={snapshot?.isSynthetic ?? true}
-        connectionStatus={snapshot?.connectionStatus ?? 'demo_snapshot'}
+        connectionStatus={
+          status === 'error'
+            ? 'degraded'
+            : snapshot?.connectionStatus ?? 'connected'
+        }
         connectionLabel={
-          snapshot?.connectionLabel ?? 'Snapshot validado · API-001 pendiente'
+          status === 'error'
+            ? 'Error de conexión con FastAPI'
+            : snapshot?.connectionLabel ?? 'Conectando con FastAPI…'
         }
         filters={filters}
         zonesCatalog={snapshot?.allZonesCatalog ?? []}
@@ -72,11 +133,12 @@ export function OverviewPage() {
 
       {status === 'loading' ? (
         <LoadingState
-          title="Cargando panorama territorial..."
+          title="Cargando panorama territorial desde FastAPI..."
           description="Sincronizando indicadores agregados, distribución de riesgo y prioridades de inspección."
         />
       ) : status === 'error' ? (
         <ErrorState
+          title="No fue posible cargar el panorama territorial"
           detail={errorMessage ?? undefined}
           onRetry={() => {
             setUiPreviewState('ready');
@@ -117,9 +179,9 @@ export function OverviewPage() {
             <div className="grid gap-4 xl:grid-cols-12">
               <div className="xl:col-span-7">
                 <DashboardTerritorialMap
-                  hazard={selectedHazard}
                   role={role}
                   selectedPlanZoneId={filters.zoneId}
+                  mapData={snapshot.mapData}
                 />
               </div>
               <div className="xl:col-span-5">

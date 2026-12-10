@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { loadDashboardSnapshot } from '@/services/dashboardService';
+import { ApiError } from '@/services/apiClient';
+import {
+  clearDashboardCache,
+  loadDashboardSnapshot,
+} from '@/services/dashboardService';
 import type {
   DashboardFilters,
   DashboardSnapshotResponse,
 } from '@/types/dashboard';
 import type { HazardType, UiPreviewState, UserRole } from '@/types/domain';
+import { isAuthRejectionError } from '@/types/session';
 import { hazardTypeToAmenazaCodigo } from '@/utils/contractMeta';
 
 export type DashboardDataStatus = 'loading' | 'ready' | 'error' | 'empty';
@@ -12,15 +17,31 @@ export type DashboardDataStatus = 'loading' | 'ready' | 'error' | 'empty';
 interface UseDashboardDataOptions {
   hazard: HazardType;
   role: UserRole;
+  token: string;
   uiPreviewState?: UiPreviewState;
   onHazardChange?: (hazard: HazardType) => void;
+  onUnauthorized?: (message: string) => void;
+}
+
+function formatDashboardError(err: unknown): string {
+  if (err instanceof ApiError) {
+    if (err.status === 401) return 'La credencial operativa es inválida o expiró. Vuelve a conectarte.';
+    if (err.status === 403) return 'Acceso denegado para consultar indicadores operativos.';
+    if (err.status === 503) return 'El snapshot territorial no está disponible en el servidor (HTTP 503).';
+    return err.detail || `Error de API territorial (HTTP ${err.status}).`;
+  }
+  return err instanceof Error
+    ? err.message
+    : 'No fue posible cargar el panorama territorial desde FastAPI.';
 }
 
 export function useDashboardData({
   hazard,
   role,
+  token,
   uiPreviewState = 'ready',
   onHazardChange,
+  onUnauthorized,
 }: UseDashboardDataOptions) {
   const [localidad, setLocalidad] = useState<string | null>(null);
   const [zoneId, setZoneId] = useState<string | null>(null);
@@ -28,6 +49,16 @@ export function useDashboardData({
   const [snapshot, setSnapshot] = useState<DashboardSnapshotResponse | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
+
+  // Limpiar información operativa inmediatamente cuando se pierde autorización en modo funcionario
+  useEffect(() => {
+    if (role === 'funcionario' && !token) {
+      clearDashboardCache();
+      setSnapshot(null);
+      setErrorMessage(null);
+      setStatus('loading');
+    }
+  }, [role, token]);
 
   // Si cambia la amenaza y la zona seleccionada ya no pertenece a ella, limpiar zoneId
   useEffect(() => {
@@ -41,7 +72,9 @@ export function useDashboardData({
   }, [hazard, snapshot, zoneId]);
 
   useEffect(() => {
-    let active = true;
+    if (role === 'funcionario' && !token) return;
+
+    const controller = new AbortController();
 
     async function run() {
       if (uiPreviewState === 'loading') {
@@ -60,9 +93,7 @@ export function useDashboardData({
         return;
       }
 
-      if (!snapshot) {
-        setStatus('loading');
-      }
+      setStatus('loading');
       setErrorMessage(null);
 
       try {
@@ -71,35 +102,43 @@ export function useDashboardData({
           localidad,
           zoneId,
         };
-        const data = await loadDashboardSnapshot(filters, role);
-        if (!active) return;
+        const data = await loadDashboardSnapshot(
+          filters,
+          role,
+          token,
+          controller.signal,
+        );
+        if (controller.signal.aborted) return;
 
         setSnapshot(data);
         if (
           data.priorityZones.length === 0 &&
-          data.kpis.inmueblesUnicos === 0
+          (data.kpis.inmueblesUnicos === 0 || data.kpis.zonasAmenaza === 0)
         ) {
           setStatus('empty');
         } else {
           setStatus('ready');
         }
       } catch (err) {
-        if (!active) return;
+        if (controller.signal.aborted) return;
+        const msg = formatDashboardError(err);
+        if (isAuthRejectionError(err)) {
+          clearDashboardCache();
+          setSnapshot(null);
+          onUnauthorized?.(msg);
+          return;
+        }
         setStatus('error');
-        setErrorMessage(
-          err instanceof Error
-            ? err.message
-            : 'No fue posible cargar el panorama territorial.',
-        );
+        setErrorMessage(msg);
       }
     }
 
     void run();
 
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, [hazard, localidad, zoneId, role, uiPreviewState, reloadNonce]);
+  }, [hazard, localidad, zoneId, role, token, uiPreviewState, reloadNonce, onUnauthorized]);
 
   const reload = useCallback(() => {
     setReloadNonce((n) => n + 1);

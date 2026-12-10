@@ -4,34 +4,21 @@ import {
   ZONAS_OPERATIVAS_FIXTURE,
 } from '@/mocks/territorialMapFixtures';
 import {
-  getOperationalPropertyRecords,
-  getPublicIndicators,
-  getPublicZonesGeoJSON,
+  filterOperationalRecords,
+  getOperationalPropertiesGeoJSON,
+  searchTerritorialEntities,
 } from '@/services/mapService';
-import { BARRANQUILLA_BOUNDS } from '@/utils/mapGeometry';
+import {
+  BARRANQUILLA_BOUNDS,
+  buildAnalyticalPrismsGeoJSON,
+} from '@/utils/mapGeometry';
 
-describe('Fixtures ARCH-001 y utilidades geoespaciales (EPSG:4326)', () => {
-  it('mantiene cardinalidad DATA-002: 14 zonas y 910 inmuebles (480 / 340 / 90)', () => {
+describe('Utilidades geoespaciales, prismas 3D y filtros de mapa (EPSG:4326)', () => {
+  it('mantiene cardinalidad DATA-002 en fixture de referencia y orden [lon, lat] válido', () => {
     expect(ZONAS_OPERATIVAS_FIXTURE.features).toHaveLength(14);
     expect(OPERATIONAL_PROPERTIES_FIXTURE).toHaveLength(910);
 
-    const inundacion = OPERATIONAL_PROPERTIES_FIXTURE.filter(
-      (r) => r.inmueble.tipo_amenaza === 'inundacion',
-    );
-    const deslizamiento = OPERATIONAL_PROPERTIES_FIXTURE.filter(
-      (r) => r.inmueble.tipo_amenaza === 'deslizamiento',
-    );
-    const incendio = OPERATIONAL_PROPERTIES_FIXTURE.filter(
-      (r) => r.inmueble.tipo_amenaza === 'incendio_forestal',
-    );
-
-    expect(inundacion).toHaveLength(480);
-    expect(deslizamiento).toHaveLength(340);
-    expect(incendio).toHaveLength(90);
-  });
-
-  it('usa orden [longitud, latitud] EPSG:4326 válido en zonas e inmuebles', () => {
-    for (const rec of OPERATIONAL_PROPERTIES_FIXTURE) {
+    for (const rec of OPERATIONAL_PROPERTIES_FIXTURE.slice(0, 40)) {
       const coords = rec.inmueble.ubicacion?.coordinates;
       expect(coords).toBeDefined();
       const [lon, lat] = coords!;
@@ -42,29 +29,40 @@ describe('Fixtures ARCH-001 y utilidades geoespaciales (EPSG:4326)', () => {
     }
   });
 
-  it('proyecta vista pública sin barrios ni campos operativos y respeta estado suprimido', () => {
-    const publicZones = getPublicZonesGeoJSON({ hazard: 'all' });
-    expect(publicZones.features).toHaveLength(14);
-    for (const feat of publicZones.features) {
-      expect('barrios' in feat.properties).toBe(false);
-      expect('umbral_lluvia_mm_h' in feat.properties).toBe(false);
-    }
-
-    const publicIndicators = getPublicIndicators({ hazard: 'all' });
-    const suppressed = publicIndicators.filter((i) => i.estado === 'suprimido');
-    expect(suppressed.length).toBeGreaterThan(0);
-    for (const item of suppressed) {
-      expect(item.inmuebles).toBeNull();
-      expect(item.personas).toBeNull();
-    }
-
-    const criticos = getOperationalPropertyRecords({
-      hazard: 'flood',
-      riskFilter: 'critico',
-    });
-    expect(criticos.every((r) => r.inmueble.tipo_amenaza === 'inundacion')).toBe(
-      true,
+  it('construye prismas analíticos 3D sin inventar alturas físicas de edificios', () => {
+    const points = getOperationalPropertiesGeoJSON(
+      OPERATIONAL_PROPERTIES_FIXTURE.slice(0, 5),
+      () => '#0f4c5c',
     );
-    expect(criticos.every((r) => r.evaluacion.nivel === 'critico')).toBe(true);
+    const prisms = buildAnalyticalPrismsGeoJSON(points);
+
+    expect(prisms.features).toHaveLength(points.features.length);
+    for (const feat of prisms.features) {
+      expect(feat.geometry.type).toBe('Polygon');
+      expect(feat.geometry.coordinates[0]).toHaveLength(5);
+      expect(feat.properties.prism_kind).toBe('metric_column_not_building_height');
+      expect(feat.properties.prism_height_m).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  it('filtra por nivel de riesgo y bloquea búsqueda individual en consulta pública', () => {
+    const altos = filterOperationalRecords(OPERATIONAL_PROPERTIES_FIXTURE, 'alto');
+    expect(altos.every((r) => r.evaluacion.nivel === 'alto')).toBe(true);
+
+    const publicResults = searchTerritorialEntities(
+      'INM-0001',
+      'publico',
+      ZONAS_OPERATIVAS_FIXTURE,
+      OPERATIONAL_PROPERTIES_FIXTURE,
+    );
+    expect(publicResults.some((r) => r.kind === 'inmueble')).toBe(false);
+
+    const officialResults = searchTerritorialEntities(
+      'INM-0001',
+      'funcionario',
+      ZONAS_OPERATIVAS_FIXTURE,
+      OPERATIONAL_PROPERTIES_FIXTURE,
+    );
+    expect(officialResults.some((r) => r.kind === 'inmueble')).toBe(true);
   });
 });

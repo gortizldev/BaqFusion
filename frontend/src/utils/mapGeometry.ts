@@ -105,3 +105,71 @@ export function isWebGLSupported(): boolean {
     return false;
   }
 }
+
+export interface AnalyticalPrismExtraProperties {
+  prism_height_m: number;
+  prism_kind: 'metric_column_not_building_height';
+}
+
+/**
+ * Convierte puntos GeoJSON de inmuebles (EPSG:4326) en columnas prismáticas analíticas
+ * cuadradas alrededor de cada coordenada. Su altura representa el índice de riesgo (0-100),
+ * nunca huellas catastrales ni altura física real de edificaciones.
+ */
+export function buildAnalyticalPrismsGeoJSON<P extends { puntaje?: number | null }>(
+  pointsCollection: {
+    type: 'FeatureCollection';
+    features: Array<{
+      type: 'Feature';
+      id?: string | number;
+      geometry: { type: 'Point'; coordinates: [number, number] };
+      properties: P;
+    }>;
+  },
+): {
+  type: 'FeatureCollection';
+  features: Array<{
+    type: 'Feature';
+    id?: string | number;
+    geometry: { type: 'Polygon'; coordinates: [number, number][][] };
+    properties: P & AnalyticalPrismExtraProperties;
+  }>;
+} {
+  // ~13 m en latitud/longitud alrededor del punto en Barranquilla (~10.98° N)
+  const dLat = 0.000115;
+  const dLon = 0.000118;
+
+  return {
+    type: 'FeatureCollection',
+    features: pointsCollection.features.map((feature) => {
+      const [lon, lat] = feature.geometry.coordinates;
+      const puntaje = feature.properties.puntaje;
+      const heightM =
+        typeof puntaje === 'number' && !Number.isNaN(puntaje)
+          ? Math.max(18, Math.round(puntaje * 2.4))
+          : 16;
+
+      return {
+        type: 'Feature',
+        id: feature.id,
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [lon - dLon, lat - dLat],
+              [lon + dLon, lat - dLat],
+              [lon + dLon, lat + dLat],
+              [lon - dLon, lat + dLat],
+              [lon - dLon, lat - dLat],
+            ],
+          ],
+        },
+        properties: {
+          ...feature.properties,
+          prism_height_m: heightM,
+          prism_kind: 'metric_column_not_building_height',
+        },
+      };
+    }),
+  };
+}

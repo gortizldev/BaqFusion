@@ -6,6 +6,8 @@ import { MapCanvas } from '@/features/map-explorer/MapCanvas';
 
 const { fakeMap, mapLoad } = vi.hoisted(() => ({
   fakeMap: {
+    resize: vi.fn(),
+    triggerRepaint: vi.fn(),
     easeTo: vi.fn(),
     getZoom: vi.fn(() => 12.15),
     getStyle: vi.fn(() => ({
@@ -17,7 +19,9 @@ const { fakeMap, mapLoad } = vi.hoisted(() => ({
     setLayoutProperty: vi.fn(),
     isStyleLoaded: vi.fn(() => true),
     on: vi.fn(),
+    once: vi.fn(),
     off: vi.fn(),
+    getCanvas: vi.fn(() => undefined),
   },
   mapLoad: { current: null as null | (() => void) },
 }));
@@ -71,12 +75,14 @@ const baseProps: ComponentProps<typeof MapCanvas> = {
 describe('MapCanvas dimension transitions', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    fakeMap.resize.mockClear();
+    fakeMap.triggerRepaint.mockClear();
     fakeMap.easeTo.mockClear();
     fakeMap.addLayer.mockClear();
     mapLoad.current = null;
   });
 
-  it('applies 3D camera after load and returns the camera to 2D', async () => {
+  it('applies 3D camera after load without theme switch and returns the camera to 2D', async () => {
     Object.defineProperty(window, 'WebGLRenderingContext', {
       configurable: true,
       value: function WebGLRenderingContext() {},
@@ -94,8 +100,10 @@ describe('MapCanvas dimension transitions', () => {
     expect(fakeMap.easeTo).not.toHaveBeenCalled();
     mapLoad.current?.();
     await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
-      expect.objectContaining({ pitch: 58, bearing: -18, zoom: 14.5 }),
+      expect.objectContaining({ pitch: 58, bearing: -18, zoom: 14.2 }),
     ));
+    expect(fakeMap.resize).toHaveBeenCalled();
+    expect(fakeMap.triggerRepaint).toHaveBeenCalled();
     expect(fakeMap.addLayer).toHaveBeenCalledWith(
       expect.objectContaining({
         id: 'baq-buildings-3d',

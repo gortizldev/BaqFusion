@@ -67,8 +67,21 @@ export function usePreventionPlanner({
   const [connectionError, setConnectionError] = useState('');
   const [reloadNonce, setReloadNonce] = useState(0);
 
-  const [filters, setFilters] = useState<PlannerFilters>(DEFAULT_PLANNER_FILTERS);
-  const [searchInput, setSearchInput] = useState('');
+  const [filters, setFilters] = useState<PlannerFilters>(() => {
+    if (typeof window === 'undefined') return DEFAULT_PLANNER_FILTERS;
+    const params = new URLSearchParams(window.location.search);
+    const zona = params.get('zona') ?? '';
+    const inmueble = params.get('inmueble') ?? '';
+    return {
+      ...DEFAULT_PLANNER_FILTERS,
+      id_zona: zona,
+      search: inmueble,
+    };
+  });
+  const [searchInput, setSearchInput] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('inmueble') ?? '';
+  });
 
   // Resumen territorial dinámico por alcance desde FastAPI (cancela peticiones obsoletas)
   const [scopedSummary, setScopedSummary] = useState<TerritorialSummaryDTO | null>(null);
