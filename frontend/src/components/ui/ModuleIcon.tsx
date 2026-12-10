@@ -3,6 +3,7 @@ import {
   ClipboardList,
   CloudRain,
   FileBarChart2,
+  FlaskConical,
   Footprints,
   History,
   LayoutDashboard,
@@ -26,6 +27,7 @@ const MODULE_ICONS: Record<ModuleIconName, LucideIcon> = {
   History,
   Footprints,
   FileBarChart2,
+  FlaskConical,
   ShieldCheck,
   Users,
 };

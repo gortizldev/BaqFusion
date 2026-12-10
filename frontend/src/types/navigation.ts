@@ -15,6 +15,7 @@ export type ModuleIconName =
   | 'History'
   | 'Footprints'
   | 'FileBarChart2'
+  | 'FlaskConical'
   | 'ShieldCheck'
   | 'Users';
 

@@ -147,6 +147,20 @@ export const NAV_MODULES: NavModuleItem[] = [
     ],
   },
   {
+    id: 'ml-lab',
+    path: '/laboratorio-ml',
+    label: 'Laboratorio ML',
+    shortDescription:
+      'Exploración de solo lectura del experimento ML-001: baseline, modelos, validación y evidencia.',
+    group: 'gestion',
+    status: 'implemented',
+    iconName: 'FlaskConical',
+    allowedRoles: ['funcionario'],
+    roadmapTask: 'ML-001',
+    integrationNote:
+      'No ejecuta inferencia ni habilita uso operativo; presenta el informe experimental y sus gráficas.',
+  },
+  {
     id: 'reports',
     path: '/reportes',
     label: 'Informes',

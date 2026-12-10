@@ -34,6 +34,10 @@ const TimeLensPage = lazy(() =>
   import('@/features/timelens/TimeLensPage').then((module) => ({ default: module.TimeLensPage })),
 );
 
+const MlLabPage = lazy(() =>
+  import('@/features/ml-lab/MlLabPage').then((module) => ({ default: module.MlLabPage })),
+);
+
 const pendingModuleRoutes: RouteObject[] = NAV_MODULES.filter(
   (item) => item.status === 'pending',
 ).map((item) => ({
@@ -108,6 +112,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/analisis-historico',
         element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ TimeLens…</div>}><TimeLensPage /></Suspense>,
+      },
+      {
+        path: '/laboratorio-ml',
+        element: <Suspense fallback={<div className="route-loading" role="status">Cargando BAQ Intelligence Lab…</div>}><MlLabPage /></Suspense>,
       },
       ...pendingModuleRoutes,
       {
