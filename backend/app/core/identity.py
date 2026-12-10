@@ -41,8 +41,16 @@ def setup(url):
   from sqlalchemy import event
   @event.listens_for(engine,'connect')
   def fk(dbapi, _): dbapi.execute('PRAGMA foreign_keys=ON')
- Base.metadata.create_all(engine); factory=sessionmaker(engine,expire_on_commit=False)
+ # A CLI and the API can start against the same new SQLite database.
+ # Reserve the write transaction before checking for tables or seeding roles.
+ with engine.begin() as connection:
+  if url.startswith('sqlite'):
+   connection.exec_driver_sql('BEGIN IMMEDIATE')
+  Base.metadata.create_all(connection)
+ factory=sessionmaker(engine,expire_on_commit=False)
  with factory() as db:
+  if url.startswith('sqlite'):
+   db.connection().exec_driver_sql('BEGIN IMMEDIATE')
   for name in PERMS:
    p=db.scalar(select(Permission).where(Permission.name==name)) or Permission(name=name); db.add(p)
   db.flush()
@@ -50,6 +58,20 @@ def setup(url):
    role=db.scalar(select(Role).where(Role.name==name)) or Role(name=name); role.permissions=[db.scalar(select(Permission).where(Permission.name==n)) for n in names]; db.add(role)
   db.commit()
  return factory
+
+def lock_account_changes(db) -> None:
+ # Serialize account administration even when there are no administrator users.
+ if db.get_bind().dialect.name == 'sqlite':
+  db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+ else:
+  db.scalar(select(Role.id).where(Role.name == 'admin').with_for_update())
+
+def lock_verified_user(db, user_id: int, password_hash: str) -> bool:
+ # Keep the verified credential current until the session insert commits.
+ result = db.execute(update(User).where(
+  User.id == user_id, User.active.is_(True), User.password_hash == password_hash
+ ).values(password_hash=password_hash))
+ return result.rowcount == 1
 
 def current(request, db):
  raw=request.cookies.get('baq_session')

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..core.identity import Base, PERMS, ROLE_MAP, Role, Session, User, require_permission, revoke_user_sessions
+from ..core.identity import Base, PERMS, ROLE_MAP, Role, Session, User, lock_account_changes, require_permission, revoke_user_sessions
 
 router = APIRouter(prefix="/api/v1/admin", tags=["administration"])
 _admin_change_lock = Lock()
@@ -55,15 +55,6 @@ def public_user(user: User) -> dict:
 def active_admin_count(db) -> int:
     return db.scalar(select(func.count(User.id)).join(User.roles).where(
         User.active.is_(True), Role.name == "admin")) or 0
-
-
-def lock_account_changes(db) -> None:
-    # SQLite needs a database-wide write reservation so multiple API workers cannot
-    # concurrently remove the remaining active administrator.
-    if db.get_bind().dialect.name == "sqlite":
-        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
-    else:
-        db.scalars(select(User.id).join(User.roles).where(Role.name == "admin").with_for_update()).all()
 
 
 @router.get("/users", dependencies=[Depends(require_permission("users:manage"))])
