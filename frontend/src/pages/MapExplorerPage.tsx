@@ -103,7 +103,8 @@ export function MapExplorerPage() {
   const [localidad, setLocalidad] = useState('');
   const [barrio, setBarrio] = useState('');
   const [zoneId, setZoneId] = useState('');
-  const [basemap, setBasemap] = useState<BasemapStyleId>('local');
+  const [basemap, setBasemap] = useState<BasemapStyleId>('osm_carto');
+  const [basemapUnavailable, setBasemapUnavailable] = useState(false);
   const [mapTone, setMapTone] = useState<'auto' | 'claro' | 'oscuro'>('auto');
   const mapStyleDark = mapTone === 'auto' ? isDark : mapTone === 'oscuro';
   const [layers, setLayers] = useState<Record<TerritorialLayerId, boolean>>(
@@ -383,6 +384,16 @@ export function MapExplorerPage() {
     setDimension(nextDim);
   }, []);
 
+  const handleBasemapChange = (nextBasemap: BasemapStyleId) => {
+    setBasemapUnavailable(false);
+    setBasemap(nextBasemap);
+  };
+
+  const handleBasemapUnavailable = useCallback(() => {
+    setBasemapUnavailable(true);
+    setBasemap('local');
+  }, []);
+
   const handleSelectEntity = useCallback(
     (entity: SelectedMapEntity) => {
       if (role === 'publico' && entity?.kind === 'inmueble') {
@@ -629,6 +640,7 @@ export function MapExplorerPage() {
             selectedEntity={selectedEntity}
             onSelectEntity={handleSelectEntity}
             onMapReadyChange={handleMapReadyChange}
+            onBasemapUnavailable={handleBasemapUnavailable}
           />
 
           <MapFloatingControls
@@ -640,7 +652,8 @@ export function MapExplorerPage() {
             layers={layers}
             onToggleLayer={handleToggleLayer}
             basemap={basemap}
-            onBasemapChange={setBasemap}
+            onBasemapChange={handleBasemapChange}
+            basemapUnavailable={basemapUnavailable}
             mapTone={mapTone}
             onMapToneChange={setMapTone}
             mapReady={mapReady}

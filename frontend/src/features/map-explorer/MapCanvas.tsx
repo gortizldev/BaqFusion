@@ -16,12 +16,12 @@ import Map, {
   type MapRef,
   type ViewStateChangeEvent,
 } from 'react-map-gl/maplibre';
-import { LngLat, type LngLatBoundsLike } from 'maplibre-gl';
+import { AJAXError, LngLat, type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/maplibreWorker';
 import { Fallback2DMap } from '@/features/map-explorer/Fallback2DMap';
 import { MapErrorBoundary } from '@/features/map-explorer/MapErrorBoundary';
-import { getMapStyle } from '@/features/map-explorer/mapStyles';
+import { getMapStyle, OPEN_FREE_MAP_TILEJSON } from '@/features/map-explorer/mapStyles';
 import type { OperationalPropertyPointProperties } from '@/services/mapService';
 import type {
   BasemapStyleId,
@@ -84,6 +84,7 @@ interface MapCanvasProps {
     onMove: (event: ViewStateChangeEvent) => void;
   };
   onMapReadyChange?: (ready: boolean) => void;
+  onBasemapUnavailable?: () => void;
 }
 
 interface HoverPopupState {
@@ -114,6 +115,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       selectedEntity,
       onSelectEntity,
       onMapReadyChange,
+      onBasemapUnavailable,
       comparisonCamera,
       comparisonBounds,
       highlightedZoneId,
@@ -123,6 +125,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
   ) {
     const mapRef = useRef<MapRef>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const basemapTimeout = useRef<number | undefined>(undefined);
     const [webglError, setWebglError] = useState<string | null>(null);
     const [mapLoaded, setMapLoaded] = useState(false);
     const [styleReadyNonce, setStyleReadyNonce] = useState(0);
@@ -130,13 +133,14 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
 
     const webglSupported = useMemo(() => isWebGLSupported(), []);
     const useFallback2D = !webglSupported || webglError !== null;
+    const mapStyle = useMemo(() => getMapStyle(basemap, isDark), [basemap, isDark]);
 
     useEffect(() => {
       onMapReadyChange?.(mapLoaded && !useFallback2D);
     }, [mapLoaded, useFallback2D, onMapReadyChange]);
 
     useEffect(() => {
-      if (useFallback2D || mapLoaded) return;
+      if (useFallback2D || mapLoaded || typeof mapStyle === 'string') return;
       const timer = window.setTimeout(() => {
         if (!mapLoaded) {
           setWebglError(
@@ -145,7 +149,14 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         }
       }, 20000);
       return () => window.clearTimeout(timer);
-    }, [useFallback2D, mapLoaded]);
+    }, [useFallback2D, mapLoaded, mapStyle]);
+
+    useEffect(() => {
+      if (useFallback2D || typeof mapStyle !== 'string' || !onBasemapUnavailable) return;
+      const timer = window.setTimeout(onBasemapUnavailable, 12000);
+      basemapTimeout.current = timer;
+      return () => window.clearTimeout(timer);
+    }, [useFallback2D, mapStyle, onBasemapUnavailable]);
 
     const animDuration = useCallback(
       (ms: number) => (prefersReducedMotion() ? 0 : ms),
@@ -401,7 +412,6 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
           : null,
       [dimension, role, filteredPropertiesGeoJSON],
     );
-    const mapStyle = useMemo(() => getMapStyle(basemap, isDark), [basemap, isDark]);
 
     const interactiveLayerIds = useMemo(() => {
       const ids: string[] = ['zones-fill'];
@@ -627,7 +637,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
       layout: {
         'text-field': ['get', 'nombre_zona'],
         'text-size': 11,
-        'text-font': ['Open Sans Semibold'],
+        'text-font': ['Noto Sans Regular'],
         'text-allow-overlap': false,
       },
       paint: {
@@ -694,6 +704,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             {...comparisonCamera?.view}
             onMove={comparisonCamera?.onMove}
             mapStyle={mapStyle}
+            styleDiffing={basemap === 'local'}
             style={{ width: '100%', height: '100%' }}
             canvasContextAttributes={{
               antialias: true,
@@ -711,7 +722,17 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             onClick={handleMapClick}
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setHoverPopup(null)}
+            onIdle={() => window.clearTimeout(basemapTimeout.current)}
             onError={(e) => {
+              if (
+                onBasemapUnavailable &&
+                typeof mapStyle === 'string' &&
+                e.error instanceof AJAXError &&
+                (e.error.url === mapStyle || e.error.url === OPEN_FREE_MAP_TILEJSON)
+              ) {
+                onBasemapUnavailable();
+                return;
+              }
               const message = e.error?.message ?? 'Error del motor MapLibre.';
               if (/worker|webgl|context/i.test(message)) {
                 setWebglError(

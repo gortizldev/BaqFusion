@@ -40,6 +40,7 @@ interface MapFloatingControlsProps {
   onToggleLayer: (id: TerritorialLayerId) => void;
   basemap: BasemapStyleId;
   onBasemapChange: (basemap: BasemapStyleId) => void;
+  basemapUnavailable: boolean;
   mapTone: 'auto' | 'claro' | 'oscuro';
   onMapToneChange: (tone: 'auto' | 'claro' | 'oscuro') => void;
   mapReady: boolean;
@@ -62,6 +63,7 @@ export function MapFloatingControls({
   onToggleLayer,
   basemap,
   onBasemapChange,
+  basemapUnavailable,
   mapTone,
   onMapToneChange,
   mapReady,
@@ -257,6 +259,13 @@ export function MapFloatingControls({
 
       {/* Selector de capas y leyenda (abajo izquierda) */}
       <div className="pointer-events-auto absolute bottom-12 left-3 z-20 flex flex-col items-start gap-2">
+        <div role="status" className={basemapUnavailable ? undefined : 'sr-only'}>
+          {basemapUnavailable ? (
+            <p className="max-w-64 rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-foreground shadow-md">
+              OpenFreeMap no está disponible. Se muestra el mapa local.
+            </p>
+          ) : null}
+        </div>
         {layersOpen ? (
           <div
             role="region"

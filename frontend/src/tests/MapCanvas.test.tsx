@@ -1,10 +1,11 @@
 import type { ComponentProps } from 'react';
 import { render, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AJAXError } from 'maplibre-gl';
 import { createInitialLayerVisibility } from '@/features/map-explorer/layersConfig';
 import { MapCanvas } from '@/features/map-explorer/MapCanvas';
 
-const { fakeMap, mapLoad } = vi.hoisted(() => ({
+const { fakeMap, mapEvents } = vi.hoisted(() => ({
   fakeMap: {
     resize: vi.fn(),
     triggerRepaint: vi.fn(),
@@ -23,7 +24,10 @@ const { fakeMap, mapLoad } = vi.hoisted(() => ({
     off: vi.fn(),
     getCanvas: vi.fn(() => undefined),
   },
-  mapLoad: { current: null as null | (() => void) },
+  mapEvents: {
+    load: undefined as (() => void) | undefined,
+    error: undefined as ((event: { error: Error }) => void) | undefined,
+  },
 }));
 
 vi.mock('react-map-gl/maplibre', async () => {
@@ -35,8 +39,9 @@ vi.mock('react-map-gl/maplibre', async () => {
       zoomOut: vi.fn(),
     }));
     React.useEffect(() => {
-      mapLoad.current = props.onLoad as (() => void) | undefined ?? null;
-    }, [props.onLoad]);
+      mapEvents.load = props.onLoad as typeof mapEvents.load;
+      mapEvents.error = props.onError as typeof mapEvents.error;
+    }, [props.onLoad, props.onError]);
     return React.createElement('div', { 'data-testid': 'mock-map' }, props.children as React.ReactNode);
   });
   return {
@@ -73,22 +78,23 @@ const baseProps: ComponentProps<typeof MapCanvas> = {
 };
 
 describe('MapCanvas dimension transitions', () => {
+  beforeEach(() => {
+    vi.stubGlobal('WebGLRenderingContext', function WebGLRenderingContext() {});
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as WebGLRenderingContext);
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     fakeMap.resize.mockClear();
     fakeMap.triggerRepaint.mockClear();
     fakeMap.easeTo.mockClear();
     fakeMap.addLayer.mockClear();
-    mapLoad.current = null;
+    mapEvents.load = undefined;
+    mapEvents.error = undefined;
   });
 
   it('applies 3D camera after load without theme switch and returns the camera to 2D', async () => {
-    Object.defineProperty(window, 'WebGLRenderingContext', {
-      configurable: true,
-      value: function WebGLRenderingContext() {},
-    });
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as WebGLRenderingContext);
-
     const { rerender } = render(<MapCanvas {...baseProps} />);
     rerender(
       <MapCanvas
@@ -98,7 +104,7 @@ describe('MapCanvas dimension transitions', () => {
     );
     // User can switch to 3D while the underlying map is still loading.
     expect(fakeMap.easeTo).not.toHaveBeenCalled();
-    mapLoad.current?.();
+    mapEvents.load?.();
     await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
       expect.objectContaining({ pitch: 58, bearing: -18, zoom: 14.2 }),
     ));
@@ -119,5 +125,18 @@ describe('MapCanvas dimension transitions', () => {
     await waitFor(() => expect(fakeMap.easeTo).toHaveBeenCalledWith(
       expect.objectContaining({ pitch: 0, bearing: 0 }),
     ));
+  });
+
+  it('reports an unavailable basemap without treating a missing glyph as a basemap outage', () => {
+    const onBasemapUnavailable = vi.fn();
+    render(<MapCanvas {...baseProps} basemap="osm_carto" onBasemapUnavailable={onBasemapUnavailable} />);
+
+    const provider = 'https://tiles.openfreemap.org';
+    mapEvents.error?.({ error: new AJAXError(404, '', `${provider}/fonts/example/0-255.pbf`, new Blob()) });
+    expect(onBasemapUnavailable).not.toHaveBeenCalled();
+
+    mapEvents.error?.({ error: new AJAXError(503, '', `${provider}/styles/positron`, new Blob()) });
+    mapEvents.error?.({ error: new AJAXError(503, '', `${provider}/planet`, new Blob()) });
+    expect(onBasemapUnavailable).toHaveBeenCalledTimes(2);
   });
 });
